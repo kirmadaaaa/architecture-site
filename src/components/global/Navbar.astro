@@ -30,7 +30,8 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
         </div>
 
         <button class="navbar_menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="navbar-menu">
-          <span class="navbar_menu-icon"></span>
+          <span class="navbar_menu-line"></span>
+          <span class="navbar_menu-line"></span>
         </button>
       </div>
     </div>
@@ -53,50 +54,49 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
     position: sticky;
     top: 0;
     z-index: 100;
-    background-color: var(--background-color--background-primary);
-    border-bottom: var(--border-width--main) solid var(--border-color--border-primary);
+    background-color: var(--color-background);
+    border-bottom: var(--border-hairline) solid var(--color-border);
   }
   .navbar_container {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: var(--navbar--height);
+    padding-top: var(--space-m);
+    padding-bottom: var(--space-m);
   }
   .navbar_logo {
-    font-family: var(--font-family--heading);
-    font-size: var(--font-size--text-large);
+    font-size: var(--fs-body-large);
+    font-weight: var(--fw-medium);
+    letter-spacing: var(--ls-tight);
   }
   .navbar_menu {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: var(--space-l);
   }
   .navbar_link {
-    color: var(--text-color--text-secondary);
+    color: var(--color-text-muted);
   }
   .navbar_link:hover,
   .navbar_link.w--current {
-    color: var(--text-color--text-primary);
+    color: var(--color-text);
   }
   .navbar_menu-button {
     display: none;
-    width: 2rem;
-    height: 2rem;
-    position: relative;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: var(--space-2xs) 0;
   }
-  .navbar_menu-icon,
-  .navbar_menu-icon::before {
-    position: absolute;
-    left: 0.25rem;
-    right: 0.25rem;
-    height: 1px;
-    background-color: var(--text-color--text-primary);
+  .navbar_menu-line {
+    display: block;
+    width: var(--space-m);
+    height: var(--border-hairline);
+    background-color: var(--color-text);
   }
-  .navbar_menu-icon { top: 0.75rem; }
-  .navbar_menu-icon::before { content: ""; top: 0.5rem; left: 0; right: 0; }
 
+  /* Layout-only change at Tablet: links collapse into a dropdown menu */
   @media screen and (max-width: 991px) {
-    .navbar_menu-button { display: block; }
+    .navbar_menu-button { display: flex; }
     .navbar_menu {
       display: none;
       position: absolute;
@@ -105,12 +105,11 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
       right: 0;
       flex-direction: column;
       align-items: flex-start;
-      gap: 1rem;
-      padding: 1.5rem var(--site-padding--global) 2rem;
-      background-color: var(--background-color--background-primary);
-      border-bottom: var(--border-width--main) solid var(--border-color--border-primary);
+      gap: var(--space-s);
+      padding: var(--space-m) var(--page-gutter) var(--space-l);
+      background-color: var(--color-background);
+      border-bottom: var(--border-hairline) solid var(--color-border);
     }
     .navbar_menu.is-open { display: flex; }
-    .navbar_link { font-size: var(--font-size--text-large); }
   }
 </style>

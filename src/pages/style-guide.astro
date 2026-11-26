@@ -1,107 +1,165 @@
 ---
-// PAGE: Style Guide — previews every variable and utility class.
+// PAGE: Style Guide — previews every token and utility class.
+// Source of truth for values: docs/design-tokens.md → src/styles/tokens.css
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/global/PageHeader.astro";
 
-const colorGroups = [
-  {
-    title: "Base colors",
-    vars: [
-      "--base-color-neutral--white",
-      "--base-color-neutral--neutral-lightest",
-      "--base-color-neutral--neutral-lighter",
-      "--base-color-neutral--neutral-light",
-      "--base-color-neutral--neutral",
-      "--base-color-neutral--neutral-dark",
-      "--base-color-neutral--neutral-darker",
-      "--base-color-neutral--neutral-darkest",
-      "--base-color-neutral--black",
-      "--base-color-brand--primary",
-      "--base-color-brand--accent",
-      "--base-color-system--error",
-      "--base-color-system--success",
-    ],
-  },
-  {
-    title: "Theme colors",
-    vars: [
-      "--background-color--background-primary",
-      "--background-color--background-secondary",
-      "--background-color--background-alternate",
-      "--text-color--text-primary",
-      "--text-color--text-secondary",
-      "--text-color--text-alternate",
-      "--text-color--text-accent",
-      "--border-color--border-primary",
-      "--border-color--border-secondary",
-    ],
-  },
+const palette = [
+  "--white", "--stone-100", "--stone-300", "--concrete-400", "--concrete-600",
+  "--blue-100", "--blue-300", "--blue-500", "--blue-700", "--ink-700", "--ink-900",
 ];
-
-const headings = ["h1", "h2", "h3", "h4", "h5", "h6"];
-const textSizes = ["large", "medium", "regular", "small", "tiny"];
-const spaces = ["tiny", "xxsmall", "xsmall", "small", "medium", "large", "xlarge", "xxlarge", "huge", "xhuge", "xxhuge"];
+const semantic = [
+  "--color-text", "--color-text-muted", "--color-text-inverse", "--color-text-on-accent",
+  "--color-background", "--color-background-inverse", "--color-border",
+  "--color-accent", "--color-accent-hover", "--color-accent-subtle",
+];
+const headings = [
+  { cls: "heading-style-display", token: "--fs-display" },
+  { cls: "heading-style-h1", token: "--fs-h1" },
+  { cls: "heading-style-h2", token: "--fs-h2" },
+  { cls: "heading-style-h3", token: "--fs-h3" },
+  { cls: "heading-style-h4", token: "--fs-h4" },
+  { cls: "heading-style-h5", token: "--fs-h5" },
+  { cls: "heading-style-h6", token: "--fs-h6" },
+];
+const textSizes = [
+  { cls: "text-size-large", token: "--fs-body-large" },
+  { cls: "text-size-regular", token: "--fs-body" },
+  { cls: "text-size-small", token: "--fs-small" },
+  { cls: "text-size-caption", token: "--fs-caption" },
+];
+const weights = [
+  { cls: "text-weight-thin", token: "--fw-thin" },
+  { cls: "text-weight-xlight", token: "--fw-extra-light" },
+  { cls: "text-weight-light", token: "--fw-light" },
+  { cls: "text-weight-normal", token: "--fw-regular" },
+  { cls: "text-weight-medium", token: "--fw-medium" },
+  { cls: "text-weight-semibold", token: "--fw-semibold" },
+  { cls: "text-weight-bold", token: "--fw-bold" },
+  { cls: "text-weight-xbold", token: "--fw-extra-bold" },
+  { cls: "text-weight-black", token: "--fw-black" },
+];
+const spaces = [
+  { cls: "xxxsmall", token: "--space-3xs" },
+  { cls: "xxsmall", token: "--space-2xs" },
+  { cls: "xsmall", token: "--space-xs" },
+  { cls: "small", token: "--space-s" },
+  { cls: "medium", token: "--space-m" },
+  { cls: "large", token: "--space-l" },
+  { cls: "xlarge", token: "--space-xl" },
+  { cls: "xxlarge", token: "--space-2xl" },
+  { cls: "section", token: "--space-section" },
+];
 const buttons = [
   { label: "Primary", cls: "button" },
   { label: "Secondary", cls: "button is-secondary" },
   { label: "Small", cls: "button is-small" },
-  { label: "Large", cls: "button is-large" },
   { label: "Text", cls: "button is-text" },
 ];
 ---
 
 <BaseLayout title="Style Guide">
-  <PageHeader eyebrow="Template" heading="Style Guide" subheading="Every variable and utility class in one place. Edit src/styles/variables.css and this page updates." />
+  <PageHeader eyebrow="Template" heading="Style Guide" subheading="Every token and utility class in one place." />
 
-  <!-- Colors -->
   <section class="section_style-guide">
     <div class="padding-global">
       <div class="container-large">
-        <div class="padding-bottom padding-xhuge">
-          {
-            colorGroups.map((group) => (
-              <div class="style-guide_group">
-                <h2 class="heading-style-h4 margin-bottom margin-medium">{group.title}</h2>
-                <div class="style-guide_color-grid">
-                  {group.vars.map((v) => (
-                    <div class="style-guide_color">
-                      <div class="style-guide_swatch" style={`background-color: var(${v})`} />
-                      <code class="text-size-tiny">{v}</code>
-                    </div>
-                  ))}
+        <div class="padding-bottom padding-section">
+          <!-- Colors -->
+          <div class="style-guide_group">
+            <h2 class="heading-style-h4 margin-bottom margin-large">Palette (primitives)</h2>
+            <div class="style-guide_color-grid">
+              {palette.map((v) => (
+                <div class="style-guide_color">
+                  <div class="style-guide_swatch" style={`background-color: var(${v})`} />
+                  <code class="text-size-caption">{v}</code>
                 </div>
-              </div>
-            ))
-          }
+              ))}
+            </div>
+          </div>
 
+          <div class="style-guide_group">
+            <h2 class="heading-style-h4 margin-bottom margin-large">Semantic — base mode</h2>
+            <div class="style-guide_color-grid">
+              {semantic.map((v) => (
+                <div class="style-guide_color">
+                  <div class="style-guide_swatch" style={`background-color: var(${v})`} />
+                  <code class="text-size-caption">{v}</code>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Same semantic tokens, inside an inverse-mode section -->
+  <section class="section_style-guide" data-mode="inverse">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-section-medium">
+          <h2 class="heading-style-h4 margin-bottom margin-large">Semantic — inverse mode</h2>
+          <div class="style-guide_color-grid">
+            {semantic.map((v) => (
+              <div class="style-guide_color">
+                <div class="style-guide_swatch" style={`background-color: var(${v})`} />
+                <code class="text-size-caption">{v}</code>
+              </div>
+            ))}
+          </div>
+          <div class="button-group margin-top margin-xlarge">
+            {buttons.map((b) => <a href="#" class={b.cls}>{b.label}</a>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section_style-guide">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-bottom padding-section">
           <!-- Typography -->
           <div class="style-guide_group">
-            <h2 class="heading-style-h4 margin-bottom margin-medium">Headings</h2>
+            <h2 class="heading-style-h4 margin-bottom margin-large">Headings</h2>
             {
               headings.map((h) => (
                 <div class="style-guide_row">
-                  <code class="text-size-tiny">heading-style-{h}</code>
-                  <div class={`heading-style-${h}`}>Architecture shapes how we live</div>
+                  <code class="text-size-caption">{h.cls}<br />{h.token}</code>
+                  <div class={h.cls}>Form follows light</div>
                 </div>
               ))
             }
           </div>
 
           <div class="style-guide_group">
-            <h2 class="heading-style-h4 margin-bottom margin-medium">Text sizes</h2>
+            <h2 class="heading-style-h4 margin-bottom margin-large">Text sizes</h2>
             {
-              textSizes.map((s) => (
+              textSizes.map((t) => (
                 <div class="style-guide_row">
-                  <code class="text-size-tiny">text-size-{s}</code>
-                  <p class={`text-size-${s}`}>Light, material and proportion form the quiet language of a building.</p>
+                  <code class="text-size-caption">{t.cls}<br />{t.token}</code>
+                  <p class={t.cls}>Light, material and proportion form the quiet language of a building.</p>
                 </div>
               ))
             }
           </div>
 
           <div class="style-guide_group">
-            <h2 class="heading-style-h4 margin-bottom margin-medium">Rich text</h2>
-            <div class="text-rich-text max-width-large">
+            <h2 class="heading-style-h4 margin-bottom margin-large">Font weights</h2>
+            {
+              weights.map((w) => (
+                <div class="style-guide_row">
+                  <code class="text-size-caption">{w.cls}<br />{w.token}</code>
+                  <p class={`text-size-large ${w.cls}`}>Bricolage Grotesque</p>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="style-guide_group">
+            <h2 class="heading-style-h4 margin-bottom margin-large">Rich text</h2>
+            <div class="text-rich-text max-width-text">
               <h2>Heading 2</h2>
               <p>Paragraph with a <a href="#">link</a> inside it. Rich text fields from the CMS render with these styles.</p>
               <h3>Heading 3</h3>
@@ -112,12 +170,12 @@ const buttons = [
 
           <!-- Spacing -->
           <div class="style-guide_group">
-            <h2 class="heading-style-h4 margin-bottom margin-medium">Spacing</h2>
+            <h2 class="heading-style-h4 margin-bottom margin-large">Spacing</h2>
             {
               spaces.map((s) => (
                 <div class="style-guide_row">
-                  <code class="text-size-tiny">margin-{s} / padding-{s}</code>
-                  <div class="style-guide_space" style={`width: var(--space--${s})`} />
+                  <code class="text-size-caption">margin-{s.cls} / padding-{s.cls}<br />{s.token}</code>
+                  <div class="style-guide_space" style={`width: var(${s.token})`} />
                 </div>
               ))
             }
@@ -125,7 +183,7 @@ const buttons = [
 
           <!-- Buttons -->
           <div class="style-guide_group">
-            <h2 class="heading-style-h4 margin-bottom margin-medium">Buttons</h2>
+            <h2 class="heading-style-h4 margin-bottom margin-large">Buttons</h2>
             <div class="button-group">
               {buttons.map((b) => <a href="#" class={b.cls}>{b.label}</a>)}
             </div>
@@ -138,38 +196,44 @@ const buttons = [
 
 <style is:global>
   .style-guide_group {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
-    border-top: var(--border-width--main) solid var(--border-color--border-primary);
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
+    border-top: var(--border-hairline) solid var(--color-border);
   }
   .style-guide_color-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-m);
   }
   .style-guide_color {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--space-2xs);
     word-break: break-all;
   }
   .style-guide_swatch {
     aspect-ratio: 3 / 2;
-    border: var(--border-width--main) solid var(--border-color--border-primary);
+    border: var(--border-hairline) solid var(--color-border);
   }
   .style-guide_row {
     display: grid;
-    grid-template-columns: 14rem 1fr;
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: var(--space-m);
     align-items: center;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+    padding-top: var(--space-s);
+    padding-bottom: var(--space-s);
   }
   .style-guide_space {
-    height: 1rem;
-    background-color: var(--base-color-brand--accent);
+    height: var(--space-s);
+    background-color: var(--color-accent);
+  }
+
+  /* Layout-only changes */
+  @media screen and (max-width: 991px) {
+    .style-guide_color-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media screen and (max-width: 767px) {
-    .style-guide_row { grid-template-columns: 1fr; gap: 0.5rem; }
+    .style-guide_color-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .style-guide_row { grid-template-columns: 1fr; gap: var(--space-2xs); }
   }
 </style>

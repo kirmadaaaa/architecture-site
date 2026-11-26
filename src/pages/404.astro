@@ -6,12 +6,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 <BaseLayout title="Page not found">
   <section class="section_404">
     <div class="padding-global">
-      <div class="container-small">
+      <div class="container-large">
         <div class="padding-section-large">
-          <div class="text-align-center">
-            <div class="text-size-small text-style-allcaps text-color-secondary">404</div>
-            <h1 class="heading-style-h2 margin-top margin-small">Page not found</h1>
-            <p class="text-size-medium text-color-secondary margin-top margin-small">The page you are looking for doesn't exist or has been moved.</p>
+          <div class="error-404_component">
+            <div class="error-404_code">404</div>
+            <h1 class="heading-style-h3">Page not found</h1>
+            <p class="text-size-large text-color-muted margin-top margin-small">The page you are looking for doesn't exist or has been moved.</p>
             <div class="margin-top margin-large">
               <a href="/" class="button">Back to home</a>
             </div>
@@ -21,3 +21,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </div>
   </section>
 </BaseLayout>
+
+<style is:global>
+  .error-404_component {
+    text-align: center;
+  }
+  .error-404_code {
+    font-size: var(--fs-error-code);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-solid);
+    letter-spacing: var(--ls-tighter);
+  }
+</style>

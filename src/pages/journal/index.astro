@@ -15,7 +15,7 @@ const posts = await getCollection("journal");
   <section class="section_journal">
     <div class="padding-global">
       <div class="container-large">
-        <div class="padding-bottom padding-xhuge">
+        <div class="padding-bottom padding-section">
           <CollectionList name="journal" count={posts.length}>
             {
               posts.map((post) => (

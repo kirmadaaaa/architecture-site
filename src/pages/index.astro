@@ -23,9 +23,9 @@ const posts = (await getCollection("journal")).slice(0, 3);
       <div class="container-large">
         <div class="padding-section-large">
           <div class="home-hero_component">
-            <h1 class="max-width-xlarge">Home hero heading placeholder</h1>
-            <div class="max-width-medium margin-top margin-medium">
-              <p class="text-size-large text-color-secondary">Home hero paragraph placeholder.</p>
+            <h1 class="home-hero_heading">Hero heading</h1>
+            <div class="max-width-text margin-top margin-medium">
+              <p class="text-size-large text-color-muted">Home hero paragraph placeholder.</p>
             </div>
             <div class="button-group margin-top margin-large">
               <a href="/work" class="button">View work</a>
@@ -87,6 +87,12 @@ const posts = (await getCollection("journal")).slice(0, 3);
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 1rem;
+    gap: var(--space-s);
+  }
+  .home-hero_heading {
+    font-size: var(--fs-hero);
+    line-height: var(--lh-solid);
+    letter-spacing: var(--ls-tighter);
+    margin-left: calc(-1 * var(--glyph-overhang));
   }
 </style>
