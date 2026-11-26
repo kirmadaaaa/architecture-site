@@ -1,20 +1,18 @@
 ---
 // PAGE: Home
-import { getCollection, getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CollectionList from "../components/cms/CollectionList.astro";
 import ProjectCard from "../components/cms/ProjectCard.astro";
 import JournalCard from "../components/cms/JournalCard.astro";
+import { getFeaturedProjects, getJournal, getCategoryNames } from "../lib/cms";
 import { site } from "../data/site";
 
-// Collection List: Projects, limit 3
-const projects = (await getCollection("projects")).slice(0, 3);
-const projectItems = await Promise.all(
-  projects.map(async (p) => ({ ...p, categoryEntry: await getEntry(p.data.category) })),
-);
+// Collection List: Projects, filter featured = true, sorted by order
+const featured = await getFeaturedProjects();
+const categoryNames = await getCategoryNames();
 
-// Collection List: Journal, limit 3
-const posts = (await getCollection("journal")).slice(0, 3);
+// Collection List: Journal, newest first, limit 3
+const latestJournal = await getJournal(3);
 ---
 
 <BaseLayout title={site.name}>
@@ -40,16 +38,16 @@ const posts = (await getCollection("journal")).slice(0, 3);
   <section class="section_home-projects">
     <div class="padding-global">
       <div class="container-large">
-        <div class="padding-section-medium">
-          <div class="home-projects_header margin-bottom margin-large">
+        <div class="padding-bottom padding-section">
+          <div class="home_section-header margin-bottom margin-large">
             <h2 class="heading-style-h3">Selected work</h2>
             <a href="/work" class="button is-text">All projects</a>
           </div>
-          <CollectionList name="home-projects" count={projectItems.length}>
+          <CollectionList name="home-projects" count={featured.length}>
             {
-              projectItems.map((p) => (
+              featured.map((project) => (
                 <div class="home-projects_item">
-                  <ProjectCard name={p.data.name} slug={p.id} categoryName={p.categoryEntry?.data.name} />
+                  <ProjectCard project={project} categoryName={categoryNames.get(project.data.category?.id ?? "")} />
                 </div>
               ))
             }
@@ -62,16 +60,16 @@ const posts = (await getCollection("journal")).slice(0, 3);
   <section class="section_home-journal">
     <div class="padding-global">
       <div class="container-large">
-        <div class="padding-section-medium">
-          <div class="home-projects_header margin-bottom margin-large">
+        <div class="padding-bottom padding-section">
+          <div class="home_section-header margin-bottom margin-large">
             <h2 class="heading-style-h3">Journal</h2>
-            <a href="/journal" class="button is-text">All posts</a>
+            <a href="/journal" class="button is-text">All entries</a>
           </div>
-          <CollectionList name="home-journal" count={posts.length}>
+          <CollectionList name="home-journal" count={latestJournal.length}>
             {
-              posts.map((post) => (
+              latestJournal.map((entry) => (
                 <div class="home-journal_item">
-                  <JournalCard name={post.data.name} slug={post.id} />
+                  <JournalCard entry={entry} />
                 </div>
               ))
             }
@@ -83,7 +81,7 @@ const posts = (await getCollection("journal")).slice(0, 3);
 </BaseLayout>
 
 <style is:global>
-  .home-projects_header {
+  .home_section-header {
     display: flex;
     justify-content: space-between;
     align-items: baseline;

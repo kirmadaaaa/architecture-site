@@ -1,28 +1,36 @@
 ---
 // COMPONENT: JournalCard — one Collection Item in a Journal Collection List.
+// Fields used: name, slug, cover_image, category (option), date, summary.
+import CmsImage from "./CmsImage.astro";
+import { formatDate, type JournalEntry } from "../../lib/cms";
+
 interface Props {
-  name: string;
-  slug: string;
+  entry: JournalEntry;
 }
-const { name, slug } = Astro.props;
+const { entry } = Astro.props;
+const { name, slug, cover_image, category, date, summary } = entry.data;
+const meta = [category, formatDate(date)].filter(Boolean).join(" · ");
 ---
 
 <a href={`/journal/${slug}`} class="journal_card">
   <div class="journal_card-image-wrapper">
-    <div class="image-placeholder"></div>
+    <CmsImage image={cover_image} />
   </div>
+  {meta && <div class="text-size-caption text-style-allcaps text-color-muted">{meta}</div>}
   <h3 class="heading-style-h5">{name}</h3>
+  {summary && <p class="text-size-small text-color-muted">{summary}</p>}
 </a>
 
 <style is:global>
   .journal_card {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-small);
+    gap: var(--spacing-xxsmall);
     color: var(--text-primary);
   }
   .journal_card-image-wrapper {
     aspect-ratio: 3 / 2;
     overflow: hidden;
+    margin-bottom: var(--spacing-xxsmall);
   }
 </style>

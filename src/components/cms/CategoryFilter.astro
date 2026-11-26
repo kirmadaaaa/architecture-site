@@ -1,0 +1,40 @@
+---
+// COMPONENT: CategoryFilter — "All" + one link per category (Collection List: Categories).
+// Used on /work (current = "All") and on each category page (current = that category).
+import { getCategories } from "../../lib/cms";
+
+interface Props {
+  current?: string; // category slug; leave empty on /work
+}
+const { current } = Astro.props;
+const categories = await getCategories();
+---
+
+<div class="category-filter_component margin-bottom margin-large">
+  <a href="/work" class:list={["category-filter_link", { "w--current": !current }]}>All</a>
+  {
+    categories.map((c) => (
+      <a href={`/categories/${c.id}`} class:list={["category-filter_link", { "w--current": c.id === current }]}>
+        {c.data.name}
+      </a>
+    ))
+  }
+</div>
+
+<style is:global>
+  .category-filter_component {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xxsmall) var(--spacing-medium);
+  }
+  .category-filter_link {
+    color: var(--text-muted);
+  }
+  .category-filter_link:hover,
+  .category-filter_link.w--current {
+    color: var(--text-primary);
+  }
+  .category-filter_link.w--current {
+    text-decoration: underline;
+  }
+</style>

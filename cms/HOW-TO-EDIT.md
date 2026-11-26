@@ -1,0 +1,119 @@
+# How to edit the CMS
+
+All projects, journal entries and categories live in three files in this `cms/` folder. You never need to touch the page code to add, change or remove them. Think of each file as a Webflow CMS Collection, and each `{ ... }` block in it as one Collection Item.
+
+| Collection | File | Images go in |
+|---|---|---|
+| Projects | `cms/projects.json` | `public/images/projects/<slug>/` |
+| Journal | `cms/journal.json` | `public/images/journal/<slug>/` |
+| Categories | `cms/categories.json` | (no images) |
+
+`cms/schema.json` lists every field, its type and any help text. Check it when you're unsure what a field expects.
+
+---
+
+## Before you start
+
+- Open the project folder in VS Code and run `npm run dev` in the terminal. Keep http://localhost:4321 open: the site updates every time you save.
+- **If something is wrong, the terminal shows a red error** naming the collection, the item and the field, e.g. `projects → brick-house data does not match collection schema. year: Expected type "number", received "string"`. Fix it, save, and the page comes back.
+- JSON is strict about punctuation:
+  - Text goes in "double quotes". Numbers (`year`, `area`, `order`) and `true`/`false` do not.
+  - Every item and every field is separated by a comma, **except the last one** in a list.
+  - VS Code underlines mistakes in red. Right-click → **Format Document** tidies the indentation.
+
+---
+
+## Add a project
+
+1. **Pick a slug.** Lowercase, words joined with hyphens, unique: `lake-house`. It becomes the page URL: `/projects/lake-house`.
+2. **Add the images** in a new folder `public/images/projects/lake-house/`. Suggested names:
+   `hero.jpg`, `cover.jpg`, `floor-plan.jpg`, `gallery-1.jpg`, `gallery-2.jpg` …
+3. **Copy an existing project** in `cms/projects.json` (from its `{` to its matching `}`), paste it where you want it, and put a comma between it and its neighbour.
+4. **Change every field** in the copy:
+
+| Field | What to enter |
+|---|---|
+| `name` | Project name |
+| `slug` | The slug from step 1 |
+| `featured` | `true` to show it on the home page, otherwise `false` |
+| `order` | Position on the Work page: `1` shows first. Renumber the others if needed. |
+| `hero_image`, `cover_image`, `floor_plan` | `{ "src": "/images/projects/lake-house/hero.jpg", "alt": "Describe the image" }`. `src` starts at `/images/`, without `public`. |
+| `summary` | One or two sentences (used for search engines and listings) |
+| `one_liner` | One short sentence shown under the title |
+| `location` | e.g. `"Lake Como, Italy"` |
+| `year` | A number, e.g. `2025` |
+| `area` | Square metres as a number, e.g. `420`. The site shows it as "420 m²". |
+| `category` | The **slug** of a category from `categories.json`: `"renovation"`, `"interiors"` or `"residential"` |
+| `description` | Rich text written as HTML (see "Writing rich text" below) |
+| `gallery` | A list of images in square brackets. Any number works: `[ { "src": "…", "alt": "…" }, { … } ]` |
+| `architecture`, `interiors`, `structural_engineer`, `landscape`, `photography` | Credit names. Leave as `""` to hide that row and its label. |
+| `status` | Exactly `"Completed"` or `"In progress"` |
+
+5. Save. The project now appears on the Work page, on its category page, on the home page (if `featured`), and gets its own page.
+
+## Edit a project
+
+Change the field in `cms/projects.json` and save. To **reorder** projects, change the `order` numbers. To **replace an image**, put the new file in the project's image folder and update its `src`. If you keep the same file name and path, you don't need to edit the JSON at all.
+
+## Remove a project
+
+Delete its whole `{ … }` block from `cms/projects.json` (and the comma before or after it), then delete its folder in `public/images/projects/`.
+
+---
+
+## Add a journal entry
+
+1. Pick a slug, e.g. `building-with-clay`.
+2. Put the cover image in `public/images/journal/building-with-clay/`, e.g. `cover.jpg`.
+3. Copy an existing entry in `cms/journal.json` and change:
+
+| Field | What to enter |
+|---|---|
+| `name` | Title |
+| `slug` | The slug |
+| `cover_image` | `{ "src": "/images/journal/building-with-clay/cover.jpg", "alt": "Describe the image" }` |
+| `category` | Exactly one of `"Process"`, `"Materials"`, `"Light"`, `"Essay"`. This is a fixed option list, not linked to the project categories. |
+| `date` | `"2026-11-30T09:00:00Z"` (year-month-day, then the time). Shown as "30 November 2026". |
+| `summary` | One or two sentences, shown on cards and under the title |
+| `body` | Rich text written as HTML (see below) |
+
+Entries are sorted **newest first** automatically, so their position in the file doesn't matter. The home page shows the 3 newest.
+
+## Edit or remove a journal entry
+
+Same as projects: edit the field, or delete the whole `{ … }` block and its image folder.
+
+---
+
+## Categories
+
+`cms/categories.json` holds the project categories. They appear in the Work page filter **in the order listed in the file**, and each gets its own page at `/categories/<slug>`.
+
+- **Add:** copy an entry and change `name` and `slug`.
+- **Rename:** change `name` only. Changing the `slug` breaks every project that points to it.
+- **Remove:** first change the `category` of every project using it, then delete the entry. If a project still points to a missing category, the terminal shows a red ERROR naming that project. The site still builds, but that project shows no category, so fix it.
+
+---
+
+## Writing rich text
+
+`description` (projects) and `body` (journal) are HTML inside one pair of quotes:
+
+```json
+"body": "<p>First paragraph.</p><h2>A subheading</h2><p>Another paragraph with a <a href=\"/work\">link</a>.</p>"
+```
+
+- `<p>…</p>` paragraph · `<h2>` / `<h3>` subheadings · `<a href="…">` link · `<ul><li>…</li></ul>` list · `<blockquote>` quote
+- Inside the text, write a double quote as `\"` (as in the link above). Apostrophes (') are fine as they are.
+
+---
+
+## Publishing your changes
+
+Saving updates your local preview only. To put the changes online, commit and push in the VS Code terminal:
+
+```
+git add cms public/images
+git commit -m "Add Lake House project"
+git push
+```

@@ -325,6 +325,7 @@ ol {
 
 /* Images — a cover-fit image inside a sized wrapper */
 .image-cover { width: 100%; height: 100%; object-fit: cover; }
+.image-contain { width: 100%; height: 100%; object-fit: contain; }
 /* Placeholder until real CMS images exist */
 .image-placeholder {
   width: 100%;

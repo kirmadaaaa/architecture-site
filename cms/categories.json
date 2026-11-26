@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Renovation",
+    "slug": "renovation"
+  },
+  {
+    "name": "Interiors",
+    "slug": "interiors"
+  },
+  {
+    "name": "Residential",
+    "slug": "residential"
+  }
+]

@@ -1,31 +1,69 @@
 ---
-// CMS TEMPLATE PAGE: Journal — one page is generated per Journal item.
-import { getCollection, render } from "astro:content";
+// CMS TEMPLATE PAGE: Journal — one page per item in cms/journal.json.
+// Sections: category + date, title, cover image, body.
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHeader from "../../components/global/PageHeader.astro";
+import CmsImage from "../../components/cms/CmsImage.astro";
+import { getJournal, formatDate } from "../../lib/cms";
 
-// Tells Astro which pages to create: one per CMS item, URL = item slug
 export async function getStaticPaths() {
-  const posts = await getCollection("journal");
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const entries = await getJournal();
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post); // the Rich Text body
+const { entry } = Astro.props;
+const j = entry.data;
+const meta = [j.category, formatDate(j.date)].filter(Boolean).join(" · ");
 ---
 
-<BaseLayout title={post.data.name}>
-  <PageHeader eyebrow="Journal" heading={post.data.name} />
-
-  <article class="section_journal-post">
-    <div class="padding-global">
-      <div class="container-large">
-        <div class="padding-bottom padding-section">
-          <div class="text-rich-text max-width-text align-center">
-            <Content />
+<BaseLayout title={j.name} description={j.summary}>
+  <article>
+    <header class="section_journal-header">
+      <div class="padding-global">
+        <div class="container-large">
+          <div class="padding-top padding-section">
+            <div class="max-width-text align-center">
+              {meta && (
+                <div class="text-size-caption text-style-allcaps text-color-muted margin-bottom margin-medium">
+                  {j.date ? <time datetime={j.date.toISOString()}>{meta}</time> : meta}
+                </div>
+              )}
+              <h1 class="heading-style-h2">{j.name}</h1>
+              {j.summary && <p class="text-size-large text-color-muted margin-top margin-medium">{j.summary}</p>}
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </header>
+
+    {j.cover_image && (
+      <section class="section_journal-cover">
+        <div class="padding-global">
+          <div class="container-large">
+            <div class="journal-cover_image-wrapper margin-top margin-xlarge">
+              <CmsImage image={j.cover_image} eager />
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {j.body && (
+      <section class="section_journal-body">
+        <div class="padding-global">
+          <div class="container-large">
+            <div class="padding-section-medium">
+              <div class="text-rich-text max-width-text align-center" set:html={j.body} />
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
   </article>
 </BaseLayout>
+
+<style is:global>
+  .journal-cover_image-wrapper {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+</style>

@@ -1,40 +1,73 @@
-// CMS COLLECTIONS — the equivalent of Webflow's CMS Collection settings.
+// CMS COLLECTIONS — loads the JSON files in /cms (the source of truth).
 //
-// Each collection = a folder in src/content/<collection>/
-// Each CMS item   = one .md file in that folder
-//   - the FILENAME is the item's Slug      (villa-norte.md → /projects/villa-norte)
-//   - the frontmatter (between the ---) holds the fields
-//   - the text below the frontmatter is the Rich Text body
+// This file only describes HOW to read cms/*.json. It contains no content.
+// Field names and types mirror cms/schema.json exactly. If schema.json
+// changes, update the matching schema below.
 //
-// The `schema` below is the field list. If an item is missing a required
-// field or has the wrong type, the build stops with a clear error —
-// like Webflow refusing to publish an item with an empty required field.
-//
-// TODO: replace the placeholder fields with the real field lists.
+// If a JSON item has a wrong type (e.g. text where a number is expected),
+// the build stops with an error naming the item and field — like Webflow
+// refusing to publish. A reference to a category that doesn't exist logs a
+// red ERROR naming the project, but the build continues.
 
 import { defineCollection, reference } from "astro:content";
-import { glob } from "astro/loaders";
+import { file } from "astro/loaders";
 import { z } from "astro/zod";
 
+// Each CMS item's slug becomes its ID (used in URLs and references).
+const bySlug = (text: string) =>
+  (JSON.parse(text) as Array<{ slug: string }>).map((item) => ({ id: item.slug, ...item }));
+
+// Field types from schema.json
+const image = z.object({ src: z.string(), alt: z.string() }); // "image"
+const plainText = z.string(); // "plain_text"
+const richText = z.string(); // "rich_text" (HTML)
+const optionalText = z.string().optional().default(""); // hideIfEmpty fields
+
 const categories = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/categories" }),
+  loader: file("cms/categories.json", { parser: bySlug }),
   schema: z.object({
-    name: z.string(), // Webflow "Name" (required)
+    name: plainText,
+    slug: z.string(),
   }),
 });
 
 const projects = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+  loader: file("cms/projects.json", { parser: bySlug }),
   schema: z.object({
-    name: z.string(),
-    category: reference("categories"), // Reference field → Categories
+    name: plainText,
+    slug: z.string(),
+    featured: z.boolean().default(false),
+    order: z.number().optional(),
+    hero_image: image.optional(),
+    cover_image: image.optional(),
+    floor_plan: image.optional(),
+    summary: plainText.optional(),
+    one_liner: plainText.optional(),
+    location: plainText.optional(),
+    year: z.number().optional(),
+    area: z.number().optional(),
+    category: reference("categories").optional(),
+    description: richText.optional(),
+    gallery: z.array(image).default([]),
+    architecture: optionalText,
+    interiors: optionalText,
+    structural_engineer: optionalText,
+    landscape: optionalText,
+    photography: optionalText,
+    status: z.enum(["Completed", "In progress"]).optional(),
   }),
 });
 
 const journal = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/journal" }),
+  loader: file("cms/journal.json", { parser: bySlug }),
   schema: z.object({
-    name: z.string(),
+    name: plainText,
+    slug: z.string(),
+    cover_image: image.optional(),
+    category: z.enum(["Process", "Materials", "Light", "Essay"]).optional(),
+    date: z.coerce.date().optional(),
+    summary: plainText.optional(),
+    body: richText.optional(),
   }),
 });
 

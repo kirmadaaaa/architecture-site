@@ -1,0 +1,300 @@
+[
+  {
+    "name": "Mountain House",
+    "slug": "mountain-house",
+    "featured": true,
+    "order": 1,
+    "hero_image": {
+      "src": "/images/projects/mountain-house/hero.svg",
+      "alt": "Mountain House – hero"
+    },
+    "cover_image": {
+      "src": "/images/projects/mountain-house/cover.svg",
+      "alt": "Mountain House – cover"
+    },
+    "floor_plan": {
+      "src": "/images/projects/mountain-house/floor-plan.svg",
+      "alt": "Mountain House – floor plan"
+    },
+    "summary": "A family home set into a steep alpine hillside, built from local larch and quarried stone.",
+    "one_liner": "A timber and stone retreat that follows the slope instead of fighting it.",
+    "location": "Val Gardena, Italy",
+    "year": 2023,
+    "area": 420,
+    "category": "residential",
+    "description": "<p>The house steps down the hillside in three stone-based volumes, each topped by a low timber roof that reads as a continuation of the surrounding slope. Rooms are arranged so that every living space looks out across the valley.</p><p>Larch cladding was sourced within thirty kilometres of the site. Inside, thick stone walls hold heat from the wood stove through the night, keeping energy use low through long winters.</p>",
+    "gallery": [
+      {
+        "src": "/images/projects/mountain-house/gallery-1.svg",
+        "alt": "Mountain House – image 1"
+      },
+      {
+        "src": "/images/projects/mountain-house/gallery-2.svg",
+        "alt": "Mountain House – image 2"
+      },
+      {
+        "src": "/images/projects/mountain-house/gallery-3.svg",
+        "alt": "Mountain House – image 3"
+      },
+      {
+        "src": "/images/projects/mountain-house/gallery-4.svg",
+        "alt": "Mountain House – image 4"
+      },
+      {
+        "src": "/images/projects/mountain-house/gallery-5.svg",
+        "alt": "Mountain House – image 5"
+      }
+    ],
+    "architecture": "Studio Alder & Pine",
+    "interiors": "Marta Ruiz Interiors",
+    "structural_engineer": "Kessler Engineering",
+    "landscape": "Alpine Ground Landscape",
+    "photography": "Elena Voss",
+    "status": "Completed"
+  },
+  {
+    "name": "Alberto Apartment",
+    "slug": "alberto-apartment",
+    "featured": true,
+    "order": 2,
+    "hero_image": {
+      "src": "/images/projects/alberto-apartment/hero.svg",
+      "alt": "Alberto Apartment – hero"
+    },
+    "cover_image": {
+      "src": "/images/projects/alberto-apartment/cover.svg",
+      "alt": "Alberto Apartment – cover"
+    },
+    "floor_plan": {
+      "src": "/images/projects/alberto-apartment/floor-plan.svg",
+      "alt": "Alberto Apartment – floor plan"
+    },
+    "summary": "A full interior redesign of a 1930s apartment, replacing a maze of small rooms with calm, connected space.",
+    "one_liner": "A compact city apartment reorganised around one long wall of oak joinery.",
+    "location": "Milan, Italy",
+    "year": 2022,
+    "area": 135,
+    "category": "interiors",
+    "description": "<p>The original plan was a sequence of dark corridors and closed rooms. By removing two non-structural walls, the kitchen, dining and living areas now share one bright space with views to the courtyard.</p><p>A continuous oak wall hides storage, a desk and a folding bed, so the apartment adapts easily between daily life and guests.</p>",
+    "gallery": [
+      {
+        "src": "/images/projects/alberto-apartment/gallery-1.svg",
+        "alt": "Alberto Apartment – image 1"
+      },
+      {
+        "src": "/images/projects/alberto-apartment/gallery-2.svg",
+        "alt": "Alberto Apartment – image 2"
+      },
+      {
+        "src": "/images/projects/alberto-apartment/gallery-3.svg",
+        "alt": "Alberto Apartment – image 3"
+      },
+      {
+        "src": "/images/projects/alberto-apartment/gallery-4.svg",
+        "alt": "Alberto Apartment – image 4"
+      },
+      {
+        "src": "/images/projects/alberto-apartment/gallery-5.svg",
+        "alt": "Alberto Apartment – image 5"
+      }
+    ],
+    "architecture": "Studio Alder & Pine",
+    "interiors": "Giulia Ferraro Design",
+    "structural_engineer": "",
+    "landscape": "",
+    "photography": "Tomas Lind",
+    "status": "Completed"
+  },
+  {
+    "name": "Brick House",
+    "slug": "brick-house",
+    "featured": false,
+    "order": 3,
+    "hero_image": {
+      "src": "/images/projects/brick-house/hero.svg",
+      "alt": "Brick House – hero"
+    },
+    "cover_image": {
+      "src": "/images/projects/brick-house/cover.svg",
+      "alt": "Brick House – cover"
+    },
+    "floor_plan": {
+      "src": "/images/projects/brick-house/floor-plan.svg",
+      "alt": "Brick House – floor plan"
+    },
+    "summary": "A careful renovation that keeps the original brick structure and adds light, a courtyard and a new roof.",
+    "one_liner": "A tired 1950s brick house, opened up and given a courtyard.",
+    "location": "Ghent, Belgium",
+    "year": 2021,
+    "area": 310,
+    "category": "renovation",
+    "description": "<p>The existing brick walls were sound, so the design keeps them. A cut through the middle of the plan creates a small courtyard that brings daylight into the deepest rooms.</p><p>New openings are framed in steel and set flush with the brick, so old and new can be told apart without competing.</p>",
+    "gallery": [
+      {
+        "src": "/images/projects/brick-house/gallery-1.svg",
+        "alt": "Brick House – image 1"
+      },
+      {
+        "src": "/images/projects/brick-house/gallery-2.svg",
+        "alt": "Brick House – image 2"
+      },
+      {
+        "src": "/images/projects/brick-house/gallery-3.svg",
+        "alt": "Brick House – image 3"
+      },
+      {
+        "src": "/images/projects/brick-house/gallery-4.svg",
+        "alt": "Brick House – image 4"
+      }
+    ],
+    "architecture": "Verhaegen Architecten",
+    "interiors": "",
+    "structural_engineer": "Dewit Structural",
+    "landscape": "Courtyard Lab",
+    "photography": "Elena Voss",
+    "status": "Completed"
+  },
+  {
+    "name": "Terrace House",
+    "slug": "terrace-house",
+    "featured": true,
+    "order": 4,
+    "hero_image": {
+      "src": "/images/projects/terrace-house/hero.svg",
+      "alt": "Terrace House – hero"
+    },
+    "cover_image": {
+      "src": "/images/projects/terrace-house/cover.svg",
+      "alt": "Terrace House – cover"
+    },
+    "floor_plan": {
+      "src": "/images/projects/terrace-house/floor-plan.svg",
+      "alt": "Terrace House – floor plan"
+    },
+    "summary": "A narrow urban house that gains space by turning its roof and setbacks into planted terraces.",
+    "one_liner": "Four terraces stacked down a hillside, each one a different room outdoors.",
+    "location": "Lisbon, Portugal",
+    "year": 2024,
+    "area": 380,
+    "category": "residential",
+    "description": "<p>On a tight plot with a steep fall to the river, the house is organised as a stack of floors that each open onto their own terrace.</p><p>Planting on every level cools the house in summer and softens the view from the street above.</p>",
+    "gallery": [
+      {
+        "src": "/images/projects/terrace-house/gallery-1.svg",
+        "alt": "Terrace House – image 1"
+      },
+      {
+        "src": "/images/projects/terrace-house/gallery-2.svg",
+        "alt": "Terrace House – image 2"
+      },
+      {
+        "src": "/images/projects/terrace-house/gallery-3.svg",
+        "alt": "Terrace House – image 3"
+      },
+      {
+        "src": "/images/projects/terrace-house/gallery-4.svg",
+        "alt": "Terrace House – image 4"
+      },
+      {
+        "src": "/images/projects/terrace-house/gallery-5.svg",
+        "alt": "Terrace House – image 5"
+      }
+    ],
+    "architecture": "Atelier Costa Menezes",
+    "interiors": "Marta Ruiz Interiors",
+    "structural_engineer": "Estrutura Lda",
+    "landscape": "Jardins do Tejo",
+    "photography": "",
+    "status": "Completed"
+  },
+  {
+    "name": "Pavilion House",
+    "slug": "pavilion-house",
+    "featured": false,
+    "order": 5,
+    "hero_image": {
+      "src": "/images/projects/pavilion-house/hero.svg",
+      "alt": "Pavilion House – hero"
+    },
+    "cover_image": {
+      "src": "/images/projects/pavilion-house/cover.svg",
+      "alt": "Pavilion House – cover"
+    },
+    "floor_plan": {
+      "src": "/images/projects/pavilion-house/floor-plan.svg",
+      "alt": "Pavilion House – floor plan"
+    },
+    "summary": "A house in the pines, divided into small pavilions to keep every room close to the outdoors.",
+    "one_liner": "A single-storey house made of light pavilions connected by shaded walkways.",
+    "location": "Mallorca, Spain",
+    "year": 2026,
+    "area": 210,
+    "category": "residential",
+    "description": "<p>Instead of one large volume, the house is split into five pavilions for sleeping, living, cooking, working and guests, linked by covered walkways under the pines.</p><p>Construction is currently on site. Completed photography will be added once the project is finished.</p>",
+    "gallery": [
+      {
+        "src": "/images/projects/pavilion-house/gallery-1.svg",
+        "alt": "Pavilion House – image 1"
+      },
+      {
+        "src": "/images/projects/pavilion-house/gallery-2.svg",
+        "alt": "Pavilion House – image 2"
+      }
+    ],
+    "architecture": "Taller Serra",
+    "interiors": "Taller Serra",
+    "structural_engineer": "Balear Ingenieros",
+    "landscape": "",
+    "photography": "",
+    "status": "In progress"
+  },
+  {
+    "name": "Stone House",
+    "slug": "stone-house",
+    "featured": false,
+    "order": 6,
+    "hero_image": {
+      "src": "/images/projects/stone-house/hero.svg",
+      "alt": "Stone House – hero"
+    },
+    "cover_image": {
+      "src": "/images/projects/stone-house/cover.svg",
+      "alt": "Stone House – cover"
+    },
+    "floor_plan": {
+      "src": "/images/projects/stone-house/floor-plan.svg",
+      "alt": "Stone House – floor plan"
+    },
+    "summary": "The renovation of a derelict hillside farmhouse, rebuilt with salvaged stone and lime plaster.",
+    "one_liner": "A ruined farmhouse brought back to life using its own fallen stone.",
+    "location": "Tuscany, Italy",
+    "year": 2022,
+    "area": 175,
+    "category": "renovation",
+    "description": "<p>When the team arrived, half of the farmhouse had collapsed. Every fallen stone was catalogued and reused, so the rebuilt walls match the original in colour and texture.</p><p>Inside, lime plaster and terracotta floors keep the rooms cool, and a new oak staircase is the only obviously modern element.</p>",
+    "gallery": [
+      {
+        "src": "/images/projects/stone-house/gallery-1.svg",
+        "alt": "Stone House – image 1"
+      },
+      {
+        "src": "/images/projects/stone-house/gallery-2.svg",
+        "alt": "Stone House – image 2"
+      },
+      {
+        "src": "/images/projects/stone-house/gallery-3.svg",
+        "alt": "Stone House – image 3"
+      },
+      {
+        "src": "/images/projects/stone-house/gallery-4.svg",
+        "alt": "Stone House – image 4"
+      }
+    ],
+    "architecture": "Studio Alder & Pine",
+    "interiors": "Giulia Ferraro Design",
+    "structural_engineer": "Rossi & Partners",
+    "landscape": "Alpine Ground Landscape",
+    "photography": "Tomas Lind",
+    "status": "Completed"
+  }
+]

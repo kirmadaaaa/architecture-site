@@ -1,60 +1,236 @@
 ---
-// CMS TEMPLATE PAGE: Projects — one page is generated per Project item.
-import { getCollection, getEntry, render } from "astro:content";
+// CMS TEMPLATE PAGE: Projects — one page per item in cms/projects.json.
+// Sections: hero, one-liner, facts, description, gallery, floor plan, credits.
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHeader from "../../components/global/PageHeader.astro";
+import CmsImage from "../../components/cms/CmsImage.astro";
+import { getProjects, getProjectCategory, formatArea } from "../../lib/cms";
 
 export async function getStaticPaths() {
-  const projects = await getCollection("projects");
+  const projects = await getProjects();
   return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
 }
 
 const { project } = Astro.props;
-const category = await getEntry(project.data.category); // follow the Reference field
-const { Content } = await render(project);
+const p = project.data;
+const category = await getProjectCategory(project); // follow the Reference field
+
+// Facts row — any empty fact is left out
+const facts = [
+  { label: "Location", value: p.location },
+  { label: "Year", value: p.year?.toString() },
+  { label: "Area", value: formatArea(p.area) },
+  { label: "Category", value: category?.data.name, href: category ? `/categories/${category.id}` : undefined },
+  { label: "Status", value: p.status },
+].filter((fact) => fact.value);
+
+// Credits — an empty field hides the row AND its label
+const credits = [
+  { label: "Architecture", value: p.architecture },
+  { label: "Interiors", value: p.interiors },
+  { label: "Structural engineer", value: p.structural_engineer },
+  { label: "Landscape", value: p.landscape },
+  { label: "Photography", value: p.photography },
+].filter((credit) => credit.value.trim() !== "");
 ---
 
-<BaseLayout title={project.data.name}>
-  <PageHeader heading={project.data.name}>
-    {
-      category && (
-        <a href={`/categories/${category.id}`} class="project-header_category-link margin-top margin-medium">
-          {category.data.name}
-        </a>
-      )
-    }
-  </PageHeader>
+<BaseLayout title={p.name} description={p.summary}>
+  <!-- Header: name + one-liner -->
+  <header class="section_project-header">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-top padding-section">
+          <h1 class="project-header_heading">{p.name}</h1>
+          {p.one_liner && (
+            <div class="max-width-text margin-top margin-large">
+              <p class="text-size-large text-color-muted">{p.one_liner}</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </header>
 
+  <!-- Hero image -->
   <section class="section_project-hero">
     <div class="padding-global">
       <div class="container-large">
-        <div class="project-hero_image-wrapper">
-          <div class="image-placeholder"></div>
+        <div class="project-hero_image-wrapper margin-top margin-xlarge">
+          <CmsImage image={p.hero_image} eager />
         </div>
       </div>
     </div>
   </section>
 
-  <article class="section_project-body">
-    <div class="padding-global">
-      <div class="container-large">
-        <div class="padding-section-large">
-          <div class="text-rich-text max-width-text align-center">
-            <Content />
+  <!-- Facts -->
+  {facts.length > 0 && (
+    <section class="section_project-facts">
+      <div class="padding-global">
+        <div class="container-large">
+          <dl class="project-facts_list">
+            {facts.map((fact) => (
+              <div class="project-facts_item">
+                <dt class="text-size-caption text-style-allcaps text-color-muted">{fact.label}</dt>
+                <dd class="project-facts_value">
+                  {fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Description (rich text) -->
+  {p.description && (
+    <section class="section_project-description">
+      <div class="padding-global">
+        <div class="container-large">
+          <div class="padding-section-medium">
+            <div class="text-rich-text max-width-text align-center" set:html={p.description} />
           </div>
         </div>
       </div>
-    </div>
-  </article>
+    </section>
+  )}
+
+  <!-- Gallery (multi-image; works with any number of images) -->
+  {p.gallery.length > 0 && (
+    <section class="section_project-gallery">
+      <div class="padding-global">
+        <div class="container-large">
+          <div class="project-gallery_list">
+            {p.gallery.map((image) => (
+              <div class="project-gallery_item">
+                <CmsImage image={image} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Floor plan -->
+  {p.floor_plan && (
+    <section class="section_project-plan">
+      <div class="padding-global">
+        <div class="container-large">
+          <div class="padding-section-medium">
+            <h2 class="heading-style-h4 margin-bottom margin-large">Floor plan</h2>
+            <div class="project-plan_image-wrapper">
+              <CmsImage image={p.floor_plan} fit="contain" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Credits (each empty field is hidden with its label; whole block hidden if all empty) -->
+  {credits.length > 0 && (
+    <section class="section_project-credits">
+      <div class="padding-global">
+        <div class="container-large">
+          <div class="padding-bottom padding-section">
+            <h2 class="heading-style-h4 margin-bottom margin-large">Credits</h2>
+            <dl class="project-credits_list">
+              {credits.map((credit) => (
+                <div class="project-credits_item">
+                  <dt class="text-color-muted">{credit.label}</dt>
+                  <dd>{credit.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
 </BaseLayout>
 
 <style is:global>
-  .project-header_category-link {
-    display: inline-block;
-    color: var(--text-muted);
+  .project-header_heading {
+    font-size: var(--font-size-page-title);
+    line-height: var(--line-height-solid);
+    letter-spacing: var(--letter-spacing-tighter);
+    margin-left: calc(-1 * var(--glyph-overhang));
   }
   .project-hero_image-wrapper {
     aspect-ratio: 16 / 9;
     overflow: hidden;
+  }
+
+  .project-facts_list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--spacing-medium);
+    margin: 0;
+    padding-top: var(--spacing-large);
+    padding-bottom: var(--spacing-large);
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .project-facts_item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-tiny);
+  }
+  .project-facts_value {
+    margin: 0;
+    font-size: var(--font-size-body-large);
+  }
+  .project-facts_value a {
+    text-decoration: underline;
+  }
+
+  /* Gallery: 2 columns; an odd last image spans the full width,
+     so 2, 3, 4 or 5 images all fill the grid without gaps */
+  .project-gallery_list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-medium);
+  }
+  .project-gallery_item {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  .project-gallery_item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-plan_image-wrapper {
+    aspect-ratio: 16 / 9;
+    border: var(--border-width-hairline) solid var(--border-primary);
+    padding: var(--spacing-large);
+  }
+
+  .project-credits_list {
+    margin: 0;
+    max-width: var(--max-width-text);
+  }
+  .project-credits_item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--spacing-medium);
+    padding-top: var(--spacing-small);
+    padding-bottom: var(--spacing-small);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .project-credits_item dd {
+    margin: 0;
+  }
+
+  /* Layout-only changes */
+  @media screen and (max-width: 991px) {
+    .project-facts_list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media screen and (max-width: 767px) {
+    .project-facts_list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .project-gallery_list { grid-template-columns: 1fr; }
+    .project-gallery_item:last-child:nth-child(odd) { aspect-ratio: 4 / 3; }
+  }
+  @media screen and (max-width: 479px) {
+    .project-credits_item { grid-template-columns: 1fr; gap: var(--spacing-tiny); }
   }
 </style>

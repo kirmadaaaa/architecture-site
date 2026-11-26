@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Room After Sunset",
+    "slug": "room-after-sunset",
+    "cover_image": {
+      "src": "/images/journal/room-after-sunset.svg",
+      "alt": "Room After Sunset"
+    },
+    "category": "Light",
+    "date": "2026-10-14T09:00:00Z",
+    "summary": "Why we design rooms for the hour after dark, when most people actually use them.",
+    "body": "<p>Most architectural photographs are taken at noon, but most homes are lived in after sunset. Our design process starts from that simple observation.</p><h2>Light you can live with</h2><p>We plan lighting in layers: low pools of warm light at eye level, a few carefully placed accents on texture, and almost nothing overhead. Walls and ceilings become soft reflectors rather than bright surfaces.</p><p>A room that feels good at nine in the evening, with one lamp and the window turning dark, usually works well at every other hour too.</p>"
+  },
+  {
+    "name": "The Stone That Was Already There",
+    "slug": "the-stone-that-was-already-there",
+    "cover_image": {
+      "src": "/images/journal/the-stone-that-was-already-there.svg",
+      "alt": "The Stone That Was Already There"
+    },
+    "category": "Materials",
+    "date": "2026-09-02T09:00:00Z",
+    "summary": "How rebuilding with salvaged stone shaped the Stone House more than any drawing did.",
+    "body": "<p>At the Stone House, the most important material was already on site, scattered across the hillside in the ruins of the old farmhouse.</p><h2>Catalogue before you build</h2><p>Before any design decisions, we photographed, numbered and sorted every stone by size and colour. That inventory decided the thickness of the walls and the size of the windows.</p><p>Reusing local material also saved transport, lowered costs and gave the new house a quiet sense of belonging that is difficult to design on purpose.</p>"
+  },
+  {
+    "name": "Every House Is Built Twice",
+    "slug": "every-house-is-built-twice",
+    "cover_image": {
+      "src": "/images/journal/every-house-is-built-twice.svg",
+      "alt": "Every House Is Built Twice"
+    },
+    "category": "Process",
+    "date": "2026-07-21T09:00:00Z",
+    "summary": "First on paper, then on site: why the second build is where the real decisions happen.",
+    "body": "<p>Every house is built twice: once in drawings and models, and again by the people who construct it. The two never match exactly, and that gap is where the best ideas appear.</p><h2>Drawings are a promise</h2><p>A drawing can only describe intent. On site, a mason suggests a better joint, or the light falls differently than expected, and the design has to answer.</p><p>We visit our projects weekly during construction for this reason. The second build is not a repair of the first. It is the part where the house becomes itself.</p>"
+  }
+]

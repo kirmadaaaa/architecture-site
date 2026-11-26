@@ -1,16 +1,14 @@
 ---
-// PAGE: Work — all projects + category links
-import { getCollection, getEntry } from "astro:content";
+// PAGE: Work — all projects (sorted by order) + category filter links
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/global/PageHeader.astro";
 import CollectionList from "../components/cms/CollectionList.astro";
 import ProjectCard from "../components/cms/ProjectCard.astro";
+import CategoryFilter from "../components/cms/CategoryFilter.astro";
+import { getProjects, getCategoryNames } from "../lib/cms";
 
-const categories = await getCollection("categories");
-const projects = await getCollection("projects");
-const projectItems = await Promise.all(
-  projects.map(async (p) => ({ ...p, categoryEntry: await getEntry(p.data.category) })),
-);
+const projects = await getProjects();
+const categoryNames = await getCategoryNames();
 ---
 
 <BaseLayout title="Work">
@@ -20,18 +18,12 @@ const projectItems = await Promise.all(
     <div class="padding-global">
       <div class="container-large">
         <div class="padding-bottom padding-section">
-          <!-- Collection List: Categories -->
-          <div class="category-filter_component margin-bottom margin-large">
-            <a href="/work" class="category-filter_link w--current">All</a>
-            {categories.map((c) => <a href={`/categories/${c.id}`} class="category-filter_link">{c.data.name}</a>)}
-          </div>
-
-          <!-- Collection List: Projects -->
-          <CollectionList name="work" count={projectItems.length} columns={2}>
+          <CategoryFilter />
+          <CollectionList name="work" count={projects.length} columns={2}>
             {
-              projectItems.map((p) => (
+              projects.map((project) => (
                 <div class="work_item">
-                  <ProjectCard name={p.data.name} slug={p.id} categoryName={p.categoryEntry?.data.name} />
+                  <ProjectCard project={project} categoryName={categoryNames.get(project.data.category?.id ?? "")} />
                 </div>
               ))
             }
@@ -41,18 +33,3 @@ const projectItems = await Promise.all(
     </div>
   </section>
 </BaseLayout>
-
-<style is:global>
-  .category-filter_component {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-xxsmall) var(--spacing-medium);
-  }
-  .category-filter_link {
-    color: var(--text-muted);
-  }
-  .category-filter_link.w--current {
-    color: var(--text-primary);
-    text-decoration: underline;
-  }
-</style>

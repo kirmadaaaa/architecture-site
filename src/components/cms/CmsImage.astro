@@ -1,0 +1,25 @@
+---
+// COMPONENT: CmsImage — renders a CMS image field { src, alt }.
+// Always outputs the alt text. If the field is empty, shows a grey placeholder.
+// Size it with a wrapper (e.g. an aspect-ratio wrapper class) around it.
+interface Props {
+  image?: { src: string; alt: string };
+  fit?: "cover" | "contain"; // cover = crop to fill, contain = show whole image (floor plans)
+  eager?: boolean; // true for above-the-fold images (hero)
+}
+const { image, fit = "cover", eager = false } = Astro.props;
+---
+
+{
+  image ? (
+    <img
+      src={image.src}
+      alt={image.alt}
+      class={fit === "contain" ? "image-contain" : "image-cover"}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  ) : (
+    <div class="image-placeholder" />
+  )
+}

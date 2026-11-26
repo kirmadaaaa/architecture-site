@@ -1,34 +1,40 @@
 ---
 // COMPONENT: ProjectCard — one Collection Item in a Projects Collection List.
-// Properties are bound to CMS fields by whoever uses the card.
+// Fields used: name, slug, cover_image, category (reference → name), location, year.
+import CmsImage from "./CmsImage.astro";
+import type { Project } from "../../lib/cms";
+
 interface Props {
-  name: string;
-  slug: string;
-  categoryName?: string;
+  project: Project;
+  categoryName?: string; // pass the referenced category's name
 }
-const { name, slug, categoryName } = Astro.props;
+const { project, categoryName } = Astro.props;
+const { name, slug, cover_image, location, year } = project.data;
+const meta = [location, year].filter(Boolean).join(", ");
 ---
 
 <a href={`/projects/${slug}`} class="projects_card">
   <div class="projects_card-image-wrapper">
-    <div class="image-placeholder"></div>
+    <CmsImage image={cover_image} />
   </div>
   <div class="projects_card-content">
     <h3 class="heading-style-h5">{name}</h3>
     {categoryName && <div class="text-size-small text-color-muted">{categoryName}</div>}
   </div>
+  {meta && <div class="text-size-small text-color-muted">{meta}</div>}
 </a>
 
 <style is:global>
   .projects_card {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-small);
+    gap: var(--spacing-xxsmall);
     color: var(--text-primary);
   }
   .projects_card-image-wrapper {
     aspect-ratio: 4 / 3;
     overflow: hidden;
+    margin-bottom: var(--spacing-xxsmall);
   }
   .projects_card-content {
     display: flex;

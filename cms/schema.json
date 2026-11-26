@@ -1,0 +1,183 @@
+{
+  "collections": {
+    "categories": {
+      "label": "Categories",
+      "file": "cms/categories.json",
+      "fields": [
+        {
+          "key": "name",
+          "type": "plain_text",
+          "required": true
+        },
+        {
+          "key": "slug",
+          "type": "slug",
+          "required": true
+        }
+      ]
+    },
+    "projects": {
+      "label": "Projects",
+      "file": "cms/projects.json",
+      "sortBy": {
+        "field": "order",
+        "direction": "asc"
+      },
+      "fields": [
+        {
+          "key": "name",
+          "type": "plain_text",
+          "required": true
+        },
+        {
+          "key": "slug",
+          "type": "slug",
+          "required": true
+        },
+        {
+          "key": "featured",
+          "type": "switch",
+          "default": false
+        },
+        {
+          "key": "order",
+          "type": "number",
+          "help": "Lower number shows first, starting at 1"
+        },
+        {
+          "key": "hero_image",
+          "type": "image"
+        },
+        {
+          "key": "cover_image",
+          "type": "image"
+        },
+        {
+          "key": "floor_plan",
+          "type": "image"
+        },
+        {
+          "key": "summary",
+          "type": "plain_text"
+        },
+        {
+          "key": "one_liner",
+          "type": "plain_text",
+          "help": "One-shot sentence"
+        },
+        {
+          "key": "location",
+          "type": "plain_text"
+        },
+        {
+          "key": "year",
+          "type": "number"
+        },
+        {
+          "key": "area",
+          "type": "number",
+          "help": "Square metres, e.g. 420. Display as '420 m²'"
+        },
+        {
+          "key": "category",
+          "type": "reference",
+          "collection": "categories"
+        },
+        {
+          "key": "description",
+          "type": "rich_text"
+        },
+        {
+          "key": "gallery",
+          "type": "multi_image"
+        },
+        {
+          "key": "architecture",
+          "type": "plain_text",
+          "hideIfEmpty": true,
+          "help": "Lead architect or studio. Leave empty to hide"
+        },
+        {
+          "key": "interiors",
+          "type": "plain_text",
+          "hideIfEmpty": true,
+          "help": "Interior designer or studio. Leave empty to hide"
+        },
+        {
+          "key": "structural_engineer",
+          "type": "plain_text",
+          "hideIfEmpty": true,
+          "help": "Structural engineering firm. Leave empty to hide"
+        },
+        {
+          "key": "landscape",
+          "type": "plain_text",
+          "hideIfEmpty": true,
+          "help": "Landscape architect. Leave empty to hide"
+        },
+        {
+          "key": "photography",
+          "type": "plain_text",
+          "hideIfEmpty": true,
+          "help": "Photographer credited for the project images. Leave empty to hide"
+        },
+        {
+          "key": "status",
+          "type": "option",
+          "options": [
+            "Completed",
+            "In progress"
+          ],
+          "help": "Shown on the project page"
+        }
+      ]
+    },
+    "journal": {
+      "label": "Journal",
+      "file": "cms/journal.json",
+      "sortBy": {
+        "field": "date",
+        "direction": "desc"
+      },
+      "fields": [
+        {
+          "key": "name",
+          "type": "plain_text",
+          "required": true
+        },
+        {
+          "key": "slug",
+          "type": "slug",
+          "required": true
+        },
+        {
+          "key": "cover_image",
+          "type": "image"
+        },
+        {
+          "key": "category",
+          "type": "option",
+          "options": [
+            "Process",
+            "Materials",
+            "Light",
+            "Essay"
+          ],
+          "help": "Option field, NOT a reference to the categories collection"
+        },
+        {
+          "key": "date",
+          "type": "date_time"
+        },
+        {
+          "key": "summary",
+          "type": "plain_text"
+        },
+        {
+          "key": "body",
+          "type": "rich_text"
+        }
+      ]
+    }
+  }
+}

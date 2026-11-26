@@ -1,21 +1,21 @@
 ---
-// CMS TEMPLATE PAGE: Categories — one page per Category, listing its projects.
-import { getCollection } from "astro:content";
+// CMS TEMPLATE PAGE: Categories — one page per category in cms/categories.json,
+// listing the projects whose Category reference points to it.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/global/PageHeader.astro";
 import CollectionList from "../../components/cms/CollectionList.astro";
 import ProjectCard from "../../components/cms/ProjectCard.astro";
+import CategoryFilter from "../../components/cms/CategoryFilter.astro";
+import { getCategories, getProjectsInCategory } from "../../lib/cms";
 
 export async function getStaticPaths() {
-  const categories = await getCollection("categories");
+  const categories = await getCategories();
   return categories.map((category) => ({ params: { slug: category.id }, props: { category } }));
 }
 
 const { category } = Astro.props;
-const categories = await getCollection("categories");
-
-// Collection List: Projects, filtered by "Category equals Current Category"
-const projects = await getCollection("projects", (p) => p.data.category.id === category.id);
+// Collection List: Projects, filter "Category equals Current Category", sorted by order
+const projects = await getProjectsInCategory(category.id);
 ---
 
 <BaseLayout title={category.data.name}>
@@ -25,22 +25,12 @@ const projects = await getCollection("projects", (p) => p.data.category.id === c
     <div class="padding-global">
       <div class="container-large">
         <div class="padding-bottom padding-section">
-          <div class="category-filter_component margin-bottom margin-large">
-            <a href="/work" class="category-filter_link">All</a>
-            {
-              categories.map((c) => (
-                <a href={`/categories/${c.id}`} class:list={["category-filter_link", { "w--current": c.id === category.id }]}>
-                  {c.data.name}
-                </a>
-              ))
-            }
-          </div>
-
+          <CategoryFilter current={category.id} />
           <CollectionList name="category" count={projects.length} columns={2} emptyText="No projects in this category yet.">
             {
-              projects.map((p) => (
+              projects.map((project) => (
                 <div class="category_item">
-                  <ProjectCard name={p.data.name} slug={p.id} categoryName={category.data.name} />
+                  <ProjectCard project={project} categoryName={category.data.name} />
                 </div>
               ))
             }

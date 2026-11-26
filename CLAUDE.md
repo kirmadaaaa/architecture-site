@@ -1,5 +1,6 @@
 @AGENTS.md
 @docs/design-tokens.md
+@cms/CMS-RULES.md
 
 # Project conventions
 
@@ -54,11 +55,14 @@ Template pages, Variables, combo classes).
 | Global classes / utilities | `src/styles/client-first.css` |
 | Components | `src/components/global/`, `src/components/cms/` |
 | Site settings / nav links | `src/data/site.ts` |
-| CMS collection fields | `src/content.config.ts` |
-| CMS items | `src/content/<collection>/<slug>.md` |
+| CMS fields (source of truth) | `cms/schema.json` |
+| CMS items | `cms/<collection>.json` + images in `public/images/<collection>/<slug>/` |
+| How the JSON is loaded | `src/content.config.ts` (mirrors schema.json) |
+| Collection List sort / filter, display formats | `src/lib/cms.ts` |
+| Editing guide for the owner | `cms/HOW-TO-EDIT.md` (keep it updated when the CMS changes) |
 | Collection Template pages | `src/pages/<collection>/[slug].astro` |
 | Static pages | `src/pages/*.astro` |
 
 ## Commands
 - `npm run dev` — local preview at http://localhost:4321
-- `npm run build` — production build (fails if a CMS item breaks its schema)
+- `npm run build` — production build (fails if a CMS item has a wrong field type)
