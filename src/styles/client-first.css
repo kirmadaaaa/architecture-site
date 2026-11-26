@@ -143,8 +143,12 @@ ol {
 .text-size-small   { font-size: var(--font-size-small); }
 .text-size-caption { font-size: var(--font-size-caption); }
 
-/* Font family */
-.text-style-outline { font-family: var(--font-family-outline); }
+/* Outline text — replaces the template's Outline font (no font file needed) */
+.text-style-outline {
+  font-family: var(--font-family-outline);
+  color: transparent;
+  -webkit-text-stroke: max(1px, 0.015em) var(--text-primary);
+}
 
 /* Text weight */
 .text-weight-xlight      { font-weight: var(--font-weight-extra-light); }

@@ -20,8 +20,8 @@
   --color-ink-900: #141414;
 
   /* Font family */
-  --font-family-primary: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-family-outline: "Bricolage Grotesque Outline", "Bricolage Grotesque", sans-serif;
+  --font-family-primary: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-family-outline: var(--font-family-primary);
 
   /* Font weight (font supports 200–800) */
   --font-weight-extra-light: 200;

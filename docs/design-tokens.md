@@ -7,7 +7,8 @@ Source of truth for all styling on this site. Structured and named to Finsweet *
 - Never hard-code a color, font size, spacing, width, border or radius value. Always use a token from this file via its CSS custom property (`var(--...)`).
 - Components use **Theme** tokens for color (`--text-primary`, `--background-primary`, `--accent-primary`...). Never use palette primitives (`--color-blue-500`) directly in components; they exist only to feed the Theme layer.
 - Dark sections are not a site-wide dark mode. Add the class `theme-inverse` to a section (e.g. the footer) and every Theme token inside it flips automatically. Do not create "-inverse" variables.
-- Responsive values change only through the breakpoint overrides in `tokens.css`, never through one-off media queries in components.
+- Responsive values change only through the breakpoint overrides in `tokens.css`. Components must not change token values (sizes, spacing) in their own media queries.
+- Layout media queries (grid columns, stacking, navbar → menu, show/hide) are allowed in components, but only at 991px, 767px and 479px.
 - `--max-width-text` and `--max-width-text-narrow` cap the width of text blocks (readable line length). They are not page containers. The page container is `--container-large`.
 - If a design needs a value that isn't here, stop and ask before inventing a new token.
 - Radius is 0 everywhere (sharp corners). Borders are a 1px hairline.
@@ -62,8 +63,8 @@ Overrides cascade downward: a mode that doesn't change a value inherits it from 
 ### Font family
 | Variable | CSS | Value |
 |---|---|---|
-| primary | `--font-family-primary` | "Bricolage Grotesque" |
-| outline | `--font-family-outline` | "Bricolage Grotesque Outline" (custom font file from the template; confirm you have it and its license) |
+| primary | `--font-family-primary` | "Bricolage Grotesque Variable" (installed via `@fontsource-variable/bricolage-grotesque`, weights 200–800) |
+| outline | `--font-family-outline` | `var(--font-family-primary)`. No separate font file: the outline look comes from the `.text-style-outline` class (transparent fill + text stroke). Use that class wherever the template used the Outline font. |
 
 ### Font weight
 Bricolage Grotesque only supports 200–800, so 100 and 900 are removed.
@@ -209,7 +210,7 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
 | Template name | New CSS variable |
 |---|---|
 | Stone 100 … Ink 900, White | `--color-stone-100` … `--color-ink-900`, `--color-white` |
-| Font Family › Primary / Outline | `--font-family-primary` / `--font-family-outline` |
+| Font Family › Primary / Outline | `--font-family-primary` / `--font-family-outline` (Outline font dropped; use `.text-style-outline`) |
 | Font Weight › Thin (100) / Black (900) | **removed** (not in the font) |
 | Type Size › Display … Caption | `--font-size-display` … `--font-size-caption` |
 | Type Size › Glyph Overhang | `--glyph-overhang` |
@@ -251,8 +252,8 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
   --color-ink-900: #141414;
 
   /* Font family */
-  --font-family-primary: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-family-outline: "Bricolage Grotesque Outline", "Bricolage Grotesque", sans-serif;
+  --font-family-primary: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-family-outline: var(--font-family-primary);
 
   /* Font weight (font supports 200–800) */
   --font-weight-extra-light: 200;

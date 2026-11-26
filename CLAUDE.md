@@ -19,8 +19,11 @@ Template pages, Variables, combo classes).
 - Custom classes use `folder_element` (underscore). Utility classes have no underscore.
   Variants are combo classes with an `is-` prefix. Current link = `w--current`.
 - Dark sections get the class `theme-inverse` (flips every Theme color token inside).
-- Media queries in components are for LAYOUT only (columns, show/hide, direction).
-  Responsive VALUES (sizes, spacing) change only via the breakpoint overrides in tokens.css.
+- Components must not change token values (sizes, spacing) in their own media queries;
+  those change only via the breakpoint overrides in tokens.css.
+- Layout media queries (grid columns, stacking, navbar → menu, show/hide) are allowed,
+  but only at 991px, 767px and 479px.
+- The template's Outline font is replaced by the `.text-style-outline` class.
 - Breakpoints (Webflow modes), desktop-first: 991px / 767px / 479px.
 - Component CSS lives in the component file as `<style is:global>` so classes stay
   global like in Webflow (no Astro scoped styles).
@@ -47,7 +50,7 @@ Template pages, Variables, combo classes).
 | Webflow | Here |
 |---|---|
 | Variables panel | `src/styles/tokens.css` (source: `docs/design-tokens.md`) |
-| Uploaded fonts | `src/styles/fonts.css` + `public/fonts/` |
+| Fonts | `@fontsource-variable/bricolage-grotesque` (imported in `BaseLayout.astro`) |
 | Global classes / utilities | `src/styles/client-first.css` |
 | Components | `src/components/global/`, `src/components/cms/` |
 | Site settings / nav links | `src/data/site.ts` |
