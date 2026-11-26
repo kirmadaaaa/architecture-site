@@ -1,0 +1,28 @@
+---
+// COMPONENT: JournalCard — one Collection Item in a Journal Collection List.
+interface Props {
+  name: string;
+  slug: string;
+}
+const { name, slug } = Astro.props;
+---
+
+<a href={`/journal/${slug}`} class="journal_card">
+  <div class="journal_card-image-wrapper">
+    <div class="image-placeholder"></div>
+  </div>
+  <h3 class="heading-style-h5">{name}</h3>
+</a>
+
+<style is:global>
+  .journal_card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    color: var(--text-color--text-primary);
+  }
+  .journal_card-image-wrapper {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+  }
+</style>

@@ -1,0 +1,300 @@
+/* ==========================================================================
+   CLIENT-FIRST GLOBAL STYLES
+   1. Reset            (what webflow.css / normalize does for you)
+   2. Base tags        (Webflow "All H1 Headings", "Body (All Pages)", etc.)
+   3. Structure        (page-wrapper, padding-global, container-*, padding-section-*)
+   4. Utility classes  (text-*, heading-style-*, margin-*, padding-*, etc.)
+
+   Breakpoints match Webflow, desktop-first:
+   Tablet 991px · Mobile landscape 767px · Mobile portrait 479px
+   (CSS variables can't be used inside media queries, so these are typed out.)
+   ========================================================================== */
+
+/* 1. RESET ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body,
+h1, h2, h3, h4, h5, h6,
+p, blockquote, figure, ul, ol {
+  margin: 0;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* 2. BASE TAGS ------------------------------------------------------------ */
+body {
+  font-family: var(--font-family--body);
+  font-size: var(--font-size--text-regular);
+  line-height: var(--line-height--body);
+  letter-spacing: var(--letter-spacing--body);
+  color: var(--text-color--text-primary);
+  background-color: var(--background-color--background-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family--heading);
+  font-weight: var(--font-weight--normal);
+  line-height: var(--line-height--heading);
+  letter-spacing: var(--letter-spacing--heading);
+}
+
+h1 { font-size: var(--font-size--h1); }
+h2 { font-size: var(--font-size--h2); }
+h3 { font-size: var(--font-size--h3); }
+h4 { font-size: var(--font-size--h4); }
+h5 { font-size: var(--font-size--h5); }
+h6 { font-size: var(--font-size--h6); }
+
+a {
+  color: var(--link-color--link-primary);
+  text-decoration: none;
+}
+
+ul,
+ol {
+  padding-left: 1.25rem;
+}
+
+/* 3. STRUCTURE ------------------------------------------------------------ */
+.page-wrapper {
+  overflow: clip;
+}
+
+.main-wrapper {
+  display: block;
+}
+
+.padding-global {
+  padding-left: var(--site-padding--global);
+  padding-right: var(--site-padding--global);
+}
+
+.container-small,
+.container-medium,
+.container-large {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.container-small  { max-width: var(--container--small); }
+.container-medium { max-width: var(--container--medium); }
+.container-large  { max-width: var(--container--large); }
+
+.padding-section-small  { padding-top: var(--section-padding--small);  padding-bottom: var(--section-padding--small); }
+.padding-section-medium { padding-top: var(--section-padding--medium); padding-bottom: var(--section-padding--medium); }
+.padding-section-large  { padding-top: var(--section-padding--large);  padding-bottom: var(--section-padding--large); }
+
+/* 4. UTILITY CLASSES ------------------------------------------------------ */
+
+/* Heading styles — make any tag look like a heading */
+.heading-style-h1, .heading-style-h2, .heading-style-h3,
+.heading-style-h4, .heading-style-h5, .heading-style-h6 {
+  font-family: var(--font-family--heading);
+  font-weight: var(--font-weight--normal);
+  line-height: var(--line-height--heading);
+  letter-spacing: var(--letter-spacing--heading);
+}
+.heading-style-h1 { font-size: var(--font-size--h1); }
+.heading-style-h2 { font-size: var(--font-size--h2); }
+.heading-style-h3 { font-size: var(--font-size--h3); }
+.heading-style-h4 { font-size: var(--font-size--h4); }
+.heading-style-h5 { font-size: var(--font-size--h5); }
+.heading-style-h6 { font-size: var(--font-size--h6); }
+
+/* Text size */
+.text-size-large   { font-size: var(--font-size--text-large); }
+.text-size-medium  { font-size: var(--font-size--text-medium); }
+.text-size-regular { font-size: var(--font-size--text-regular); }
+.text-size-small   { font-size: var(--font-size--text-small); }
+.text-size-tiny    { font-size: var(--font-size--text-tiny); }
+
+/* Text weight */
+.text-weight-light    { font-weight: var(--font-weight--light); }
+.text-weight-normal   { font-weight: var(--font-weight--normal); }
+.text-weight-medium   { font-weight: var(--font-weight--medium); }
+.text-weight-semibold { font-weight: var(--font-weight--semibold); }
+.text-weight-bold     { font-weight: var(--font-weight--bold); }
+
+/* Text style */
+.text-style-italic    { font-style: italic; }
+.text-style-allcaps   { text-transform: uppercase; letter-spacing: 0.08em; }
+.text-style-muted     { opacity: 0.6; }
+.text-style-nowrap    { white-space: nowrap; }
+.text-style-link      { text-decoration: underline; }
+.text-style-quote     { border-left: 2px solid var(--border-color--border-secondary); padding-left: 1.25rem; font-size: var(--font-size--text-large); }
+.text-style-2lines    { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.text-style-3lines    { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+
+/* Text align */
+.text-align-left   { text-align: left; }
+.text-align-center { text-align: center; }
+.text-align-right  { text-align: right; }
+
+/* Text color */
+.text-color-primary   { color: var(--text-color--text-primary); }
+.text-color-secondary { color: var(--text-color--text-secondary); }
+.text-color-alternate { color: var(--text-color--text-alternate); }
+.text-color-accent    { color: var(--text-color--text-accent); }
+
+/* Background color */
+.background-color-primary   { background-color: var(--background-color--background-primary); }
+.background-color-secondary { background-color: var(--background-color--background-secondary); }
+.background-color-alternate { background-color: var(--background-color--background-alternate); color: var(--text-color--text-alternate); }
+
+/* Rich text (CMS rich text fields render inside this) */
+.text-rich-text > * + * { margin-top: 1em; }
+.text-rich-text h2, .text-rich-text h3, .text-rich-text h4 { margin-top: 1.5em; }
+.text-rich-text a { text-decoration: underline; }
+.text-rich-text img { width: 100%; }
+.text-rich-text blockquote { border-left: 2px solid var(--border-color--border-secondary); padding-left: 1.25rem; font-size: var(--font-size--text-large); }
+
+/* Max width */
+.max-width-full    { width: 100%; max-width: none; }
+.max-width-xxsmall { width: 100%; max-width: var(--max-width--xxsmall); }
+.max-width-xsmall  { width: 100%; max-width: var(--max-width--xsmall); }
+.max-width-small   { width: 100%; max-width: var(--max-width--small); }
+.max-width-medium  { width: 100%; max-width: var(--max-width--medium); }
+.max-width-large   { width: 100%; max-width: var(--max-width--large); }
+.max-width-xlarge  { width: 100%; max-width: var(--max-width--xlarge); }
+.max-width-xxlarge { width: 100%; max-width: var(--max-width--xxlarge); }
+.align-center { margin-left: auto; margin-right: auto; }
+
+/* Margin + padding sizes.
+   Client-First pattern: pair a DIRECTION class with a SIZE class,
+   e.g. class="margin-bottom margin-medium" */
+.margin-0       { margin: var(--space--0); }
+.margin-tiny    { margin: var(--space--tiny); }
+.margin-xxsmall { margin: var(--space--xxsmall); }
+.margin-xsmall  { margin: var(--space--xsmall); }
+.margin-small   { margin: var(--space--small); }
+.margin-medium  { margin: var(--space--medium); }
+.margin-large   { margin: var(--space--large); }
+.margin-xlarge  { margin: var(--space--xlarge); }
+.margin-xxlarge { margin: var(--space--xxlarge); }
+.margin-huge    { margin: var(--space--huge); }
+.margin-xhuge   { margin: var(--space--xhuge); }
+.margin-xxhuge  { margin: var(--space--xxhuge); }
+
+.padding-0       { padding: var(--space--0); }
+.padding-tiny    { padding: var(--space--tiny); }
+.padding-xxsmall { padding: var(--space--xxsmall); }
+.padding-xsmall  { padding: var(--space--xsmall); }
+.padding-small   { padding: var(--space--small); }
+.padding-medium  { padding: var(--space--medium); }
+.padding-large   { padding: var(--space--large); }
+.padding-xlarge  { padding: var(--space--xlarge); }
+.padding-xxlarge { padding: var(--space--xxlarge); }
+.padding-huge    { padding: var(--space--huge); }
+.padding-xhuge   { padding: var(--space--xhuge); }
+.padding-xxhuge  { padding: var(--space--xxhuge); }
+
+/* Direction classes (zero out the other sides) */
+.margin-top        { margin-right: 0 !important; margin-bottom: 0 !important; margin-left: 0 !important; }
+.margin-bottom     { margin-top: 0 !important; margin-right: 0 !important; margin-left: 0 !important; }
+.margin-left       { margin-top: 0 !important; margin-right: 0 !important; margin-bottom: 0 !important; }
+.margin-right      { margin-top: 0 !important; margin-bottom: 0 !important; margin-left: 0 !important; }
+.margin-vertical   { margin-left: 0 !important; margin-right: 0 !important; }
+.margin-horizontal { margin-top: 0 !important; margin-bottom: 0 !important; }
+
+.padding-top        { padding-right: 0 !important; padding-bottom: 0 !important; padding-left: 0 !important; }
+.padding-bottom     { padding-top: 0 !important; padding-right: 0 !important; padding-left: 0 !important; }
+.padding-left       { padding-top: 0 !important; padding-right: 0 !important; padding-bottom: 0 !important; }
+.padding-right      { padding-top: 0 !important; padding-bottom: 0 !important; padding-left: 0 !important; }
+.padding-vertical   { padding-left: 0 !important; padding-right: 0 !important; }
+.padding-horizontal { padding-top: 0 !important; padding-bottom: 0 !important; }
+
+/* Spacer divs (empty div that only adds vertical space) */
+.spacer-tiny    { padding-top: var(--space--tiny); }
+.spacer-xxsmall { padding-top: var(--space--xxsmall); }
+.spacer-xsmall  { padding-top: var(--space--xsmall); }
+.spacer-small   { padding-top: var(--space--small); }
+.spacer-medium  { padding-top: var(--space--medium); }
+.spacer-large   { padding-top: var(--space--large); }
+.spacer-xlarge  { padding-top: var(--space--xlarge); }
+.spacer-xxlarge { padding-top: var(--space--xxlarge); }
+.spacer-huge    { padding-top: var(--space--huge); }
+.spacer-xhuge   { padding-top: var(--space--xhuge); }
+.spacer-xxhuge  { padding-top: var(--space--xxhuge); }
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border: var(--border-width--main) solid var(--border-color--border-secondary);
+  background-color: var(--base-color-brand--primary);
+  color: var(--text-color--text-alternate);
+  font-size: var(--font-size--text-regular);
+  line-height: 1;
+  text-align: center;
+}
+.button.is-secondary { background-color: transparent; color: var(--text-color--text-primary); }
+.button.is-small     { padding: 0.625rem 1rem; font-size: var(--font-size--text-small); }
+.button.is-large     { padding: 1.125rem 2rem; font-size: var(--font-size--text-medium); }
+.button.is-text      { padding: 0; border-color: transparent; background-color: transparent; color: var(--text-color--text-primary); text-decoration: underline; }
+.button.is-alternate { background-color: var(--base-color-neutral--white); border-color: var(--base-color-neutral--white); color: var(--text-color--text-primary); }
+.button-group { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+
+/* Misc */
+.hide         { display: none !important; }
+.overflow-hidden { overflow: hidden; }
+.pointer-events-none { pointer-events: none; }
+.z-index-1 { position: relative; z-index: 1; }
+.z-index-2 { position: relative; z-index: 2; }
+.layer { position: absolute; inset: 0; }
+.icon-1x1-small  { width: 1rem; height: 1rem; }
+.icon-1x1-medium { width: 1.5rem; height: 1.5rem; }
+.icon-1x1-large  { width: 2.5rem; height: 2.5rem; }
+
+/* Images — a cover-fit image inside a sized wrapper */
+.image-cover { width: 100%; height: 100%; object-fit: cover; }
+/* Placeholder until real CMS images exist */
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: var(--base-color-neutral--neutral-lighter);
+}
+
+/* Visibility per breakpoint */
+@media screen and (max-width: 991px) {
+  .hide-tablet { display: none !important; }
+}
+@media screen and (max-width: 767px) {
+  .hide-mobile-landscape { display: none !important; }
+}
+@media screen and (max-width: 479px) {
+  .hide-mobile-portrait { display: none !important; }
+}

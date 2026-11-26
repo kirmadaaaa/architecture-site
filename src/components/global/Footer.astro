@@ -1,0 +1,67 @@
+---
+// COMPONENT: Footer — used on every page via BaseLayout.
+import { site, mainNav, utilityNav } from "../../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="footer_component background-color-alternate">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-medium">
+        <div class="footer_top-wrapper">
+          <a href="/" class="footer_logo-link">{site.name}</a>
+
+          <div class="footer_links-wrapper">
+            <div class="footer_link-list">
+              <div class="text-size-small text-style-allcaps text-style-muted">Pages</div>
+              {mainNav.map((link) => <a href={link.href} class="footer_link">{link.label}</a>)}
+            </div>
+            <div class="footer_link-list">
+              <div class="text-size-small text-style-allcaps text-style-muted">Template</div>
+              {utilityNav.map((link) => <a href={link.href} class="footer_link">{link.label}</a>)}
+            </div>
+          </div>
+        </div>
+
+        <div class="footer_bottom-wrapper">
+          <div class="text-size-small text-style-muted">© {year} {site.name}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style is:global>
+  .footer_top-wrapper {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+  }
+  .footer_logo-link {
+    color: var(--link-color--link-alternate);
+    font-family: var(--font-family--heading);
+    font-size: var(--font-size--h4);
+  }
+  .footer_links-wrapper {
+    display: flex;
+    gap: 4rem;
+  }
+  .footer_link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .footer_link {
+    color: var(--link-color--link-alternate);
+  }
+  .footer_bottom-wrapper {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: var(--border-width--main) solid var(--base-color-neutral--neutral-darker);
+  }
+
+  @media screen and (max-width: 767px) {
+    .footer_top-wrapper { grid-template-columns: 1fr; }
+    .footer_links-wrapper { gap: 2.5rem; }
+  }
+</style>

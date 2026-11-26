@@ -1,0 +1,58 @@
+---
+// PAGE: Work — all projects + category links
+import { getCollection, getEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/global/PageHeader.astro";
+import CollectionList from "../components/cms/CollectionList.astro";
+import ProjectCard from "../components/cms/ProjectCard.astro";
+
+const categories = await getCollection("categories");
+const projects = await getCollection("projects");
+const projectItems = await Promise.all(
+  projects.map(async (p) => ({ ...p, categoryEntry: await getEntry(p.data.category) })),
+);
+---
+
+<BaseLayout title="Work">
+  <PageHeader heading="Work" subheading="Work page intro placeholder." />
+
+  <section class="section_work">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-bottom padding-xhuge">
+          <!-- Collection List: Categories -->
+          <div class="category-filter_component margin-bottom margin-large">
+            <a href="/work" class="category-filter_link w--current">All</a>
+            {categories.map((c) => <a href={`/categories/${c.id}`} class="category-filter_link">{c.data.name}</a>)}
+          </div>
+
+          <!-- Collection List: Projects -->
+          <CollectionList name="work" count={projectItems.length} columns={2}>
+            {
+              projectItems.map((p) => (
+                <div class="work_item">
+                  <ProjectCard name={p.data.name} slug={p.id} categoryName={p.categoryEntry?.data.name} />
+                </div>
+              ))
+            }
+          </CollectionList>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .category-filter_component {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+  .category-filter_link {
+    color: var(--text-color--text-secondary);
+  }
+  .category-filter_link.w--current {
+    color: var(--text-color--text-primary);
+    text-decoration: underline;
+  }
+</style>

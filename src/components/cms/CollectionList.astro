@@ -1,0 +1,49 @@
+---
+// COMPONENT: CollectionList — the Collection List Wrapper / List / Empty State.
+// Pass the number of items, and put the items inside it.
+// Usage:
+//   <CollectionList name="projects" count={items.length}>
+//     {items.map((item) => <div class="projects_item">...</div>)}
+//   </CollectionList>
+interface Props {
+  name: string; // class prefix, e.g. "projects" → projects_list-wrapper / projects_list
+  count: number; // item count, to show the Empty State when 0
+  columns?: 2 | 3; // grid columns on desktop
+  emptyText?: string;
+}
+const { name, count, columns = 3, emptyText = "No items found." } = Astro.props;
+---
+
+<div class={`${name}_list-wrapper`}>
+  {
+    count > 0 ? (
+      <div class:list={[`${name}_list`, "collection-list", `is-${columns}-col`]}>
+        <slot />
+      </div>
+    ) : (
+      <div class="collection-empty">{emptyText}</div>
+    )
+  }
+</div>
+
+<style is:global>
+  .collection-list {
+    display: grid;
+    gap: 3rem 2rem;
+  }
+  .collection-list.is-2-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .collection-list.is-3-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .collection-empty {
+    padding: 2rem;
+    background-color: var(--background-color--background-secondary);
+    color: var(--text-color--text-secondary);
+  }
+
+  @media screen and (max-width: 991px) {
+    .collection-list.is-3-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media screen and (max-width: 767px) {
+    .collection-list.is-2-col,
+    .collection-list.is-3-col { grid-template-columns: 1fr; }
+  }
+</style>

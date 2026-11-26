@@ -1,0 +1,52 @@
+---
+// CMS TEMPLATE PAGE: Categories — one page per Category, listing its projects.
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/global/PageHeader.astro";
+import CollectionList from "../../components/cms/CollectionList.astro";
+import ProjectCard from "../../components/cms/ProjectCard.astro";
+
+export async function getStaticPaths() {
+  const categories = await getCollection("categories");
+  return categories.map((category) => ({ params: { slug: category.id }, props: { category } }));
+}
+
+const { category } = Astro.props;
+const categories = await getCollection("categories");
+
+// Collection List: Projects, filtered by "Category equals Current Category"
+const projects = await getCollection("projects", (p) => p.data.category.id === category.id);
+---
+
+<BaseLayout title={category.data.name}>
+  <PageHeader eyebrow="Category" heading={category.data.name} />
+
+  <section class="section_category">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-bottom padding-xhuge">
+          <div class="category-filter_component margin-bottom margin-large">
+            <a href="/work" class="category-filter_link">All</a>
+            {
+              categories.map((c) => (
+                <a href={`/categories/${c.id}`} class:list={["category-filter_link", { "w--current": c.id === category.id }]}>
+                  {c.data.name}
+                </a>
+              ))
+            }
+          </div>
+
+          <CollectionList name="category" count={projects.length} columns={2} emptyText="No projects in this category yet.">
+            {
+              projects.map((p) => (
+                <div class="category_item">
+                  <ProjectCard name={p.data.name} slug={p.id} categoryName={category.data.name} />
+                </div>
+              ))
+            }
+          </CollectionList>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

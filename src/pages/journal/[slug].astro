@@ -1,0 +1,31 @@
+---
+// CMS TEMPLATE PAGE: Journal — one page is generated per Journal item.
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/global/PageHeader.astro";
+
+// Tells Astro which pages to create: one per CMS item, URL = item slug
+export async function getStaticPaths() {
+  const posts = await getCollection("journal");
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post); // the Rich Text body
+---
+
+<BaseLayout title={post.data.name}>
+  <PageHeader eyebrow="Journal" heading={post.data.name} />
+
+  <article class="section_journal-post">
+    <div class="padding-global">
+      <div class="container-small">
+        <div class="padding-bottom padding-xhuge">
+          <div class="text-rich-text">
+            <Content />
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

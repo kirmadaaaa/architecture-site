@@ -1,0 +1,175 @@
+---
+// PAGE: Style Guide — previews every variable and utility class.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/global/PageHeader.astro";
+
+const colorGroups = [
+  {
+    title: "Base colors",
+    vars: [
+      "--base-color-neutral--white",
+      "--base-color-neutral--neutral-lightest",
+      "--base-color-neutral--neutral-lighter",
+      "--base-color-neutral--neutral-light",
+      "--base-color-neutral--neutral",
+      "--base-color-neutral--neutral-dark",
+      "--base-color-neutral--neutral-darker",
+      "--base-color-neutral--neutral-darkest",
+      "--base-color-neutral--black",
+      "--base-color-brand--primary",
+      "--base-color-brand--accent",
+      "--base-color-system--error",
+      "--base-color-system--success",
+    ],
+  },
+  {
+    title: "Theme colors",
+    vars: [
+      "--background-color--background-primary",
+      "--background-color--background-secondary",
+      "--background-color--background-alternate",
+      "--text-color--text-primary",
+      "--text-color--text-secondary",
+      "--text-color--text-alternate",
+      "--text-color--text-accent",
+      "--border-color--border-primary",
+      "--border-color--border-secondary",
+    ],
+  },
+];
+
+const headings = ["h1", "h2", "h3", "h4", "h5", "h6"];
+const textSizes = ["large", "medium", "regular", "small", "tiny"];
+const spaces = ["tiny", "xxsmall", "xsmall", "small", "medium", "large", "xlarge", "xxlarge", "huge", "xhuge", "xxhuge"];
+const buttons = [
+  { label: "Primary", cls: "button" },
+  { label: "Secondary", cls: "button is-secondary" },
+  { label: "Small", cls: "button is-small" },
+  { label: "Large", cls: "button is-large" },
+  { label: "Text", cls: "button is-text" },
+];
+---
+
+<BaseLayout title="Style Guide">
+  <PageHeader eyebrow="Template" heading="Style Guide" subheading="Every variable and utility class in one place. Edit src/styles/variables.css and this page updates." />
+
+  <!-- Colors -->
+  <section class="section_style-guide">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-bottom padding-xhuge">
+          {
+            colorGroups.map((group) => (
+              <div class="style-guide_group">
+                <h2 class="heading-style-h4 margin-bottom margin-medium">{group.title}</h2>
+                <div class="style-guide_color-grid">
+                  {group.vars.map((v) => (
+                    <div class="style-guide_color">
+                      <div class="style-guide_swatch" style={`background-color: var(${v})`} />
+                      <code class="text-size-tiny">{v}</code>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+
+          <!-- Typography -->
+          <div class="style-guide_group">
+            <h2 class="heading-style-h4 margin-bottom margin-medium">Headings</h2>
+            {
+              headings.map((h) => (
+                <div class="style-guide_row">
+                  <code class="text-size-tiny">heading-style-{h}</code>
+                  <div class={`heading-style-${h}`}>Architecture shapes how we live</div>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="style-guide_group">
+            <h2 class="heading-style-h4 margin-bottom margin-medium">Text sizes</h2>
+            {
+              textSizes.map((s) => (
+                <div class="style-guide_row">
+                  <code class="text-size-tiny">text-size-{s}</code>
+                  <p class={`text-size-${s}`}>Light, material and proportion form the quiet language of a building.</p>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="style-guide_group">
+            <h2 class="heading-style-h4 margin-bottom margin-medium">Rich text</h2>
+            <div class="text-rich-text max-width-large">
+              <h2>Heading 2</h2>
+              <p>Paragraph with a <a href="#">link</a> inside it. Rich text fields from the CMS render with these styles.</p>
+              <h3>Heading 3</h3>
+              <ul><li>List item one</li><li>List item two</li></ul>
+              <blockquote>A blockquote from a CMS rich text field.</blockquote>
+            </div>
+          </div>
+
+          <!-- Spacing -->
+          <div class="style-guide_group">
+            <h2 class="heading-style-h4 margin-bottom margin-medium">Spacing</h2>
+            {
+              spaces.map((s) => (
+                <div class="style-guide_row">
+                  <code class="text-size-tiny">margin-{s} / padding-{s}</code>
+                  <div class="style-guide_space" style={`width: var(--space--${s})`} />
+                </div>
+              ))
+            }
+          </div>
+
+          <!-- Buttons -->
+          <div class="style-guide_group">
+            <h2 class="heading-style-h4 margin-bottom margin-medium">Buttons</h2>
+            <div class="button-group">
+              {buttons.map((b) => <a href="#" class={b.cls}>{b.label}</a>)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .style-guide_group {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    border-top: var(--border-width--main) solid var(--border-color--border-primary);
+  }
+  .style-guide_color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: 1.5rem;
+  }
+  .style-guide_color {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    word-break: break-all;
+  }
+  .style-guide_swatch {
+    aspect-ratio: 3 / 2;
+    border: var(--border-width--main) solid var(--border-color--border-primary);
+  }
+  .style-guide_row {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  .style-guide_space {
+    height: 1rem;
+    background-color: var(--base-color-brand--accent);
+  }
+  @media screen and (max-width: 767px) {
+    .style-guide_row { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+</style>

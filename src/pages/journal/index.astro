@@ -1,0 +1,32 @@
+---
+// PAGE: Journal — all journal posts
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/global/PageHeader.astro";
+import CollectionList from "../../components/cms/CollectionList.astro";
+import JournalCard from "../../components/cms/JournalCard.astro";
+
+const posts = await getCollection("journal");
+---
+
+<BaseLayout title="Journal">
+  <PageHeader heading="Journal" subheading="Journal page intro placeholder." />
+
+  <section class="section_journal">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-bottom padding-xhuge">
+          <CollectionList name="journal" count={posts.length}>
+            {
+              posts.map((post) => (
+                <div class="journal_item">
+                  <JournalCard name={post.data.name} slug={post.id} />
+                </div>
+              ))
+            }
+          </CollectionList>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

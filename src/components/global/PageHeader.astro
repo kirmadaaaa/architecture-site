@@ -1,0 +1,29 @@
+---
+// COMPONENT: PageHeader — the top section of most inner pages.
+// Properties: heading (required), subheading + eyebrow (optional).
+interface Props {
+  heading: string;
+  subheading?: string;
+  eyebrow?: string;
+}
+const { heading, subheading, eyebrow } = Astro.props;
+---
+
+<header class="section_page-header">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="page-header_component">
+          {eyebrow && <div class="text-size-small text-style-allcaps text-color-secondary margin-bottom margin-small">{eyebrow}</div>}
+          <h1 class="page-header_heading">{heading}</h1>
+          {subheading && (
+            <div class="max-width-large">
+              <p class="text-size-large text-color-secondary margin-top margin-medium">{subheading}</p>
+            </div>
+          )}
+          <slot />
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

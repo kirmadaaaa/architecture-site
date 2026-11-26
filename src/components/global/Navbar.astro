@@ -1,0 +1,116 @@
+---
+// COMPONENT: Navbar — used on every page via BaseLayout.
+import { site, mainNav } from "../../data/site";
+
+// Mark the current page's link, like Webflow's automatic w--current class
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => path === href || path.startsWith(href + "/");
+---
+
+<nav class="navbar_component">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="navbar_container">
+        <a href="/" class="navbar_logo-link" aria-label="Home">
+          <span class="navbar_logo">{site.name}</span>
+        </a>
+
+        <div class="navbar_menu" id="navbar-menu">
+          {
+            mainNav.map((link) => (
+              <a
+                href={link.href}
+                class:list={["navbar_link", { "w--current": isCurrent(link.href) }]}
+                aria-current={isCurrent(link.href) ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </div>
+
+        <button class="navbar_menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="navbar-menu">
+          <span class="navbar_menu-icon"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Mobile menu open/close (functional only — interactions come later)
+  const button = document.querySelector<HTMLButtonElement>(".navbar_menu-button");
+  const menu = document.querySelector<HTMLElement>(".navbar_menu");
+  button?.addEventListener("click", () => {
+    const open = menu?.classList.toggle("is-open") ?? false;
+    button.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", String(open));
+  });
+</script>
+
+<style is:global>
+  .navbar_component {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--background-color--background-primary);
+    border-bottom: var(--border-width--main) solid var(--border-color--border-primary);
+  }
+  .navbar_container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--navbar--height);
+  }
+  .navbar_logo {
+    font-family: var(--font-family--heading);
+    font-size: var(--font-size--text-large);
+  }
+  .navbar_menu {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .navbar_link {
+    color: var(--text-color--text-secondary);
+  }
+  .navbar_link:hover,
+  .navbar_link.w--current {
+    color: var(--text-color--text-primary);
+  }
+  .navbar_menu-button {
+    display: none;
+    width: 2rem;
+    height: 2rem;
+    position: relative;
+  }
+  .navbar_menu-icon,
+  .navbar_menu-icon::before {
+    position: absolute;
+    left: 0.25rem;
+    right: 0.25rem;
+    height: 1px;
+    background-color: var(--text-color--text-primary);
+  }
+  .navbar_menu-icon { top: 0.75rem; }
+  .navbar_menu-icon::before { content: ""; top: 0.5rem; left: 0; right: 0; }
+
+  @media screen and (max-width: 991px) {
+    .navbar_menu-button { display: block; }
+    .navbar_menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.5rem var(--site-padding--global) 2rem;
+      background-color: var(--background-color--background-primary);
+      border-bottom: var(--border-width--main) solid var(--border-color--border-primary);
+    }
+    .navbar_menu.is-open { display: flex; }
+    .navbar_link { font-size: var(--font-size--text-large); }
+  }
+</style>

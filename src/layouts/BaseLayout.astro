@@ -1,0 +1,38 @@
+---
+// Every page is wrapped in this layout (page-wrapper > navbar + main-wrapper + footer).
+// Think of it as the page shell you'd duplicate in Webflow, with Navbar and
+// Footer as shared Components.
+import "../styles/variables.css";
+import "../styles/client-first.css";
+import Navbar from "../components/global/Navbar.astro";
+import Footer from "../components/global/Footer.astro";
+import { site } from "../data/site";
+
+interface Props {
+  title: string; // Page title (SEO title)
+  description?: string; // Meta description
+}
+
+const { title, description = site.description } = Astro.props;
+const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <Navbar />
+      <main class="main-wrapper">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

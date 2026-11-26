@@ -1,0 +1,60 @@
+---
+// CMS TEMPLATE PAGE: Projects — one page is generated per Project item.
+import { getCollection, getEntry, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/global/PageHeader.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const category = await getEntry(project.data.category); // follow the Reference field
+const { Content } = await render(project);
+---
+
+<BaseLayout title={project.data.name}>
+  <PageHeader heading={project.data.name}>
+    {
+      category && (
+        <a href={`/categories/${category.id}`} class="project-header_category-link margin-top margin-medium">
+          {category.data.name}
+        </a>
+      )
+    }
+  </PageHeader>
+
+  <section class="section_project-hero">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="project-hero_image-wrapper">
+          <div class="image-placeholder"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <article class="section_project-body">
+    <div class="padding-global">
+      <div class="container-small">
+        <div class="padding-section-large">
+          <div class="text-rich-text">
+            <Content />
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .project-header_category-link {
+    display: inline-block;
+    color: var(--text-color--text-secondary);
+  }
+  .project-hero_image-wrapper {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+</style>

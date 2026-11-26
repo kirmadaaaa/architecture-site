@@ -1,16 +1,92 @@
 ---
+// PAGE: Home
+import { getCollection, getEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CollectionList from "../components/cms/CollectionList.astro";
+import ProjectCard from "../components/cms/ProjectCard.astro";
+import JournalCard from "../components/cms/JournalCard.astro";
+import { site } from "../data/site";
+
+// Collection List: Projects, limit 3
+const projects = (await getCollection("projects")).slice(0, 3);
+const projectItems = await Promise.all(
+  projects.map(async (p) => ({ ...p, categoryEntry: await getEntry(p.data.category) })),
+);
+
+// Collection List: Journal, limit 3
+const posts = (await getCollection("journal")).slice(0, 3);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={site.name}>
+  <header class="section_home-hero">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-section-large">
+          <div class="home-hero_component">
+            <h1 class="max-width-xlarge">Home hero heading placeholder</h1>
+            <div class="max-width-medium margin-top margin-medium">
+              <p class="text-size-large text-color-secondary">Home hero paragraph placeholder.</p>
+            </div>
+            <div class="button-group margin-top margin-large">
+              <a href="/work" class="button">View work</a>
+              <a href="/contact" class="button is-secondary">Contact</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section_home-projects">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-section-medium">
+          <div class="home-projects_header margin-bottom margin-large">
+            <h2 class="heading-style-h3">Selected work</h2>
+            <a href="/work" class="button is-text">All projects</a>
+          </div>
+          <CollectionList name="home-projects" count={projectItems.length}>
+            {
+              projectItems.map((p) => (
+                <div class="home-projects_item">
+                  <ProjectCard name={p.data.name} slug={p.id} categoryName={p.categoryEntry?.data.name} />
+                </div>
+              ))
+            }
+          </CollectionList>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section_home-journal">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-section-medium">
+          <div class="home-projects_header margin-bottom margin-large">
+            <h2 class="heading-style-h3">Journal</h2>
+            <a href="/journal" class="button is-text">All posts</a>
+          </div>
+          <CollectionList name="home-journal" count={posts.length}>
+            {
+              posts.map((post) => (
+                <div class="home-journal_item">
+                  <JournalCard name={post.data.name} slug={post.id} />
+                </div>
+              ))
+            }
+          </CollectionList>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .home-projects_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+</style>
