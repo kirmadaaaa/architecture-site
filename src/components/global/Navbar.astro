@@ -54,44 +54,44 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
     position: sticky;
     top: 0;
     z-index: 100;
-    background-color: var(--color-background);
-    border-bottom: var(--border-hairline) solid var(--color-border);
+    background-color: var(--background-primary);
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
   }
   .navbar_container {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: var(--space-m);
-    padding-bottom: var(--space-m);
+    padding-top: var(--spacing-medium);
+    padding-bottom: var(--spacing-medium);
   }
   .navbar_logo {
-    font-size: var(--fs-body-large);
-    font-weight: var(--fw-medium);
-    letter-spacing: var(--ls-tight);
+    font-size: var(--font-size-body-large);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-tight);
   }
   .navbar_menu {
     display: flex;
     align-items: center;
-    gap: var(--space-l);
+    gap: var(--spacing-large);
   }
   .navbar_link {
-    color: var(--color-text-muted);
+    color: var(--text-muted);
   }
   .navbar_link:hover,
   .navbar_link.w--current {
-    color: var(--color-text);
+    color: var(--text-primary);
   }
   .navbar_menu-button {
     display: none;
     flex-direction: column;
-    gap: var(--space-2xs);
-    padding: var(--space-2xs) 0;
+    gap: var(--spacing-xxsmall);
+    padding: var(--spacing-xxsmall) 0;
   }
   .navbar_menu-line {
     display: block;
-    width: var(--space-m);
-    height: var(--border-hairline);
-    background-color: var(--color-text);
+    width: var(--spacing-medium);
+    height: var(--border-width-hairline);
+    background-color: var(--text-primary);
   }
 
   /* Layout-only change at Tablet: links collapse into a dropdown menu */
@@ -105,10 +105,10 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
       right: 0;
       flex-direction: column;
       align-items: flex-start;
-      gap: var(--space-s);
-      padding: var(--space-m) var(--page-gutter) var(--space-l);
-      background-color: var(--color-background);
-      border-bottom: var(--border-hairline) solid var(--color-border);
+      gap: var(--spacing-small);
+      padding: var(--spacing-medium) var(--padding-global) var(--spacing-large);
+      background-color: var(--background-primary);
+      border-bottom: var(--border-width-hairline) solid var(--border-primary);
     }
     .navbar_menu.is-open { display: flex; }
   }

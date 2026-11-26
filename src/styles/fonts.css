@@ -2,8 +2,8 @@
    FONTS — self-hosted (like uploading custom fonts in Webflow Site settings)
    Files live in /public/fonts. Variable font: one file covers weights 200–800.
 
-   TODO: "Bricolage Grotesque Outline" (--font-outline) has no file yet.
-   Until it's added, --font-outline falls back to Bricolage Grotesque.
+   TODO: "Bricolage Grotesque Outline" (--font-family-outline) has no file yet.
+   Until it's added, --font-family-outline falls back to Bricolage Grotesque.
    ========================================================================== */
 
 /* latin-ext */

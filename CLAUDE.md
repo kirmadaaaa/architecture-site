@@ -11,13 +11,14 @@ Template pages, Variables, combo classes).
 - **Client-First (v2) naming and structure is mandatory.** If something has to
   deviate from Client-First or Webflow principles, say so before doing it.
 - **Design tokens (`docs/design-tokens.md`) are the source of truth for styling.**
-  Follow its "Rules for Claude" section. `src/styles/tokens.css` mirrors section 6
+  Follow its "Rules for Claude" section. `src/styles/tokens.css` mirrors section 8
   of that doc — change the doc first, then the CSS. Never invent a token: ask.
 - Page structure: `page-wrapper > main-wrapper > section_[name] > padding-global >
-  container-[size] > padding-section-[size] > [name]_component`.
+  container-large > padding-section-[size] > [name]_component`.
+  `container-large` is the only page container; cap text blocks with `max-width-text`.
 - Custom classes use `folder_element` (underscore). Utility classes have no underscore.
   Variants are combo classes with an `is-` prefix. Current link = `w--current`.
-- Dark sections use `data-mode="inverse"` (swaps the semantic color tokens).
+- Dark sections get the class `theme-inverse` (flips every Theme color token inside).
 - Media queries in components are for LAYOUT only (columns, show/hide, direction).
   Responsive VALUES (sizes, spacing) change only via the breakpoint overrides in tokens.css.
 - Breakpoints (Webflow modes), desktop-first: 991px / 767px / 479px.
@@ -30,14 +31,17 @@ Template pages, Variables, combo classes).
 ## Utility class → token map
 | Utility | Token |
 |---|---|
-| `padding-global` | `--page-gutter` |
-| `container-large` / `container-small` | `--container-site-max` / `--container-text-max` |
-| `padding-section-large` / `-medium` / `-small` | `--space-section` / `--space-2xl` / `--space-xl` |
-| `margin-` / `padding-` / `spacer-` + `xxxsmall … xxlarge`, `section` | `--space-3xs … --space-2xl`, `--space-section` |
-| `max-width-text` / `max-width-text-narrow` | `--container-text-max` / `--container-text-narrow` |
-| `heading-style-display`, `heading-style-h1…h6` | `--fs-display`, `--fs-h1…h6` |
-| `text-size-large` / `regular` / `small` / `caption` | `--fs-body-large` / `--fs-body` / `--fs-small` / `--fs-caption` |
-| `text-color-default` / `muted` / `inverse` / `accent` | `--color-text` / `-muted` / `-inverse` / `--color-accent` |
+| `padding-global` | `--padding-global` |
+| `container-large` | `--container-large` |
+| `padding-section-large` / `-medium` / `-small` | `--padding-section-large` / `--spacing-xxlarge` / `--spacing-xlarge` |
+| `margin-` / `padding-` / `spacer-` + `tiny … xxlarge` | `--spacing-tiny … --spacing-xxlarge` |
+| `margin-section` / `padding-section` / `spacer-section` | `--padding-section-large` |
+| `max-width-text` / `max-width-text-narrow` | `--max-width-text` / `--max-width-text-narrow` |
+| `heading-style-display`, `heading-style-h1…h6` | `--font-size-display`, `--font-size-h1…h6` |
+| `text-size-large` / `regular` / `small` / `caption` | `--font-size-body-large` / `-body` / `-small` / `-caption` |
+| `text-weight-xlight … xbold` | `--font-weight-extra-light … --font-weight-extra-bold` |
+| `text-color-primary` / `muted` / `accent` | `--text-primary` / `--text-muted` / `--accent-primary` |
+| `theme-inverse` (class on a section) | flips all Theme tokens |
 
 ## Map
 | Webflow | Here |

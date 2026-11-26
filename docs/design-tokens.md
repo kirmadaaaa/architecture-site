@@ -1,14 +1,23 @@
 # Design Tokens
 
-Source of truth for all styling on this site. Built on Webflow variable conventions.
+Source of truth for all styling on this site. Structured and named to Finsweet **Client-First** variable conventions.
 
 ## Rules for Claude
 
-- Never hard-code a color, font size, spacing, radius or border value. Always use a token from this file via its CSS custom property (`var(--...)`).
-- Components use **semantic** color tokens (`--color-text`, `--color-accent`, ...), never the raw palette (`--blue-500`). The palette exists only to feed the semantic layer.
-- Responsive values change through the breakpoint overrides below, not through one-off media queries in components.
+- Never hard-code a color, font size, spacing, width, border or radius value. Always use a token from this file via its CSS custom property (`var(--...)`).
+- Components use **Theme** tokens for color (`--text-primary`, `--background-primary`, `--accent-primary`...). Never use palette primitives (`--color-blue-500`) directly in components; they exist only to feed the Theme layer.
+- Dark sections are not a site-wide dark mode. Add the class `theme-inverse` to a section (e.g. the footer) and every Theme token inside it flips automatically. Do not create "-inverse" variables.
+- Responsive values change only through the breakpoint overrides in `tokens.css`, never through one-off media queries in components.
+- `--max-width-text` and `--max-width-text-narrow` cap the width of text blocks (readable line length). They are not page containers. The page container is `--container-large`.
 - If a design needs a value that isn't here, stop and ask before inventing a new token.
 - Radius is 0 everywhere (sharp corners). Borders are a 1px hairline.
+
+## Naming conventions
+
+- Collections and groups: Sentence case (e.g. Theme › Text).
+- Variables: lowercase-with-hyphens, never repeating the group name (Text › `primary`, not Text › `text-primary`).
+- CSS custom property = `--{group}-{variable}` (Text › primary → `--text-primary`).
+- Primitives are named by value (`blue-500`); Theme tokens are named by purpose (`accent-primary`).
 
 ## Breakpoints (Webflow modes)
 
@@ -19,313 +28,380 @@ Source of truth for all styling on this site. Built on Webflow variable conventi
 | Mobile landscape | max-width: 767px |
 | Mobile portrait | max-width: 479px |
 
-Overrides cascade downward: a mode that doesn't change a value inherits it from the mode above.
+Overrides cascade downward: a mode that doesn't change a value inherits it from the mode above. "—" in the tables below means "inherits".
+
+## Collections overview
+
+| Collection | Holds | Modes |
+|---|---|---|
+| Base | Primitives: palette, font family, weight, line height, letter spacing, border width, radius | none |
+| Theme | Semantic colors | Base, Inverse |
+| Typography | Font sizes, optical adjustments | Base, Tablet, Mobile landscape, Mobile portrait |
+| Layout | Spacing scale, page and section padding | Base, Tablet, Mobile landscape, Mobile portrait |
+| Sizes | Containers, max widths, element sizes | Base, Tablet, Mobile landscape, Mobile portrait |
 
 ---
 
-## 1. Typography
+## 1. Base collection (primitives)
+
+### Color
+| Variable | CSS | Value |
+|---|---|---|
+| white | `--color-white` | #ffffff |
+| stone-100 | `--color-stone-100` | #edebe6 |
+| stone-300 | `--color-stone-300` | #d6d3cc |
+| concrete-400 | `--color-concrete-400` | #9c988f |
+| concrete-600 | `--color-concrete-600` | #67645e |
+| blue-100 | `--color-blue-100` | #dfe4f6 |
+| blue-300 | `--color-blue-300` | #8fa2e6 |
+| blue-500 | `--color-blue-500` | #4863c3 |
+| blue-700 | `--color-blue-700` | #273c8b |
+| ink-700 | `--color-ink-700` | #33322f |
+| ink-900 | `--color-ink-900` | #141414 |
 
 ### Font family
-| Token | Value |
-|---|---|
-| Primary | `"Bricolage Grotesque"` |
-| Outline | `"Bricolage Grotesque Outline"` |
+| Variable | CSS | Value |
+|---|---|---|
+| primary | `--font-family-primary` | "Bricolage Grotesque" |
+| outline | `--font-family-outline` | "Bricolage Grotesque Outline" (custom font file from the template; confirm you have it and its license) |
 
 ### Font weight
-| Token | Value |
-|---|---|
-| Thin | 100 |
-| Extra Light | 200 |
-| Light | 300 |
-| Regular | 400 |
-| Medium | 500 |
-| Semibold | 600 |
-| Bold | 700 |
-| Extra Bold | 800 |
-| Black | 900 |
+Bricolage Grotesque only supports 200–800, so 100 and 900 are removed.
 
-### Type size (responsive)
-| Token | Base | Tablet | Mobile landscape | Mobile portrait |
-|---|---|---|---|---|
-| Display | 9rem | 7rem | 5rem | 3.75rem |
-| Hero | 10vw | 17vw | 13vw | 12.5vw |
-| Page Title | 12.5vw | 14vw | 15vw | 16vw |
-| Footer Wordmark | calc(14.2vw - 0.72rem) | calc(14.2vw - 0.58rem) | calc(14.2vw - 0.44rem) | calc(13vw - 0.36rem) |
-| H1 | 5.5rem | 4.25rem | 3.25rem | 2.75rem |
-| H2 | 4rem | 3.25rem | 2.75rem | 2.25rem |
-| H3 | 3rem | 2.5rem | 2.125rem | 1.875rem |
-| H4 | 2.25rem | 2rem | 1.75rem | 1.5rem |
-| H5 | 1.75rem | 1.625rem | 1.5rem | 1.375rem |
-| H6 | 1.375rem | 1.375rem | 1.25rem | 1.25rem |
-| Body Large | 1.25rem | — | — | — |
-| Body | 1.125rem | — | — | — |
-| Small | 1rem | — | — | — |
-| Caption | 0.875rem* | — | — | — |
-| Error Code | 26vw* | — | — | — |
-| Glyph Overhang | 0.06em | — | — | — |
-
-"—" = inherits Base.
-\* Base value was hidden behind a tooltip in the screenshot; inferred from the inherited values. **Verify in Webflow.**
+| Variable | CSS | Value |
+|---|---|---|
+| extra-light | `--font-weight-extra-light` | 200 |
+| light | `--font-weight-light` | 300 |
+| regular | `--font-weight-regular` | 400 |
+| medium | `--font-weight-medium` | 500 |
+| semibold | `--font-weight-semibold` | 600 |
+| bold | `--font-weight-bold` | 700 |
+| extra-bold | `--font-weight-extra-bold` | 800 |
 
 ### Line height
-| Token | Value |
-|---|---|
-| Solid | 0.95 |
-| Tight | 1.1 |
-| Snug | 1.3 |
-| Normal | 1.5 |
-| Relaxed | 1.7 |
+| Variable | CSS | Value |
+|---|---|---|
+| solid | `--line-height-solid` | 0.95 |
+| tight | `--line-height-tight` | 1.1 |
+| snug | `--line-height-snug` | 1.3 |
+| normal | `--line-height-normal` | 1.5 |
+| relaxed | `--line-height-relaxed` | 1.7 |
 
 ### Letter spacing
-| Token | Value |
-|---|---|
-| Tighter | -0.04em |
-| Tight | -0.02em |
-| Normal | 0em |
-| Wide | 0.08em |
-
----
-
-## 2. Color
-
-### Palette (primitives — do not use directly in components)
-| Token | Hex |
-|---|---|
-| White | #ffffff |
-| Stone 100 | #edebe6 |
-| Stone 300 | #d6d3cc |
-| Concrete 400 | #9c988f |
-| Concrete 600 | #67645e |
-| Blue 100 | #dfe4f6 |
-| Blue 300 | #8fa2e6 |
-| Blue 500 | #4863c3 |
-| Blue 700 | #273c8b |
-| Ink 700 | #33322f |
-| Ink 900 | #141414 |
-
-### Semantic (use these in components)
-| Token | Base mode | Inverse mode |
+| Variable | CSS | Value |
 |---|---|---|
-| Text | Ink 900 | Stone 100 |
-| Text Muted | Concrete 600 | Concrete 400 |
-| Text Inverse | Stone 100 | Ink 900 |
-| Text On Accent | White | Ink 900 |
-| Background | Stone 100 | Ink 900 |
-| Background Inverse | Ink 900 | Stone 100 |
-| Border | Stone 300 | Ink 700 |
-| Accent | Blue 500 | Blue 300 |
-| Accent Hover | Blue 700 | White |
-| Accent Subtle | Blue 100 | Blue 700 |
+| tighter | `--letter-spacing-tighter` | -0.04em |
+| tight | `--letter-spacing-tight` | -0.02em |
+| normal | `--letter-spacing-normal` | 0em |
+| wide | `--letter-spacing-wide` | 0.08em |
 
-Inverse mode is applied per section (dark sections), not as a site-wide dark mode.
-
----
-
-## 3. Spacing (responsive)
-| Token | Base | Tablet | Mobile landscape | Mobile portrait |
-|---|---|---|---|---|
-| Triple Extra Small | 0.25rem | — | — | — |
-| Double Extra Small | 0.5rem | — | — | — |
-| Extra Small | 0.75rem | — | — | — |
-| Small | 1rem | — | — | — |
-| Medium | 1.5rem | — | — | — |
-| Large | 2.5rem | — | — | — |
-| Extra Large | 4rem | — | — | — |
-| Double Extra Large | 6rem | 5rem | 4rem | 3.5rem |
-| Section | 12rem | 9rem | 7rem | 6rem |
-| Page Gutter | 2.5rem | 2rem | 1.5rem | 1.25rem |
-
-## 4. Container (responsive)
-| Token | Base | Tablet | Mobile landscape | Mobile portrait |
-|---|---|---|---|---|
-| Site Max | 100rem | — | — | — |
-| Text Max | 42rem | — | — | — |
-| Text Narrow | 28rem | — | — | — |
-| Principle Art | 13.75rem | 12rem | 11rem | 10rem |
-
-## 5. Border, Radius, Motion
-| Group | Token | Value |
+### Border width / Radius
+| Group › Variable | CSS | Value |
 |---|---|---|
-| Border | Hairline | 1px |
-| Radius | None | 0px |
-| Motion | Draw Progress | 1 (number, 0–1; animated via JS/scroll) |
-| Motion | Ink Fill | 0% (percentage; animated via JS/scroll) |
+| Border width › hairline | `--border-width-hairline` | 1px |
+| Radius › none | `--radius-none` | 0px |
 
 ---
 
-## 6. Implementation — `tokens.css`
+## 2. Theme collection (semantic colors)
+
+| Group › Variable | CSS | Base mode | Inverse mode |
+|---|---|---|---|
+| Text › primary | `--text-primary` | ink-900 | stone-100 |
+| Text › muted | `--text-muted` | concrete-600 | concrete-400 |
+| Text › on-accent | `--text-on-accent` | white | ink-900 |
+| Background › primary | `--background-primary` | stone-100 | ink-900 |
+| Border › primary | `--border-primary` | stone-300 | ink-700 |
+| Accent › primary | `--accent-primary` | blue-500 | blue-300 |
+| Accent › hover | `--accent-hover` | blue-700 | white |
+| Accent › subtle | `--accent-subtle` | blue-100 | blue-700 |
+
+Inverse mode = class `theme-inverse` on a section. Contrast note: `accent-primary` on `background-primary` is ~4.6:1 (passes AA). Don't use it for small text on stone-300.
+
+---
+
+## 3. Typography collection (responsive)
+
+### Font size
+| Variable | CSS | Base | Tablet | Mobile landscape | Mobile portrait |
+|---|---|---|---|---|---|
+| display | `--font-size-display` | 9rem | 7rem | 5rem | 3.75rem |
+| hero | `--font-size-hero` | clamp(2.5rem, 9vw + 1rem, 14rem) | — | — | — |
+| page-title | `--font-size-page-title` | clamp(3.5rem, 11.25vw + 1.125rem, 16rem) | — | — | — |
+| footer-wordmark | `--font-size-footer-wordmark` | 0.142 × (100vw − 2 × padding-global) | — | — | 0.13 × (100vw − 2 × padding-global) |
+| h1 | `--font-size-h1` | 5.5rem | 4.25rem | 3.25rem | 2.75rem |
+| h2 | `--font-size-h2` | 4rem | 3.25rem | 2.75rem | 2.25rem |
+| h3 | `--font-size-h3` | 3rem | 2.5rem | 2.125rem | 1.875rem |
+| h4 | `--font-size-h4` | 2.25rem | 2rem | 1.75rem | 1.5rem |
+| h5 | `--font-size-h5` | 1.75rem | 1.625rem | 1.5rem | 1.375rem |
+| h6 | `--font-size-h6` | 1.375rem | — | 1.25rem | — |
+| body-large | `--font-size-body-large` | 1.25rem | — | — | — |
+| body | `--font-size-body` | 1.125rem | — | — | — |
+| small | `--font-size-small` | 1rem | — | — | — |
+| caption | `--font-size-caption` | 0.875rem* | — | — | — |
+| error-code | `--font-size-error-code` | clamp(6rem, 26vw, 26rem)* | — | — | — |
+
+\* Base value was hidden in the Webflow screenshot; inferred. **Verify.**
+
+Notes on the changes:
+- **hero** and **page-title** were pure `vw` values per breakpoint. They are now one fluid `clamp()` each, fitted to hit the original sizes at 375 / 480 / 768 / 992 / 1440px, so they grow with user font settings and no longer jump at breakpoints. The original hero jumped from ~99px to ~168px when the window crossed 992px → 991px; the new value is continuous, so **the tablet hero is smaller than the template's. Check it visually.**
+- **footer-wordmark** is sized to fill the content width (viewport minus page padding on both sides). The template's `calc(14.2vw - 0.72rem)` was exactly this formula with the gutter baked in; it now reads `--padding-global` directly, so it stays correct if the gutter changes.
+
+### Optical
+| Variable | CSS | Value |
+|---|---|---|
+| glyph-overhang | `--glyph-overhang` | 0.06em (optical offset to align large type with the grid edge) |
+
+---
+
+## 4. Layout collection (responsive)
+
+### Spacing
+| Variable | CSS | Base | Tablet | Mobile landscape | Mobile portrait |
+|---|---|---|---|---|---|
+| tiny | `--spacing-tiny` | 0.25rem | — | — | — |
+| xxsmall | `--spacing-xxsmall` | 0.5rem | — | — | — |
+| xsmall | `--spacing-xsmall` | 0.75rem | — | — | — |
+| small | `--spacing-small` | 1rem | — | — | — |
+| medium | `--spacing-medium` | 1.5rem | — | — | — |
+| large | `--spacing-large` | 2.5rem | — | — | — |
+| xlarge | `--spacing-xlarge` | 4rem | — | — | — |
+| xxlarge | `--spacing-xxlarge` | 6rem | 5rem | 4rem | 3.5rem |
+
+### Padding
+| Variable | CSS | Base | Tablet | Mobile landscape | Mobile portrait |
+|---|---|---|---|---|---|
+| global | `--padding-global` | 2.5rem | 2rem | 1.5rem | 1.25rem |
+| section-large | `--padding-section-large` | 12rem | 9rem | 7rem | 6rem |
+
+`global` = left/right page padding (Client-First `padding-global`). `section-large` = top/bottom section padding.
+
+---
+
+## 5. Sizes collection (responsive)
+
+| Group › Variable | CSS | Base | Tablet | Mobile landscape | Mobile portrait |
+|---|---|---|---|---|---|
+| Container › large | `--container-large` | 100rem | — | — | — |
+| Max width › text | `--max-width-text` | 42rem | — | — | — |
+| Max width › text-narrow | `--max-width-text-narrow` | 28rem | — | — | — |
+| Size › illustration | `--size-illustration` | 13.75rem | 12rem | 11rem | 10rem |
+
+- `container-large` = max width of the page content area.
+- `max-width-text` / `text-narrow` = how wide a text block may get (keeps line length readable: ~42rem ≈ 70 characters at body size).
+- `size-illustration` was "Principle Art" in the template (a section-specific name); renamed so it can be reused by any illustration block.
+
+---
+
+## 6. Interaction state (not design tokens)
+
+Runtime values changed by scroll/JS animations. Don't use them for styling decisions.
+
+| Variable | CSS | Default | Type |
+|---|---|---|---|
+| draw-progress | `--draw-progress` | 1 | number, 0–1 |
+| ink-fill | `--ink-fill` | 0% | percentage |
+
+---
+
+## 7. Migration from the template's names
+
+| Template name | New CSS variable |
+|---|---|
+| Stone 100 … Ink 900, White | `--color-stone-100` … `--color-ink-900`, `--color-white` |
+| Font Family › Primary / Outline | `--font-family-primary` / `--font-family-outline` |
+| Font Weight › Thin (100) / Black (900) | **removed** (not in the font) |
+| Type Size › Display … Caption | `--font-size-display` … `--font-size-caption` |
+| Type Size › Glyph Overhang | `--glyph-overhang` |
+| Semantic › Text | `--text-primary` |
+| Semantic › Text Muted | `--text-muted` |
+| Semantic › Text On Accent | `--text-on-accent` |
+| Semantic › Background | `--background-primary` |
+| Semantic › Text Inverse / Background Inverse | **removed**; use class `theme-inverse` on the section |
+| Semantic › Border | `--border-primary` |
+| Semantic › Accent / Accent Hover / Accent Subtle | `--accent-primary` / `--accent-hover` / `--accent-subtle` |
+| Spacing › Triple Extra Small … Double Extra Large | `--spacing-tiny` … `--spacing-xxlarge` |
+| Spacing › Page Gutter | `--padding-global` |
+| Spacing › Section | `--padding-section-large` |
+| Container › Site Max | `--container-large` |
+| Container › Text Max / Text Narrow | `--max-width-text` / `--max-width-text-narrow` |
+| Container › Principle Art | `--size-illustration` |
+| Border › Hairline | `--border-width-hairline` |
+| Radius › None | `--radius-none` |
+| Motion › Draw Progress / Ink Fill | `--draw-progress` / `--ink-fill` |
+
+---
+
+## 8. Implementation: `tokens.css`
 
 ```css
+/* ========== Base (primitives) ========== */
 :root {
+  /* Color */
+  --color-white: #ffffff;
+  --color-stone-100: #edebe6;
+  --color-stone-300: #d6d3cc;
+  --color-concrete-400: #9c988f;
+  --color-concrete-600: #67645e;
+  --color-blue-100: #dfe4f6;
+  --color-blue-300: #8fa2e6;
+  --color-blue-500: #4863c3;
+  --color-blue-700: #273c8b;
+  --color-ink-700: #33322f;
+  --color-ink-900: #141414;
+
   /* Font family */
-  --font-primary: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-outline: "Bricolage Grotesque Outline", "Bricolage Grotesque", sans-serif;
+  --font-family-primary: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-family-outline: "Bricolage Grotesque Outline", "Bricolage Grotesque", sans-serif;
 
-  /* Font weight */
-  --fw-thin: 100;
-  --fw-extra-light: 200;
-  --fw-light: 300;
-  --fw-regular: 400;
-  --fw-medium: 500;
-  --fw-semibold: 600;
-  --fw-bold: 700;
-  --fw-extra-bold: 800;
-  --fw-black: 900;
-
-  /* Type size — Base */
-  --fs-display: 9rem;
-  --fs-hero: 10vw;
-  --fs-page-title: 12.5vw;
-  --fs-footer-wordmark: calc(14.2vw - 0.72rem);
-  --fs-h1: 5.5rem;
-  --fs-h2: 4rem;
-  --fs-h3: 3rem;
-  --fs-h4: 2.25rem;
-  --fs-h5: 1.75rem;
-  --fs-h6: 1.375rem;
-  --fs-body-large: 1.25rem;
-  --fs-body: 1.125rem;
-  --fs-small: 1rem;
-  --fs-caption: 0.875rem; /* verify */
-  --fs-error-code: 26vw;  /* verify */
-  --glyph-overhang: 0.06em;
+  /* Font weight (font supports 200–800) */
+  --font-weight-extra-light: 200;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extra-bold: 800;
 
   /* Line height */
-  --lh-solid: 0.95;
-  --lh-tight: 1.1;
-  --lh-snug: 1.3;
-  --lh-normal: 1.5;
-  --lh-relaxed: 1.7;
+  --line-height-solid: 0.95;
+  --line-height-tight: 1.1;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.7;
 
   /* Letter spacing */
-  --ls-tighter: -0.04em;
-  --ls-tight: -0.02em;
-  --ls-normal: 0em;
-  --ls-wide: 0.08em;
+  --letter-spacing-tighter: -0.04em;
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-normal: 0em;
+  --letter-spacing-wide: 0.08em;
 
-  /* Palette */
-  --white: #ffffff;
-  --stone-100: #edebe6;
-  --stone-300: #d6d3cc;
-  --concrete-400: #9c988f;
-  --concrete-600: #67645e;
-  --blue-100: #dfe4f6;
-  --blue-300: #8fa2e6;
-  --blue-500: #4863c3;
-  --blue-700: #273c8b;
-  --ink-700: #33322f;
-  --ink-900: #141414;
-
-  /* Semantic — Base mode */
-  --color-text: var(--ink-900);
-  --color-text-muted: var(--concrete-600);
-  --color-text-inverse: var(--stone-100);
-  --color-text-on-accent: var(--white);
-  --color-background: var(--stone-100);
-  --color-background-inverse: var(--ink-900);
-  --color-border: var(--stone-300);
-  --color-accent: var(--blue-500);
-  --color-accent-hover: var(--blue-700);
-  --color-accent-subtle: var(--blue-100);
-
-  /* Spacing — Base */
-  --space-3xs: 0.25rem;
-  --space-2xs: 0.5rem;
-  --space-xs: 0.75rem;
-  --space-s: 1rem;
-  --space-m: 1.5rem;
-  --space-l: 2.5rem;
-  --space-xl: 4rem;
-  --space-2xl: 6rem;
-  --space-section: 12rem;
-  --page-gutter: 2.5rem;
-
-  /* Container — Base */
-  --container-site-max: 100rem;
-  --container-text-max: 42rem;
-  --container-text-narrow: 28rem;
-  --principle-art: 13.75rem;
-
-  /* Border / Radius */
-  --border-hairline: 1px;
+  /* Border width / Radius */
+  --border-width-hairline: 1px;
   --radius-none: 0px;
+}
 
-  /* Motion (driven by JS / scroll) */
+/* ========== Theme (semantic colors) — Base mode ========== */
+:root {
+  --text-primary: var(--color-ink-900);
+  --text-muted: var(--color-concrete-600);
+  --text-on-accent: var(--color-white);
+  --background-primary: var(--color-stone-100);
+  --border-primary: var(--color-stone-300);
+  --accent-primary: var(--color-blue-500);
+  --accent-hover: var(--color-blue-700);
+  --accent-subtle: var(--color-blue-100);
+}
+
+/* Theme — Inverse mode: <section class="theme-inverse"> */
+.theme-inverse {
+  --text-primary: var(--color-stone-100);
+  --text-muted: var(--color-concrete-400);
+  --text-on-accent: var(--color-ink-900);
+  --background-primary: var(--color-ink-900);
+  --border-primary: var(--color-ink-700);
+  --accent-primary: var(--color-blue-300);
+  --accent-hover: var(--color-white);
+  --accent-subtle: var(--color-blue-700);
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+}
+
+/* ========== Typography / Layout / Sizes — Base breakpoint ========== */
+:root {
+  /* Layout › Spacing */
+  --spacing-tiny: 0.25rem;
+  --spacing-xxsmall: 0.5rem;
+  --spacing-xsmall: 0.75rem;
+  --spacing-small: 1rem;
+  --spacing-medium: 1.5rem;
+  --spacing-large: 2.5rem;
+  --spacing-xlarge: 4rem;
+  --spacing-xxlarge: 6rem;
+
+  /* Layout › Padding */
+  --padding-global: 2.5rem;
+  --padding-section-large: 12rem;
+
+  /* Sizes */
+  --container-large: 100rem;
+  --max-width-text: 42rem;
+  --max-width-text-narrow: 28rem;
+  --size-illustration: 13.75rem;
+
+  /* Typography › Font size */
+  --font-size-display: 9rem;
+  --font-size-hero: clamp(2.5rem, 9vw + 1rem, 14rem);
+  --font-size-page-title: clamp(3.5rem, 11.25vw + 1.125rem, 16rem);
+  --footer-wordmark-ratio: 0.142;
+  --font-size-footer-wordmark: calc(var(--footer-wordmark-ratio) * (100vw - 2 * var(--padding-global)));
+  --font-size-h1: 5.5rem;
+  --font-size-h2: 4rem;
+  --font-size-h3: 3rem;
+  --font-size-h4: 2.25rem;
+  --font-size-h5: 1.75rem;
+  --font-size-h6: 1.375rem;
+  --font-size-body-large: 1.25rem;
+  --font-size-body: 1.125rem;
+  --font-size-small: 1rem;
+  --font-size-caption: 0.875rem;              /* verify */
+  --font-size-error-code: clamp(6rem, 26vw, 26rem); /* verify */
+
+  /* Typography › Optical */
+  --glyph-overhang: 0.06em;
+
+  /* Interaction state (runtime, set by JS/scroll) */
   --draw-progress: 1;
   --ink-fill: 0%;
 }
 
-/* Inverse mode — apply to a section: <section data-mode="inverse"> */
-[data-mode="inverse"] {
-  --color-text: var(--stone-100);
-  --color-text-muted: var(--concrete-400);
-  --color-text-inverse: var(--ink-900);
-  --color-text-on-accent: var(--ink-900);
-  --color-background: var(--ink-900);
-  --color-background-inverse: var(--stone-100);
-  --color-border: var(--ink-700);
-  --color-accent: var(--blue-300);
-  --color-accent-hover: var(--white);
-  --color-accent-subtle: var(--blue-700);
-  background-color: var(--color-background);
-  color: var(--color-text);
-}
-
-/* Tablet */
+/* ========== Tablet ========== */
 @media (max-width: 991px) {
   :root {
-    --fs-display: 7rem;
-    --fs-hero: 17vw;
-    --fs-page-title: 14vw;
-    --fs-footer-wordmark: calc(14.2vw - 0.58rem);
-    --fs-h1: 4.25rem;
-    --fs-h2: 3.25rem;
-    --fs-h3: 2.5rem;
-    --fs-h4: 2rem;
-    --fs-h5: 1.625rem;
-    --space-2xl: 5rem;
-    --space-section: 9rem;
-    --page-gutter: 2rem;
-    --principle-art: 12rem;
+    --font-size-display: 7rem;
+    --font-size-h1: 4.25rem;
+    --font-size-h2: 3.25rem;
+    --font-size-h3: 2.5rem;
+    --font-size-h4: 2rem;
+    --font-size-h5: 1.625rem;
+    --spacing-xxlarge: 5rem;
+    --padding-global: 2rem;
+    --padding-section-large: 9rem;
+    --size-illustration: 12rem;
   }
 }
 
-/* Mobile landscape */
+/* ========== Mobile landscape ========== */
 @media (max-width: 767px) {
   :root {
-    --fs-display: 5rem;
-    --fs-hero: 13vw;
-    --fs-page-title: 15vw;
-    --fs-footer-wordmark: calc(14.2vw - 0.44rem);
-    --fs-h1: 3.25rem;
-    --fs-h2: 2.75rem;
-    --fs-h3: 2.125rem;
-    --fs-h4: 1.75rem;
-    --fs-h5: 1.5rem;
-    --fs-h6: 1.25rem;
-    --space-2xl: 4rem;
-    --space-section: 7rem;
-    --page-gutter: 1.5rem;
-    --principle-art: 11rem;
+    --font-size-display: 5rem;
+    --font-size-h1: 3.25rem;
+    --font-size-h2: 2.75rem;
+    --font-size-h3: 2.125rem;
+    --font-size-h4: 1.75rem;
+    --font-size-h5: 1.5rem;
+    --font-size-h6: 1.25rem;
+    --spacing-xxlarge: 4rem;
+    --padding-global: 1.5rem;
+    --padding-section-large: 7rem;
+    --size-illustration: 11rem;
   }
 }
 
-/* Mobile portrait */
+/* ========== Mobile portrait ========== */
 @media (max-width: 479px) {
   :root {
-    --fs-display: 3.75rem;
-    --fs-hero: 12.5vw;
-    --fs-page-title: 16vw;
-    --fs-footer-wordmark: calc(13vw - 0.36rem);
-    --fs-h1: 2.75rem;
-    --fs-h2: 2.25rem;
-    --fs-h3: 1.875rem;
-    --fs-h4: 1.5rem;
-    --fs-h5: 1.375rem;
-    --space-2xl: 3.5rem;
-    --space-section: 6rem;
-    --page-gutter: 1.25rem;
-    --principle-art: 10rem;
+    --font-size-display: 3.75rem;
+    --font-size-h1: 2.75rem;
+    --font-size-h2: 2.25rem;
+    --font-size-h3: 1.875rem;
+    --font-size-h4: 1.5rem;
+    --font-size-h5: 1.375rem;
+    --footer-wordmark-ratio: 0.13;
+    --spacing-xxlarge: 3.5rem;
+    --padding-global: 1.25rem;
+    --padding-section-large: 6rem;
+    --size-illustration: 10rem;
   }
 }
 ```

@@ -29,14 +29,14 @@ const { name, count, columns = 3, emptyText = "No items found." } = Astro.props;
 <style is:global>
   .collection-list {
     display: grid;
-    gap: var(--space-xl) var(--space-l);
+    gap: var(--spacing-xlarge) var(--spacing-large);
   }
   .collection-list.is-2-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .collection-list.is-3-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .collection-empty {
-    padding: var(--space-l);
-    border: var(--border-hairline) solid var(--color-border);
-    color: var(--color-text-muted);
+    padding: var(--spacing-large);
+    border: var(--border-width-hairline) solid var(--border-primary);
+    color: var(--text-muted);
   }
 
   /* Layout-only changes: fewer columns on smaller screens */

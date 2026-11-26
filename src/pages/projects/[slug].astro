@@ -37,9 +37,9 @@ const { Content } = await render(project);
 
   <article class="section_project-body">
     <div class="padding-global">
-      <div class="container-small">
+      <div class="container-large">
         <div class="padding-section-large">
-          <div class="text-rich-text">
+          <div class="text-rich-text max-width-text align-center">
             <Content />
           </div>
         </div>
@@ -51,7 +51,7 @@ const { Content } = await render(project);
 <style is:global>
   .project-header_category-link {
     display: inline-block;
-    color: var(--color-text-muted);
+    color: var(--text-muted);
   }
   .project-hero_image-wrapper {
     aspect-ratio: 16 / 9;

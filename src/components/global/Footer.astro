@@ -1,11 +1,11 @@
 ---
 // COMPONENT: Footer — used on every page via BaseLayout.
-// Dark section: data-mode="inverse" swaps the semantic color tokens.
+// Dark section: the theme-inverse class flips every Theme color token inside it.
 import { site, mainNav, utilityNav } from "../../data/site";
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer_component" data-mode="inverse">
+<footer class="footer_component theme-inverse">
   <div class="padding-global">
     <div class="container-large">
       <div class="padding-section-medium">
@@ -34,32 +34,32 @@ const year = new Date().getFullYear();
   .footer_top-wrapper {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-xl);
+    gap: var(--spacing-xlarge);
   }
   .footer_link-list {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2xs);
+    gap: var(--spacing-xxsmall);
   }
   .footer_link {
-    color: var(--color-text);
+    color: var(--text-primary);
   }
   .footer_link:hover {
-    color: var(--color-accent);
+    color: var(--accent-primary);
   }
   .footer_wordmark {
     display: block;
-    margin-top: var(--space-2xl);
-    color: var(--color-text);
-    font-size: var(--fs-footer-wordmark);
-    font-weight: var(--fw-medium);
-    line-height: var(--lh-solid);
-    letter-spacing: var(--ls-tighter);
+    margin-top: var(--spacing-xxlarge);
+    color: var(--text-primary);
+    font-size: var(--font-size-footer-wordmark);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-solid);
+    letter-spacing: var(--letter-spacing-tighter);
     white-space: nowrap;
   }
   .footer_bottom-wrapper {
-    margin-top: var(--space-l);
-    padding-top: var(--space-m);
-    border-top: var(--border-hairline) solid var(--color-border);
+    margin-top: var(--spacing-large);
+    padding-top: var(--spacing-medium);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
   }
 </style>

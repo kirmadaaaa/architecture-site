@@ -87,12 +87,12 @@ const posts = (await getCollection("journal")).slice(0, 3);
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: var(--space-s);
+    gap: var(--spacing-small);
   }
   .home-hero_heading {
-    font-size: var(--fs-hero);
-    line-height: var(--lh-solid);
-    letter-spacing: var(--ls-tighter);
+    font-size: var(--font-size-hero);
+    line-height: var(--line-height-solid);
+    letter-spacing: var(--letter-spacing-tighter);
     margin-left: calc(-1 * var(--glyph-overhang));
   }
 </style>

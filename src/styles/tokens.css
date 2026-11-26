@@ -1,178 +1,175 @@
 /* ==========================================================================
    DESIGN TOKENS — source of truth: docs/design-tokens.md
-   Copied verbatim from that file (section 6). Edit values in BOTH places,
-   or better: edit the doc first, then mirror it here.
+   Copied verbatim from section 8 of that doc. Change the doc first,
+   then mirror the change here.
    ========================================================================== */
 
+/* ========== Base (primitives) ========== */
 :root {
+  /* Color */
+  --color-white: #ffffff;
+  --color-stone-100: #edebe6;
+  --color-stone-300: #d6d3cc;
+  --color-concrete-400: #9c988f;
+  --color-concrete-600: #67645e;
+  --color-blue-100: #dfe4f6;
+  --color-blue-300: #8fa2e6;
+  --color-blue-500: #4863c3;
+  --color-blue-700: #273c8b;
+  --color-ink-700: #33322f;
+  --color-ink-900: #141414;
+
   /* Font family */
-  --font-primary: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-outline: "Bricolage Grotesque Outline", "Bricolage Grotesque", sans-serif;
+  --font-family-primary: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-family-outline: "Bricolage Grotesque Outline", "Bricolage Grotesque", sans-serif;
 
-  /* Font weight */
-  --fw-thin: 100;
-  --fw-extra-light: 200;
-  --fw-light: 300;
-  --fw-regular: 400;
-  --fw-medium: 500;
-  --fw-semibold: 600;
-  --fw-bold: 700;
-  --fw-extra-bold: 800;
-  --fw-black: 900;
-
-  /* Type size — Base */
-  --fs-display: 9rem;
-  --fs-hero: 10vw;
-  --fs-page-title: 12.5vw;
-  --fs-footer-wordmark: calc(14.2vw - 0.72rem);
-  --fs-h1: 5.5rem;
-  --fs-h2: 4rem;
-  --fs-h3: 3rem;
-  --fs-h4: 2.25rem;
-  --fs-h5: 1.75rem;
-  --fs-h6: 1.375rem;
-  --fs-body-large: 1.25rem;
-  --fs-body: 1.125rem;
-  --fs-small: 1rem;
-  --fs-caption: 0.875rem; /* verify */
-  --fs-error-code: 26vw;  /* verify */
-  --glyph-overhang: 0.06em;
+  /* Font weight (font supports 200–800) */
+  --font-weight-extra-light: 200;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extra-bold: 800;
 
   /* Line height */
-  --lh-solid: 0.95;
-  --lh-tight: 1.1;
-  --lh-snug: 1.3;
-  --lh-normal: 1.5;
-  --lh-relaxed: 1.7;
+  --line-height-solid: 0.95;
+  --line-height-tight: 1.1;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.7;
 
   /* Letter spacing */
-  --ls-tighter: -0.04em;
-  --ls-tight: -0.02em;
-  --ls-normal: 0em;
-  --ls-wide: 0.08em;
+  --letter-spacing-tighter: -0.04em;
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-normal: 0em;
+  --letter-spacing-wide: 0.08em;
 
-  /* Palette */
-  --white: #ffffff;
-  --stone-100: #edebe6;
-  --stone-300: #d6d3cc;
-  --concrete-400: #9c988f;
-  --concrete-600: #67645e;
-  --blue-100: #dfe4f6;
-  --blue-300: #8fa2e6;
-  --blue-500: #4863c3;
-  --blue-700: #273c8b;
-  --ink-700: #33322f;
-  --ink-900: #141414;
-
-  /* Semantic — Base mode */
-  --color-text: var(--ink-900);
-  --color-text-muted: var(--concrete-600);
-  --color-text-inverse: var(--stone-100);
-  --color-text-on-accent: var(--white);
-  --color-background: var(--stone-100);
-  --color-background-inverse: var(--ink-900);
-  --color-border: var(--stone-300);
-  --color-accent: var(--blue-500);
-  --color-accent-hover: var(--blue-700);
-  --color-accent-subtle: var(--blue-100);
-
-  /* Spacing — Base */
-  --space-3xs: 0.25rem;
-  --space-2xs: 0.5rem;
-  --space-xs: 0.75rem;
-  --space-s: 1rem;
-  --space-m: 1.5rem;
-  --space-l: 2.5rem;
-  --space-xl: 4rem;
-  --space-2xl: 6rem;
-  --space-section: 12rem;
-  --page-gutter: 2.5rem;
-
-  /* Container — Base */
-  --container-site-max: 100rem;
-  --container-text-max: 42rem;
-  --container-text-narrow: 28rem;
-  --principle-art: 13.75rem;
-
-  /* Border / Radius */
-  --border-hairline: 1px;
+  /* Border width / Radius */
+  --border-width-hairline: 1px;
   --radius-none: 0px;
+}
 
-  /* Motion (driven by JS / scroll) */
+/* ========== Theme (semantic colors) — Base mode ========== */
+:root {
+  --text-primary: var(--color-ink-900);
+  --text-muted: var(--color-concrete-600);
+  --text-on-accent: var(--color-white);
+  --background-primary: var(--color-stone-100);
+  --border-primary: var(--color-stone-300);
+  --accent-primary: var(--color-blue-500);
+  --accent-hover: var(--color-blue-700);
+  --accent-subtle: var(--color-blue-100);
+}
+
+/* Theme — Inverse mode: <section class="theme-inverse"> */
+.theme-inverse {
+  --text-primary: var(--color-stone-100);
+  --text-muted: var(--color-concrete-400);
+  --text-on-accent: var(--color-ink-900);
+  --background-primary: var(--color-ink-900);
+  --border-primary: var(--color-ink-700);
+  --accent-primary: var(--color-blue-300);
+  --accent-hover: var(--color-white);
+  --accent-subtle: var(--color-blue-700);
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+}
+
+/* ========== Typography / Layout / Sizes — Base breakpoint ========== */
+:root {
+  /* Layout › Spacing */
+  --spacing-tiny: 0.25rem;
+  --spacing-xxsmall: 0.5rem;
+  --spacing-xsmall: 0.75rem;
+  --spacing-small: 1rem;
+  --spacing-medium: 1.5rem;
+  --spacing-large: 2.5rem;
+  --spacing-xlarge: 4rem;
+  --spacing-xxlarge: 6rem;
+
+  /* Layout › Padding */
+  --padding-global: 2.5rem;
+  --padding-section-large: 12rem;
+
+  /* Sizes */
+  --container-large: 100rem;
+  --max-width-text: 42rem;
+  --max-width-text-narrow: 28rem;
+  --size-illustration: 13.75rem;
+
+  /* Typography › Font size */
+  --font-size-display: 9rem;
+  --font-size-hero: clamp(2.5rem, 9vw + 1rem, 14rem);
+  --font-size-page-title: clamp(3.5rem, 11.25vw + 1.125rem, 16rem);
+  --footer-wordmark-ratio: 0.142;
+  --font-size-footer-wordmark: calc(var(--footer-wordmark-ratio) * (100vw - 2 * var(--padding-global)));
+  --font-size-h1: 5.5rem;
+  --font-size-h2: 4rem;
+  --font-size-h3: 3rem;
+  --font-size-h4: 2.25rem;
+  --font-size-h5: 1.75rem;
+  --font-size-h6: 1.375rem;
+  --font-size-body-large: 1.25rem;
+  --font-size-body: 1.125rem;
+  --font-size-small: 1rem;
+  --font-size-caption: 0.875rem;              /* verify */
+  --font-size-error-code: clamp(6rem, 26vw, 26rem); /* verify */
+
+  /* Typography › Optical */
+  --glyph-overhang: 0.06em;
+
+  /* Interaction state (runtime, set by JS/scroll) */
   --draw-progress: 1;
   --ink-fill: 0%;
 }
 
-/* Inverse mode — apply to a section: <section data-mode="inverse"> */
-[data-mode="inverse"] {
-  --color-text: var(--stone-100);
-  --color-text-muted: var(--concrete-400);
-  --color-text-inverse: var(--ink-900);
-  --color-text-on-accent: var(--ink-900);
-  --color-background: var(--ink-900);
-  --color-background-inverse: var(--stone-100);
-  --color-border: var(--ink-700);
-  --color-accent: var(--blue-300);
-  --color-accent-hover: var(--white);
-  --color-accent-subtle: var(--blue-700);
-  background-color: var(--color-background);
-  color: var(--color-text);
-}
-
-/* Tablet */
+/* ========== Tablet ========== */
 @media (max-width: 991px) {
   :root {
-    --fs-display: 7rem;
-    --fs-hero: 17vw;
-    --fs-page-title: 14vw;
-    --fs-footer-wordmark: calc(14.2vw - 0.58rem);
-    --fs-h1: 4.25rem;
-    --fs-h2: 3.25rem;
-    --fs-h3: 2.5rem;
-    --fs-h4: 2rem;
-    --fs-h5: 1.625rem;
-    --space-2xl: 5rem;
-    --space-section: 9rem;
-    --page-gutter: 2rem;
-    --principle-art: 12rem;
+    --font-size-display: 7rem;
+    --font-size-h1: 4.25rem;
+    --font-size-h2: 3.25rem;
+    --font-size-h3: 2.5rem;
+    --font-size-h4: 2rem;
+    --font-size-h5: 1.625rem;
+    --spacing-xxlarge: 5rem;
+    --padding-global: 2rem;
+    --padding-section-large: 9rem;
+    --size-illustration: 12rem;
   }
 }
 
-/* Mobile landscape */
+/* ========== Mobile landscape ========== */
 @media (max-width: 767px) {
   :root {
-    --fs-display: 5rem;
-    --fs-hero: 13vw;
-    --fs-page-title: 15vw;
-    --fs-footer-wordmark: calc(14.2vw - 0.44rem);
-    --fs-h1: 3.25rem;
-    --fs-h2: 2.75rem;
-    --fs-h3: 2.125rem;
-    --fs-h4: 1.75rem;
-    --fs-h5: 1.5rem;
-    --fs-h6: 1.25rem;
-    --space-2xl: 4rem;
-    --space-section: 7rem;
-    --page-gutter: 1.5rem;
-    --principle-art: 11rem;
+    --font-size-display: 5rem;
+    --font-size-h1: 3.25rem;
+    --font-size-h2: 2.75rem;
+    --font-size-h3: 2.125rem;
+    --font-size-h4: 1.75rem;
+    --font-size-h5: 1.5rem;
+    --font-size-h6: 1.25rem;
+    --spacing-xxlarge: 4rem;
+    --padding-global: 1.5rem;
+    --padding-section-large: 7rem;
+    --size-illustration: 11rem;
   }
 }
 
-/* Mobile portrait */
+/* ========== Mobile portrait ========== */
 @media (max-width: 479px) {
   :root {
-    --fs-display: 3.75rem;
-    --fs-hero: 12.5vw;
-    --fs-page-title: 16vw;
-    --fs-footer-wordmark: calc(13vw - 0.36rem);
-    --fs-h1: 2.75rem;
-    --fs-h2: 2.25rem;
-    --fs-h3: 1.875rem;
-    --fs-h4: 1.5rem;
-    --fs-h5: 1.375rem;
-    --space-2xl: 3.5rem;
-    --space-section: 6rem;
-    --page-gutter: 1.25rem;
-    --principle-art: 10rem;
+    --font-size-display: 3.75rem;
+    --font-size-h1: 2.75rem;
+    --font-size-h2: 2.25rem;
+    --font-size-h3: 1.875rem;
+    --font-size-h4: 1.5rem;
+    --font-size-h5: 1.375rem;
+    --footer-wordmark-ratio: 0.13;
+    --spacing-xxlarge: 3.5rem;
+    --padding-global: 1.25rem;
+    --padding-section-large: 6rem;
+    --size-illustration: 10rem;
   }
 }

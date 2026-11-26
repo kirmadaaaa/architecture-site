@@ -5,50 +5,48 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/global/PageHeader.astro";
 
 const palette = [
-  "--white", "--stone-100", "--stone-300", "--concrete-400", "--concrete-600",
-  "--blue-100", "--blue-300", "--blue-500", "--blue-700", "--ink-700", "--ink-900",
+  "--color-white", "--color-stone-100", "--color-stone-300", "--color-concrete-400", "--color-concrete-600",
+  "--color-blue-100", "--color-blue-300", "--color-blue-500", "--color-blue-700", "--color-ink-700", "--color-ink-900",
 ];
-const semantic = [
-  "--color-text", "--color-text-muted", "--color-text-inverse", "--color-text-on-accent",
-  "--color-background", "--color-background-inverse", "--color-border",
-  "--color-accent", "--color-accent-hover", "--color-accent-subtle",
+const theme = [
+  "--text-primary", "--text-muted", "--text-on-accent",
+  "--background-primary", "--border-primary",
+  "--accent-primary", "--accent-hover", "--accent-subtle",
 ];
 const headings = [
-  { cls: "heading-style-display", token: "--fs-display" },
-  { cls: "heading-style-h1", token: "--fs-h1" },
-  { cls: "heading-style-h2", token: "--fs-h2" },
-  { cls: "heading-style-h3", token: "--fs-h3" },
-  { cls: "heading-style-h4", token: "--fs-h4" },
-  { cls: "heading-style-h5", token: "--fs-h5" },
-  { cls: "heading-style-h6", token: "--fs-h6" },
+  { cls: "heading-style-display", token: "--font-size-display" },
+  { cls: "heading-style-h1", token: "--font-size-h1" },
+  { cls: "heading-style-h2", token: "--font-size-h2" },
+  { cls: "heading-style-h3", token: "--font-size-h3" },
+  { cls: "heading-style-h4", token: "--font-size-h4" },
+  { cls: "heading-style-h5", token: "--font-size-h5" },
+  { cls: "heading-style-h6", token: "--font-size-h6" },
 ];
 const textSizes = [
-  { cls: "text-size-large", token: "--fs-body-large" },
-  { cls: "text-size-regular", token: "--fs-body" },
-  { cls: "text-size-small", token: "--fs-small" },
-  { cls: "text-size-caption", token: "--fs-caption" },
+  { cls: "text-size-large", token: "--font-size-body-large" },
+  { cls: "text-size-regular", token: "--font-size-body" },
+  { cls: "text-size-small", token: "--font-size-small" },
+  { cls: "text-size-caption", token: "--font-size-caption" },
 ];
 const weights = [
-  { cls: "text-weight-thin", token: "--fw-thin" },
-  { cls: "text-weight-xlight", token: "--fw-extra-light" },
-  { cls: "text-weight-light", token: "--fw-light" },
-  { cls: "text-weight-normal", token: "--fw-regular" },
-  { cls: "text-weight-medium", token: "--fw-medium" },
-  { cls: "text-weight-semibold", token: "--fw-semibold" },
-  { cls: "text-weight-bold", token: "--fw-bold" },
-  { cls: "text-weight-xbold", token: "--fw-extra-bold" },
-  { cls: "text-weight-black", token: "--fw-black" },
+  { cls: "text-weight-xlight", token: "--font-weight-extra-light" },
+  { cls: "text-weight-light", token: "--font-weight-light" },
+  { cls: "text-weight-normal", token: "--font-weight-regular" },
+  { cls: "text-weight-medium", token: "--font-weight-medium" },
+  { cls: "text-weight-semibold", token: "--font-weight-semibold" },
+  { cls: "text-weight-bold", token: "--font-weight-bold" },
+  { cls: "text-weight-xbold", token: "--font-weight-extra-bold" },
 ];
 const spaces = [
-  { cls: "xxxsmall", token: "--space-3xs" },
-  { cls: "xxsmall", token: "--space-2xs" },
-  { cls: "xsmall", token: "--space-xs" },
-  { cls: "small", token: "--space-s" },
-  { cls: "medium", token: "--space-m" },
-  { cls: "large", token: "--space-l" },
-  { cls: "xlarge", token: "--space-xl" },
-  { cls: "xxlarge", token: "--space-2xl" },
-  { cls: "section", token: "--space-section" },
+  { cls: "tiny", token: "--spacing-tiny" },
+  { cls: "xxsmall", token: "--spacing-xxsmall" },
+  { cls: "xsmall", token: "--spacing-xsmall" },
+  { cls: "small", token: "--spacing-small" },
+  { cls: "medium", token: "--spacing-medium" },
+  { cls: "large", token: "--spacing-large" },
+  { cls: "xlarge", token: "--spacing-xlarge" },
+  { cls: "xxlarge", token: "--spacing-xxlarge" },
+  { cls: "section", token: "--padding-section-large" },
 ];
 const buttons = [
   { label: "Primary", cls: "button" },
@@ -67,7 +65,7 @@ const buttons = [
         <div class="padding-bottom padding-section">
           <!-- Colors -->
           <div class="style-guide_group">
-            <h2 class="heading-style-h4 margin-bottom margin-large">Palette (primitives)</h2>
+            <h2 class="heading-style-h4 margin-bottom margin-large">Base › Color (primitives — never use in components)</h2>
             <div class="style-guide_color-grid">
               {palette.map((v) => (
                 <div class="style-guide_color">
@@ -79,9 +77,9 @@ const buttons = [
           </div>
 
           <div class="style-guide_group">
-            <h2 class="heading-style-h4 margin-bottom margin-large">Semantic — base mode</h2>
+            <h2 class="heading-style-h4 margin-bottom margin-large">Theme — base mode</h2>
             <div class="style-guide_color-grid">
-              {semantic.map((v) => (
+              {theme.map((v) => (
                 <div class="style-guide_color">
                   <div class="style-guide_swatch" style={`background-color: var(${v})`} />
                   <code class="text-size-caption">{v}</code>
@@ -94,14 +92,14 @@ const buttons = [
     </div>
   </section>
 
-  <!-- Same semantic tokens, inside an inverse-mode section -->
-  <section class="section_style-guide" data-mode="inverse">
+  <!-- Same Theme tokens, inside a theme-inverse section -->
+  <section class="section_style-guide theme-inverse">
     <div class="padding-global">
       <div class="container-large">
         <div class="padding-section-medium">
-          <h2 class="heading-style-h4 margin-bottom margin-large">Semantic — inverse mode</h2>
+          <h2 class="heading-style-h4 margin-bottom margin-large">Theme — inverse mode (class theme-inverse)</h2>
           <div class="style-guide_color-grid">
-            {semantic.map((v) => (
+            {theme.map((v) => (
               <div class="style-guide_color">
                 <div class="style-guide_swatch" style={`background-color: var(${v})`} />
                 <code class="text-size-caption">{v}</code>
@@ -196,36 +194,36 @@ const buttons = [
 
 <style is:global>
   .style-guide_group {
-    padding-top: var(--space-xl);
-    padding-bottom: var(--space-xl);
-    border-top: var(--border-hairline) solid var(--color-border);
+    padding-top: var(--spacing-xlarge);
+    padding-bottom: var(--spacing-xlarge);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
   }
   .style-guide_color-grid {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: var(--space-m);
+    gap: var(--spacing-medium);
   }
   .style-guide_color {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2xs);
+    gap: var(--spacing-xxsmall);
     word-break: break-all;
   }
   .style-guide_swatch {
     aspect-ratio: 3 / 2;
-    border: var(--border-hairline) solid var(--color-border);
+    border: var(--border-width-hairline) solid var(--border-primary);
   }
   .style-guide_row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-    gap: var(--space-m);
+    gap: var(--spacing-medium);
     align-items: center;
-    padding-top: var(--space-s);
-    padding-bottom: var(--space-s);
+    padding-top: var(--spacing-small);
+    padding-bottom: var(--spacing-small);
   }
   .style-guide_space {
-    height: var(--space-s);
-    background-color: var(--color-accent);
+    height: var(--spacing-small);
+    background-color: var(--accent-primary);
   }
 
   /* Layout-only changes */
@@ -234,6 +232,6 @@ const buttons = [
   }
   @media screen and (max-width: 767px) {
     .style-guide_color-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .style-guide_row { grid-template-columns: 1fr; gap: var(--space-2xs); }
+    .style-guide_row { grid-template-columns: 1fr; gap: var(--spacing-xxsmall); }
   }
 </style>

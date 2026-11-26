@@ -23,8 +23,8 @@ const { name, slug, categoryName } = Astro.props;
   .projects_card {
     display: flex;
     flex-direction: column;
-    gap: var(--space-s);
-    color: var(--color-text);
+    gap: var(--spacing-small);
+    color: var(--text-primary);
   }
   .projects_card-image-wrapper {
     aspect-ratio: 4 / 3;
@@ -34,6 +34,6 @@ const { name, slug, categoryName } = Astro.props;
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: var(--space-s);
+    gap: var(--spacing-small);
   }
 </style>
