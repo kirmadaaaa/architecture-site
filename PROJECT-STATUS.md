@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 27 Nov 2026 — journal covers moved into per-slug folders._
+_Last updated: 27 Nov 2026 — CMS-RULES: rule for moving page text into cms/pages/._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -48,6 +48,7 @@ CLAUDE.md · PROJECT-STATUS.md
 - CMS JSON is loaded with Astro's `file()` loader; slug = item ID. Projects sort by `order`, journal newest first, categories as listed.
 - Work page lives at `/projects` (nav label "Work"); `/work` returns 404 (site not live, so no redirect).
 - All CMS images follow one rule, no exceptions: `public/images/<collection>/<slug>/` (journal cover = `cover.svg`).
+- Static page text stays in page code. Moving it out needs the owner's OK and goes to `cms/pages/<page>.json` (shared text: `cms/pages/global.json`). No `cms/site.json`.
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions

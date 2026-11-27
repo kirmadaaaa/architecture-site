@@ -44,5 +44,8 @@ Content for this site lives in `cms/*.json`, a simple file-based CMS modelled on
 - Adding a project or journal entry = add one entry to the JSON + its images in public/images/<collection>/<slug>/. Nothing else.
 - Keep one JSON file per collection, field names exactly as in cms/schema.json. If a field must be added or renamed, update schema.json first and tell me.
 - Keep the JSON readable: 2-space indentation, one item per entry, same field order as the schema.
-- Other page text (headings, intros, about, contact, footer) follows normal best practice and can stay in the page code. Only move a piece of text into cms/site.json when I ask for it.
+- Static page text (headings, intros, about, contact, footer) stays in the page code. Claude may suggest moving a page's text into its own file when it's worth it, but must ask before doing it.
+  - Use one file per page in cms/pages/ (e.g. cms/pages/home.json, cms/pages/about.json), grouped by section inside (e.g. "hero", "intro").
+  - Text shared across pages (footer, navigation) goes in cms/pages/global.json.
+  - Do not use a single cms/site.json.
 - Write cms/HOW-TO-EDIT.md: a short plain-language guide for me on how to add, edit and remove CMS items and images without touching code. Keep it updated whenever the CMS changes.
