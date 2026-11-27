@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 27 Nov 2026 — Work page moved to `/projects`._
+_Last updated: 27 Nov 2026 — journal covers moved into per-slug folders._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -10,7 +10,7 @@ Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design
 ```
 cms/          CMS data (*.json), schema.json, CMS-RULES.md, HOW-TO-EDIT.md
 docs/         design-tokens.md (styling source of truth)
-public/       favicon, images/projects/<slug>/, images/journal/
+public/       favicon, images/projects/<slug>/, images/journal/<slug>/
 src/
   components/ global/ (Navbar, Footer, PageHeader) · cms/ (cards, CollectionList, CmsImage, CategoryFilter)
   data/       site.ts (site name, nav links)
@@ -47,7 +47,7 @@ CLAUDE.md · PROJECT-STATUS.md
 - Font: Fontsource Bricolage Grotesque; the Outline font is replaced by `.text-style-outline`.
 - CMS JSON is loaded with Astro's `file()` loader; slug = item ID. Projects sort by `order`, journal newest first, categories as listed.
 - Work page lives at `/projects` (nav label "Work"); `/work` returns 404 (site not live, so no redirect).
-- Journal cover images stay directly in `public/images/journal/` (not per-slug folders).
+- All CMS images follow one rule, no exceptions: `public/images/<collection>/<slug>/` (journal cover = `cover.svg`).
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions
