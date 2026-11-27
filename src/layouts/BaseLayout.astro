@@ -7,15 +7,15 @@ import "../styles/tokens.css";
 import "../styles/client-first.css";
 import Navbar from "../components/global/Navbar.astro";
 import Footer from "../components/global/Footer.astro";
-import { site } from "../data/site";
+import { globalText } from "../lib/global";
 
 interface Props {
   title: string; // Page title (SEO title)
   description?: string; // Meta description
 }
 
-const { title, description = site.description } = Astro.props;
-const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
+const { title, description = globalText.site.description } = Astro.props;
+const fullTitle = title === globalText.site.name ? title : `${title} | ${globalText.site.name}`;
 ---
 
 <!doctype html>

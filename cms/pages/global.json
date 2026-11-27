@@ -1,0 +1,26 @@
+{
+  "site": {
+    "name": "Studio Name",
+    "description": "Architecture studio"
+  },
+  "navigation": {
+    "links": [
+      { "label": "Work", "href": "/projects" },
+      { "label": "Studio", "href": "/studio" },
+      { "label": "Services", "href": "/services" },
+      { "label": "Journal", "href": "/journal" },
+      { "label": "Contact", "href": "/contact" }
+    ]
+  },
+  "footer": {
+    "pages_heading": "Pages",
+    "utility_heading": "Template",
+    "utility_links": [
+      { "label": "Style Guide", "href": "/style-guide" },
+      { "label": "Instructions", "href": "/instructions" },
+      { "label": "Changelog", "href": "/changelog" },
+      { "label": "Licenses", "href": "/licenses" },
+      { "label": "Privacy Policy", "href": "/privacy-policy" }
+    ]
+  }
+}

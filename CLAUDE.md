@@ -56,7 +56,7 @@ Template pages, Variables, combo classes).
 | Fonts | `@fontsource-variable/bricolage-grotesque` (imported in `BaseLayout.astro`) |
 | Global classes / utilities | `src/styles/client-first.css` |
 | Components | `src/components/global/`, `src/components/cms/` |
-| Site settings / nav links | `src/data/site.ts` |
+| Shared text (studio name, nav, footer) | `cms/pages/global.json`, read by `src/lib/global.ts` |
 | CMS fields (source of truth) | `cms/schema.json` |
 | CMS items | `cms/<collection>.json` + images in `public/images/<collection>/<slug>/` |
 | How the JSON is loaded | `src/content.config.ts` (mirrors schema.json) |

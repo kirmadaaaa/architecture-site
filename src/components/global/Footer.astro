@@ -1,7 +1,7 @@
 ---
 // COMPONENT: Footer — used on every page via BaseLayout.
 // Dark section: the theme-inverse class flips every Theme color token inside it.
-import { site, mainNav, utilityNav } from "../../data/site";
+import { globalText } from "../../lib/global"; // text from cms/pages/global.json
 const year = new Date().getFullYear();
 ---
 
@@ -11,19 +11,19 @@ const year = new Date().getFullYear();
       <div class="padding-section-medium">
         <div class="footer_top-wrapper">
           <div class="footer_link-list">
-            <div class="text-size-caption text-style-allcaps text-color-muted">Pages</div>
-            {mainNav.map((link) => <a href={link.href} class="footer_link">{link.label}</a>)}
+            <div class="text-size-caption text-style-allcaps text-color-muted">{globalText.footer.pages_heading}</div>
+            {globalText.navigation.links.map((link) => <a href={link.href} class="footer_link">{link.label}</a>)}
           </div>
           <div class="footer_link-list">
-            <div class="text-size-caption text-style-allcaps text-color-muted">Template</div>
-            {utilityNav.map((link) => <a href={link.href} class="footer_link">{link.label}</a>)}
+            <div class="text-size-caption text-style-allcaps text-color-muted">{globalText.footer.utility_heading}</div>
+            {globalText.footer.utility_links.map((link) => <a href={link.href} class="footer_link">{link.label}</a>)}
           </div>
         </div>
 
-        <a href="/" class="footer_wordmark" aria-label="Home">{site.name}</a>
+        <a href="/" class="footer_wordmark" aria-label="Home">{globalText.site.name}</a>
 
         <div class="footer_bottom-wrapper">
-          <div class="text-size-small text-color-muted">© {year} {site.name}</div>
+          <div class="text-size-small text-color-muted">© {year} {globalText.site.name}</div>
         </div>
       </div>
     </div>

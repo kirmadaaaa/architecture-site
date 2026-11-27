@@ -5,7 +5,7 @@ import CollectionList from "../components/cms/CollectionList.astro";
 import ProjectCard from "../components/cms/ProjectCard.astro";
 import JournalCard from "../components/cms/JournalCard.astro";
 import { getFeaturedProjects, getJournal, getCategoryNames } from "../lib/cms";
-import { site } from "../data/site";
+import { globalText } from "../lib/global";
 
 // Collection List: Projects, filter featured = true, sorted by order
 const featured = await getFeaturedProjects();
@@ -15,7 +15,7 @@ const categoryNames = await getCategoryNames();
 const latestJournal = await getJournal(3);
 ---
 
-<BaseLayout title={site.name}>
+<BaseLayout title={globalText.site.name}>
   <header class="section_home-hero">
     <div class="padding-global">
       <div class="container-large">

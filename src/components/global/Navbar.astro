@@ -1,6 +1,6 @@
 ---
 // COMPONENT: Navbar — used on every page via BaseLayout.
-import { site, mainNav } from "../../data/site";
+import { globalText } from "../../lib/global"; // text from cms/pages/global.json
 
 // Mark the current page's link, like Webflow's automatic w--current class
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -12,12 +12,12 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
     <div class="container-large">
       <div class="navbar_container">
         <a href="/" class="navbar_logo-link" aria-label="Home">
-          <span class="navbar_logo">{site.name}</span>
+          <span class="navbar_logo">{globalText.site.name}</span>
         </a>
 
         <div class="navbar_menu" id="navbar-menu">
           {
-            mainNav.map((link) => (
+            globalText.navigation.links.map((link) => (
               <a
                 href={link.href}
                 class:list={["navbar_link", { "w--current": isCurrent(link.href) }]}

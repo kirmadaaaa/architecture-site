@@ -1,6 +1,6 @@
 # How to edit the CMS
 
-All projects, journal entries and categories live in three files in this `cms/` folder. You never need to touch the page code to add, change or remove them. Think of each file as a Webflow CMS Collection, and each `{ ... }` block in it as one Collection Item.
+All projects, journal entries and categories live in three files in this `cms/` folder, and text shared by every page (studio name, navigation, footer) lives in `cms/pages/global.json`. You never need to touch the page code to add, change or remove them. Think of each file as a Webflow CMS Collection, and each `{ ... }` block in it as one Collection Item.
 
 | Collection | File | Images go in |
 |---|---|---|
@@ -92,6 +92,27 @@ Same as projects: edit the field, or delete the whole `{ … }` block and its im
 - **Add:** copy an entry and change `name` and `slug`.
 - **Rename:** change `name` only. Changing the `slug` breaks every project that points to it.
 - **Remove:** first change the `category` of every project using it, then delete the entry. If a project still points to a missing category, the terminal shows a red ERROR naming that project. The site still builds, but that project shows no category, so fix it.
+
+---
+
+## Studio name, navigation and footer
+
+Text that appears on every page lives in `cms/pages/global.json`:
+
+| Section | Field | What it changes |
+|---|---|---|
+| `site` | `name` | Studio name: navbar logo, footer wordmark, copyright line, browser tab titles |
+| `site` | `description` | Default description for search engines (pages without their own) |
+| `navigation` | `links` | Navbar links, in order. Also used for the footer's first column. Each link is `{ "label": "Work", "href": "/projects" }` |
+| `footer` | `pages_heading` | Heading above the footer's first column |
+| `footer` | `utility_heading` | Heading above the footer's second column |
+| `footer` | `utility_links` | Links in the footer's second column, same format as navigation links |
+
+- To **rename a link**, change its `label`. Only change `href` if the page's URL changes too.
+- To **reorder** links, move the whole `{ … }` line up or down (and keep the commas right).
+- If you misspell a field name, the terminal shows an error naming the missing field.
+
+Other page text (headings, intros) still lives in the page code for now.
 
 ---
 
