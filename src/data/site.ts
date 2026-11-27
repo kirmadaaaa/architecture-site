@@ -7,7 +7,7 @@ export const site = {
 };
 
 export const mainNav = [
-  { label: "Work", href: "/work" },
+  { label: "Work", href: "/projects" },
   { label: "Studio", href: "/studio" },
   { label: "Services", href: "/services" },
   { label: "Journal", href: "/journal" },

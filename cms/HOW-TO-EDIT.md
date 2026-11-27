@@ -5,7 +5,7 @@ All projects, journal entries and categories live in three files in this `cms/` 
 | Collection | File | Images go in |
 |---|---|---|
 | Projects | `cms/projects.json` | `public/images/projects/<slug>/` |
-| Journal | `cms/journal.json` | `public/images/journal/<slug>/` |
+| Journal | `cms/journal.json` | `public/images/journal/` (one file per entry, named after its slug) |
 | Categories | `cms/categories.json` | (no images) |
 
 `cms/schema.json` lists every field, its type and any help text. Check it when you're unsure what a field expects.
@@ -49,7 +49,7 @@ All projects, journal entries and categories live in three files in this `cms/` 
 | `architecture`, `interiors`, `structural_engineer`, `landscape`, `photography` | Credit names. Leave as `""` to hide that row and its label. |
 | `status` | Exactly `"Completed"` or `"In progress"` |
 
-5. Save. The project now appears on the Work page, on its category page, on the home page (if `featured`), and gets its own page.
+5. Save. The project now appears on the Work page (`/projects`), on its category page, on the home page (if `featured`), and gets its own page.
 
 ## Edit a project
 
@@ -64,14 +64,14 @@ Delete its whole `{ … }` block from `cms/projects.json` (and the comma before 
 ## Add a journal entry
 
 1. Pick a slug, e.g. `building-with-clay`.
-2. Put the cover image in `public/images/journal/building-with-clay/`, e.g. `cover.jpg`.
+2. Put the cover image in `public/images/journal/`, named after the slug: `building-with-clay.jpg`.
 3. Copy an existing entry in `cms/journal.json` and change:
 
 | Field | What to enter |
 |---|---|
 | `name` | Title |
 | `slug` | The slug |
-| `cover_image` | `{ "src": "/images/journal/building-with-clay/cover.jpg", "alt": "Describe the image" }` |
+| `cover_image` | `{ "src": "/images/journal/building-with-clay.jpg", "alt": "Describe the image" }` |
 | `category` | Exactly one of `"Process"`, `"Materials"`, `"Light"`, `"Essay"`. This is a fixed option list, not linked to the project categories. |
 | `date` | `"2026-11-30T09:00:00Z"` (year-month-day, then the time). Shown as "30 November 2026". |
 | `summary` | One or two sentences, shown on cards and under the title |
@@ -81,7 +81,7 @@ Entries are sorted **newest first** automatically, so their position in the file
 
 ## Edit or remove a journal entry
 
-Same as projects: edit the field, or delete the whole `{ … }` block and its image folder.
+Same as projects: edit the field, or delete the whole `{ … }` block and its cover image.
 
 ---
 
@@ -100,7 +100,7 @@ Same as projects: edit the field, or delete the whole `{ … }` block and its im
 `description` (projects) and `body` (journal) are HTML inside one pair of quotes:
 
 ```json
-"body": "<p>First paragraph.</p><h2>A subheading</h2><p>Another paragraph with a <a href=\"/work\">link</a>.</p>"
+"body": "<p>First paragraph.</p><h2>A subheading</h2><p>Another paragraph with a <a href=\"/projects\">link</a>.</p>"
 ```
 
 - `<p>…</p>` paragraph · `<h2>` / `<h3>` subheadings · `<a href="…">` link · `<ul><li>…</li></ul>` list · `<blockquote>` quote

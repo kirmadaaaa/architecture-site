@@ -29,6 +29,8 @@ Template pages, Variables, combo classes).
 - Component CSS lives in the component file as `<style is:global>` so classes stay
   global like in Webflow (no Astro scoped styles).
 - No interactions/animations until the structure is done.
+- Keep `PROJECT-STATUS.md` (project root) updated after every step: pages and their state,
+  where content lives, decisions, open questions. Keep it to about one screen.
 - The design replicates a Webflow template the owner has. Ask the owner for
   layout details; don't guess silently.
 
@@ -61,7 +63,7 @@ Template pages, Variables, combo classes).
 | Collection List sort / filter, display formats | `src/lib/cms.ts` |
 | Editing guide for the owner | `cms/HOW-TO-EDIT.md` (keep it updated when the CMS changes) |
 | Collection Template pages | `src/pages/<collection>/[slug].astro` |
-| Static pages | `src/pages/*.astro` |
+| Static pages | `src/pages/*.astro` (Work page = `src/pages/projects/index.astro`, URL `/projects`) |
 
 ## Commands
 - `npm run dev` — local preview at http://localhost:4321

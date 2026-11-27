@@ -1,11 +1,11 @@
 ---
-// PAGE: Work — all projects (sorted by order) + category filter links
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeader from "../components/global/PageHeader.astro";
-import CollectionList from "../components/cms/CollectionList.astro";
-import ProjectCard from "../components/cms/ProjectCard.astro";
-import CategoryFilter from "../components/cms/CategoryFilter.astro";
-import { getProjects, getCategoryNames } from "../lib/cms";
+// PAGE: Work (URL /projects) — all projects (sorted by order) + category filter links
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/global/PageHeader.astro";
+import CollectionList from "../../components/cms/CollectionList.astro";
+import ProjectCard from "../../components/cms/ProjectCard.astro";
+import CategoryFilter from "../../components/cms/CategoryFilter.astro";
+import { getProjects, getCategoryNames } from "../../lib/cms";
 
 const projects = await getProjects();
 const categoryNames = await getCategoryNames();

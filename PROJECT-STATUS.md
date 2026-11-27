@@ -1,0 +1,57 @@
+# Project status
+
+_Last updated: 27 Nov 2026 — Work page moved to `/projects`._
+
+## Stack & running locally
+Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
+`npm install` once, then `npm run dev` → http://localhost:4321 (live reload). `npm run build` → `dist/`.
+
+## Folder structure
+```
+cms/          CMS data (*.json), schema.json, CMS-RULES.md, HOW-TO-EDIT.md
+docs/         design-tokens.md (styling source of truth)
+public/       favicon, images/projects/<slug>/, images/journal/
+src/
+  components/ global/ (Navbar, Footer, PageHeader) · cms/ (cards, CollectionList, CmsImage, CategoryFilter)
+  data/       site.ts (site name, nav links)
+  layouts/    BaseLayout.astro
+  lib/        cms.ts (sorting, filters, date/area formats)
+  pages/      all pages + CMS templates
+  styles/     tokens.css, client-first.css
+CLAUDE.md · PROJECT-STATUS.md
+```
+
+## Pages
+"Done" = structure + data wired. **No page matches the template's design yet.**
+
+| Page | URL | State |
+|---|---|---|
+| Home | `/` | Placeholder hero text; featured projects + latest journal done |
+| Work | `/projects` | Done (intro text placeholder) |
+| Projects template | `/projects/[slug]` | Done |
+| Categories template | `/categories/[slug]` | Done |
+| Journal | `/journal` | Done (intro text placeholder) |
+| Journal template | `/journal/[slug]` | Done |
+| Studio, Services, Contact | | Placeholder |
+| Changelog, Licenses, Privacy Policy, Instructions | | Placeholder |
+| Style Guide | `/style-guide` | Done |
+| 404 | any missing URL | Done |
+
+## Content
+- **CMS:** `cms/projects.json` (6), `cms/journal.json` (3), `cms/categories.json` (3). Pages only read from here.
+- **Placeholder:** all images (SVGs), studio name ("Studio Name"), home hero, page intros, all static page text.
+
+## Decisions
+- Webflow-style structure: tokens as CSS variables; component styles in each file as global classes.
+- Dark sections use the `theme-inverse` class. Layout media queries only at 991 / 767 / 479px.
+- Font: Fontsource Bricolage Grotesque; the Outline font is replaced by `.text-style-outline`.
+- CMS JSON is loaded with Astro's `file()` loader; slug = item ID. Projects sort by `order`, journal newest first, categories as listed.
+- Work page lives at `/projects` (nav label "Work"); `/work` returns 404 (site not live, so no redirect).
+- Journal cover images stay directly in `public/images/journal/` (not per-slug folders).
+- Claude commits locally; the owner runs `git push`.
+
+## Open questions
+- Where the template uses the Outline style (`.text-style-outline`) — paused.
+- Template layout for each page (home sections, Studio, Services, Contact form?).
+- Verify `--font-size-caption` and `--font-size-error-code`; check the hero size on tablet.
+- Real studio name and copy. Hosting (Netlify / Vercel) not set up. Interactions not started.
