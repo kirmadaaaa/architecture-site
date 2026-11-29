@@ -1,11 +1,11 @@
 # Project status
 
-_Last updated: 29 Nov 2026 — visual-check tool (`npm run check:visual`); mobile menu strips overhang 0.5rem left and park 0.5rem past the clip (no lines at any width/scale)._
+_Last updated: 29 Nov 2026 — test matrix set to the owner's 25 width × scale combinations (CLAUDE.md › Testing); navbar `--quick` check: 72/72 passed._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
 `npm install` once, then `npm run dev` → http://localhost:4321 (live reload). `npm run build` → `dist/`.
-`npm run check:visual` (dev server running) → width × scale test matrix; `-- --page projects` / `-- --component mobile-menu` / `-- --quick` for less. Results in `screenshots/visual-check/`.
+`npm run check:visual` (dev server running) → the approved width × scale matrix (CLAUDE.md › Testing; full run on request only); `-- --page projects` / `-- --component mobile-menu` / `-- --quick` for less. Results in `screenshots/visual-check/`.
 
 ## Folder structure
 ```

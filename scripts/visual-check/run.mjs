@@ -4,8 +4,9 @@
 //   npm run check:visual                          everything, full matrix
 //   npm run check:visual -- --page projects       one page (repeat or comma-separate for more)
 //   npm run check:visual -- --component mobile-menu
-//   npm run check:visual -- --quick               scales 1, 1.5, 2 only
-//   npm run check:visual -- --widths 375,991 --scales 1,2
+//   npm run check:visual -- --quick               only scales 1, 1.5, 2 (where the matrix has them)
+//   npm run check:visual -- --widths 375,991      only these widths (their matrix scales)
+//   npm run check:visual -- --scales 1,2          only these scales (where the matrix has them)
 //   npm run check:visual -- --no-screenshots      checks only
 //   npm run check:visual -- --list                show page and component names
 //
@@ -21,8 +22,17 @@ import { pageList, pageName, checkPage } from "./targets/pages.mjs";
 import { checkNavbar } from "./targets/navbar.mjs";
 import { checkMobileMenu } from "./targets/mobile-menu.mjs";
 
-const WIDTHS = [375, 479, 767, 991, 1280, 1440, 1920];
-const SCALES = [1, 1.25, 1.5, 2, 3];
+// The test matrix: width → device scale factors (owner-approved; see CLAUDE.md › Testing).
+// Don't add widths or scales without asking the owner. No real device is 1920 @ 3.
+const MATRIX = {
+  375: [1, 2, 3], // iPhone / Android phones (portrait)
+  479: [1, 2, 3], // larger phones (portrait)
+  767: [1, 2], // phones in landscape, small tablets
+  991: [1, 1.25, 1.5, 2], // tablets (iPad), small laptops
+  1280: [1, 1.25, 1.5, 2], // laptops (Windows with display scaling, MacBook)
+  1440: [1, 1.25, 1.5, 2], // larger laptops, desktop monitors
+  1920: [1, 1.25, 1.5, 2], // Full HD and 4K desktop monitors (4K = 1920 @ 2)
+};
 const QUICK_SCALES = [1, 1.5, 2];
 const COMPONENTS = { navbar: checkNavbar, "mobile-menu": checkMobileMenu };
 
@@ -65,9 +75,21 @@ if (unknown.length) {
   console.error(`Unknown component: ${unknown.join(", ")}. Known: ${Object.keys(COMPONENTS).join(", ")}`);
   process.exit(2);
 }
-const widths = args.widths ? split([args.widths]).map(Number) : WIDTHS;
-const scales = args.scales ? split([args.scales]).map(Number) : args.quick ? QUICK_SCALES : SCALES;
-const combos = widths.flatMap((width) => scales.map((scale) => ({ width, scale })));
+// Options only narrow the matrix down; they never add combinations outside it.
+const widths = args.widths ? split([args.widths]).map(Number) : Object.keys(MATRIX).map(Number);
+const outside = widths.filter((w) => !MATRIX[w]);
+if (outside.length) {
+  console.error(`Width ${outside.join(", ")} is not in the test matrix (${Object.keys(MATRIX).join(", ")}). Ask the owner before adding it.`);
+  process.exit(2);
+}
+const scaleFilter = args.scales ? split([args.scales]).map(Number) : args.quick ? QUICK_SCALES : null;
+const combos = widths.flatMap((width) =>
+  MATRIX[width].filter((scale) => !scaleFilter || scaleFilter.includes(scale)).map((scale) => ({ width, scale })),
+);
+if (!combos.length) {
+  console.error("No width × scale combination in the matrix matches those options.");
+  process.exit(2);
+}
 
 try {
   await fetch(args.base);
@@ -97,7 +119,7 @@ const ctx = {
 // Clear old screenshots only for what this run covers
 const clear = (sub) => rmSync(join(outRoot, sub), { recursive: true, force: true });
 
-console.log(`Visual check: ${pages.length} page(s), ${components.length} component(s), widths ${widths.join("/")}, scales ${scales.join("/")}`);
+console.log(`Visual check: ${pages.length} page(s), ${components.length} component(s), ${combos.length} width × scale combinations: ${combos.map((c) => `${c.width}@${c.scale}x`).join(" ")}`);
 const started = Date.now();
 ctx.browser = await launchBrowser();
 

@@ -68,12 +68,23 @@ Template pages, Variables, combo classes).
 | Static pages | `src/pages/*.astro` (Work page = `src/pages/projects/index.astro`, URL `/projects`) |
 
 ## Testing
-- Check every visual change across this matrix before reporting it done:
-  - Widths: 375, 479, 767, 991, 1280, 1440, 1920px
-  - Device scale factors: 1, 1.25, 1.5, 2, 3
-  - Not every combination every time: always cover the widths the change affects, at scale
-    1, 1.5 and 2 minimum. Run the full matrix for animations and anything involving thin
-    lines, borders, strips or clipping.
+- Check every visual change across this matrix before reporting it done. **Only these
+  combinations**; don't add widths or scales without asking the owner. No real device is 1920 @ 3.
+
+  | Width | Scales | Real devices it represents |
+  |---|---|---|
+  | 375 | 1, 2, 3 | iPhone / Android phones (portrait) |
+  | 479 | 1, 2, 3 | larger phones (portrait) |
+  | 767 | 1, 2 | phones in landscape, small tablets |
+  | 991 | 1, 1.25, 1.5, 2 | tablets (iPad), small laptops |
+  | 1280 | 1, 1.25, 1.5, 2 | laptops (Windows with display scaling, MacBook) |
+  | 1440 | 1, 1.25, 1.5, 2 | larger laptops, desktop monitors |
+  | 1920 | 1, 1.25, 1.5, 2 | Full HD and 4K desktop monitors (4K = 1920 @ 2) |
+
+  Not every combination every time: always cover the widths the change affects, at scale
+  1, 1.5 and 2 where the table has them (`--quick`). Run the full matrix for animations and
+  anything involving thin lines, borders, strips or clipping. The owner runs full-matrix
+  checks on request (with other apps closed): don't start one unasked.
 - Build so results don't depend on exact pixels: overlap shapes that must read as one surface,
   don't park hidden elements exactly on a clip edge, prefer rem and tokens over fixed pixel layouts.
 - When a bug only appears at certain widths or scales, tell the owner which ones, so they
@@ -81,10 +92,11 @@ Template pages, Variables, combo classes).
 - **Tool:** `npm run check:visual` (dev server must be running) runs the full matrix in a
   headless Edge/Chrome: pages (overflow, JS errors, screenshot), `navbar` (layout per
   breakpoint), `mobile-menu` (behaviour + frame-by-frame scan of the strip animation for
-  thin lines). Takes ~15 min for everything. Options:
+  thin lines). Full run takes ~15 min; 1920 @ high scales needs free memory. Options:
   `-- --page projects` (or `home`, `journal/<slug>`…; repeat or comma-separate),
-  `-- --component mobile-menu`, `-- --quick` (scales 1, 1.5, 2), `-- --widths 375,991`,
-  `-- --scales 1,2`, `-- --no-screenshots`, `-- --list`.
+  `-- --component mobile-menu`, `-- --quick` (scales 1, 1.5, 2 only), `-- --widths 375,991`,
+  `-- --scales 1,2`, `-- --no-screenshots`, `-- --list`. Options only narrow the matrix
+  (it's the tool's default, in `run.mjs`); a width outside it is refused.
   Output: `screenshots/visual-check/` (git-ignored) + `report.json`; exit code 1 on failure.
   Code: `scripts/visual-check/` (dev-only, no npm packages, never part of the site).
   Add a check there when building a component with layout or animation risks.
