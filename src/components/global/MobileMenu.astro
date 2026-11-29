@@ -16,7 +16,7 @@ const strips = Array.from({ length: 10 });
 ---
 
 <div class="menu_component">
-  <div class="navbar_item">
+  <div class="navbar_item is-menu">
     <button
       class="navbar_link menu_button"
       type="button"
@@ -77,8 +77,14 @@ const strips = Array.from({ length: 10 });
   }
 
   /* MENU / CLOSE: both words share one grid cell; the cell clips whichever is moved out */
-  /* The button touches the screen edge, like Contact on desktop: no right border */
+  /* Button wrapper: width set by its content (no 11rem like the desktop items) */
+  .navbar_item.is-menu {
+    width: auto;
+  }
+  /* The button touches the screen edge, like Contact on desktop: no right border.
+     Left padding as a nav link; right padding matches the page edge. */
   .navbar_link.menu_button {
+    padding-right: var(--padding-global);
     border-right: 0;
   }
   .menu_button-text {
@@ -90,6 +96,7 @@ const strips = Array.from({ length: 10 });
   }
   .menu_button-label.is-close {
     transform: translateY(100%);
+    opacity: 0;
   }
 
   /* Panel: fixed, from the navbar's bottom edge to the bottom of the screen.
@@ -247,15 +254,15 @@ const strips = Array.from({ length: 10 });
 
     if (reducedMotion.matches) {
       // Reduced motion: swap the button words instantly, fade the panel.
-      add(labelMenu, { transform: "translateY(0)" }, { transform: "translateY(-100%)" }, 0, 0);
-      add(labelClose, { transform: "translateY(100%)" }, { transform: "translateY(0)" }, 0, 0);
+      add(labelMenu, { transform: "translateY(0)", opacity: 1 }, { transform: "translateY(-100%)", opacity: 0 }, 0, 0);
+      add(labelClose, { transform: "translateY(100%)", opacity: 0 }, { transform: "translateY(0)", opacity: 1 }, 0, 0);
       add(panel, { opacity: 0 }, { opacity: 1 }, 0);
       return steps;
     }
 
-    // a. Button: MENU slides up and out, CLOSE slides up into its place
-    add(labelMenu, { transform: "translateY(0)" }, { transform: "translateY(-100%)" }, 0);
-    add(labelClose, { transform: "translateY(100%)" }, { transform: "translateY(0)" }, 0);
+    // a. Button: MENU slides up and fades out, CLOSE slides up and fades into its place
+    add(labelMenu, { transform: "translateY(0)", opacity: 1 }, { transform: "translateY(-100%)", opacity: 0 }, 0);
+    add(labelClose, { transform: "translateY(100%)", opacity: 0 }, { transform: "translateY(0)", opacity: 1 }, 0);
 
     // b. Strips wipe in, rightmost first, leftmost last
     const stripsStart = DURATION;

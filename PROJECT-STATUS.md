@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 29 Nov 2026 — real nav links; mobile menu (≤991px) with open/close animation; tokens `--border-width-thick`, `--duration-medium`, `--ease-out-strong` added._
+_Last updated: 29 Nov 2026 — MENU button: content width + fade on swap. Before: real nav links; mobile menu (≤991px) with open/close animation; tokens `--border-width-thick`, `--duration-medium`, `--ease-out-strong` added._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -52,7 +52,7 @@ CLAUDE.md · PROJECT-STATUS.md
 - Static page text stays in page code. Moving it out needs the owner's OK and goes to `cms/pages/<page>.json` (shared text: `cms/pages/global.json`). No `cms/site.json`.
 - Studio name: Hartwell & Kessler. Navbar: no side padding (logo carries `--padding-global` left, `--spacing-medium` right), menu flush right; items min 11rem × 5rem, uppercase; Contact is marked `"accent": true` in global.json and has no border against the screen edge.
 - Token rule: colors, type, spacing, borders, radius, motion always use tokens; sizes used by one component only (e.g. nav item min-width) are set on its class. Ask when unsure.
-- Mobile menu = separate component (`MobileMenu.astro`) inside the navbar, same link list. Below 992px the desktop links are `display: none`; above it the mobile menu is. Close = the open timeline played in reverse. Stagger values sit at the top of its script.
+- Mobile menu = separate component (`MobileMenu.astro`) inside the navbar, same link list. Below 992px the desktop links are `display: none`; above it the mobile menu is. Close = the open timeline played in reverse. MENU button: width set by its content (`navbar_item is-menu`), right padding `--padding-global`; MENU/CLOSE slide + fade. Stagger values sit at the top of its script.
 - Nav items are `width: 11rem`; between 992px and ~1007px (Windows scrollbar) they shrink by 1–2px instead of overflowing.
 - Claude commits locally; the owner runs `git push`.
 
