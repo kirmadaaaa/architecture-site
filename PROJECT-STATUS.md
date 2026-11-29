@@ -1,10 +1,11 @@
 # Project status
 
-_Last updated: 29 Nov 2026 — mobile menu: fixed thin lines at strip edges on scaled screens (hidden strips parked 2px past the clip)._
+_Last updated: 29 Nov 2026 — visual-check tool (`npm run check:visual`); mobile menu strips overhang 0.5rem left and park 0.5rem past the clip (no lines at any width/scale)._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
 `npm install` once, then `npm run dev` → http://localhost:4321 (live reload). `npm run build` → `dist/`.
+`npm run check:visual` (dev server running) → width × scale test matrix; `-- --page projects` / `-- --component mobile-menu` / `-- --quick` for less. Results in `screenshots/visual-check/`.
 
 ## Folder structure
 ```
@@ -17,6 +18,7 @@ src/
   lib/        cms.ts (sorting, filters, date/area formats) · global.ts (reads global.json)
   pages/      all pages + CMS templates
   styles/     tokens.css, client-first.css
+scripts/      visual-check/ (dev-only test tool)
 CLAUDE.md · PROJECT-STATUS.md
 ```
 
@@ -52,13 +54,12 @@ CLAUDE.md · PROJECT-STATUS.md
 - Static page text stays in page code. Moving it out needs the owner's OK and goes to `cms/pages/<page>.json` (shared text: `cms/pages/global.json`). No `cms/site.json`.
 - Studio name: Hartwell & Kessler. Navbar: no side padding (logo carries `--padding-global` left, `--spacing-medium` right), menu flush right; items min 11rem × 5rem, uppercase; Contact is marked `"accent": true` in global.json and has no border against the screen edge.
 - Token rule: colors, type, spacing, borders, radius, motion always use tokens; sizes used by one component only (e.g. nav item min-width) are set on its class. Ask when unsure.
-- Mobile menu = separate component (`MobileMenu.astro`) inside the navbar, same link list. Below 992px the desktop links are `display: none`; above it the mobile menu is. Close = the open timeline played in reverse. MENU button: width set by its content (`navbar_item is-menu`), right padding `--padding-global`; MENU/CLOSE slide + fade. Stagger values sit at the top of its script.
+- Mobile menu = separate component (`MobileMenu.astro`) inside the navbar, same link list. Below 992px the desktop links are `display: none`; above it the mobile menu is. Close = the open timeline played in reverse. Strips overhang their left neighbour by 0.5rem (`clip-path`, component value) and park 0.5rem past the clip when hidden, so neither the ease-out tail nor sub-pixel rounding shows a line. MENU button: width set by its content (`navbar_item is-menu`), right padding `--padding-global`; MENU/CLOSE slide + fade. Stagger values sit at the top of its script.
 - Nav items are `width: 11rem`; between 992px and ~1007px (Windows scrollbar) they shrink by 1–2px instead of overflowing.
-- Testing rules (width × scale matrix) are in CLAUDE.md › Testing.
+- Testing rules (width × scale matrix) and the `check:visual` tool are in CLAUDE.md › Testing.
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions
-- Mobile menu strips: `--ease-out-strong` finishes ~98% of the slide in the first 60% of the time, so the slow end is barely visible (~2px). Options offered: gentler ease-out token, or longer strip duration. The same slow tail leaves a thin sliver at each strip's left edge mid-animation; fix proposed: let strips overhang left a few px (`clip-path` instead of `overflow: hidden`).
 - Where the template uses the Outline style (`.text-style-outline`) — paused.
 - Template layout for each page (home sections, Studio, Services, Contact form?).
 - Verify `--font-size-caption` and `--font-size-error-code`; check the hero size on tablet.

@@ -122,23 +122,27 @@ const strips = Array.from({ length: 10 });
   }
 
   /* Background: 10 equal vertical columns, each holding one full-height strip.
-     The column clips its strip, so a strip is invisible until it slides in from the right. */
+     The column clips its strip on the top, right and bottom, so a strip is invisible until
+     it slides in from the right. On the left the clip is opened by the overhang: each strip
+     reaches that far into its left neighbour's column, so the slow end of its slide
+     (ease-out) never leaves a thin gap of page showing between two strips. The overlap also
+     covers sub-pixel seams between columns.
+     --menu-strip-overhang is specific to this component (not a design token). */
   .menu_strips {
+    --menu-strip-overhang: 0.5rem;
     position: absolute;
     inset: 0;
     display: flex;
   }
   .menu_strip-column {
     flex: 1 1 0;
-    overflow: hidden;
-  }
-  /* Overlap neighbours by a hairline so no sub-pixel gap shows the page through */
-  .menu_strip-column + .menu_strip-column {
-    margin-left: calc(-1 * var(--border-width-hairline));
+    clip-path: inset(0 0 0 calc(-1 * var(--menu-strip-overhang)));
   }
   .menu_strip {
     display: block;
+    width: calc(100% + var(--menu-strip-overhang));
     height: 100%;
+    margin-left: calc(-1 * var(--menu-strip-overhang));
     background-color: var(--background-primary);
   }
 
@@ -275,10 +279,14 @@ const strips = Array.from({ length: 10 });
 
     // b. Strips slide in from the right of their column, rightmost first, leftmost last
     const stripsStart = DURATION;
-    // Hidden position: 2px past the column's edge, not exactly on it. Parked exactly at 100%,
-    // the strip's edge lands on a fractional device pixel on scaled screens (125%, 150%, 2x…)
-    // and bleeds through the column's clip as a thin line.
-    const STRIP_HIDDEN = "translateX(calc(100% + 2px))";
+    // Hidden position: one overhang past the column's right edge, not exactly on it.
+    // - Parked exactly on the edge, the strip lands on a fractional device pixel on scaled
+    //   screens (125%, 150%, 2x…) and bleeds through the clip as a thin line.
+    // - Closing eases out, so the slide's slow end happens out of view: without this gap a
+    //   leaving strip would crawl past the edge as a thin dark line.
+    // Same value as the left-side overhang (--menu-strip-overhang on .menu_strips).
+    const overhang = getComputedStyle(panel.querySelector(".menu_strips")!).getPropertyValue("--menu-strip-overhang").trim() || "0.5rem";
+    const STRIP_HIDDEN = `translateX(calc(100% + ${overhang}))`;
     strips.forEach((strip, i) => {
       const order = strips.length - 1 - i;
       add(strip, { transform: STRIP_HIDDEN }, { transform: "translateX(0)" }, stripsStart + order * STAGGER.strip);

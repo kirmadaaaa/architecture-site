@@ -78,6 +78,16 @@ Template pages, Variables, combo classes).
   don't park hidden elements exactly on a clip edge, prefer rem and tokens over fixed pixel layouts.
 - When a bug only appears at certain widths or scales, tell the owner which ones, so they
   learn which setups are risky.
+- **Tool:** `npm run check:visual` (dev server must be running) runs the full matrix in a
+  headless Edge/Chrome: pages (overflow, JS errors, screenshot), `navbar` (layout per
+  breakpoint), `mobile-menu` (behaviour + frame-by-frame scan of the strip animation for
+  thin lines). Takes ~15 min for everything. Options:
+  `-- --page projects` (or `home`, `journal/<slug>`…; repeat or comma-separate),
+  `-- --component mobile-menu`, `-- --quick` (scales 1, 1.5, 2), `-- --widths 375,991`,
+  `-- --scales 1,2`, `-- --no-screenshots`, `-- --list`.
+  Output: `screenshots/visual-check/` (git-ignored) + `report.json`; exit code 1 on failure.
+  Code: `scripts/visual-check/` (dev-only, no npm packages, never part of the site).
+  Add a check there when building a component with layout or animation risks.
 
 ## Commands
 - `npm run dev` — local preview at http://localhost:4321
