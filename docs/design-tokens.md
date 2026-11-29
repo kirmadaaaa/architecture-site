@@ -35,7 +35,7 @@ Overrides cascade downward: a mode that doesn't change a value inherits it from 
 
 | Collection | Holds | Modes |
 |---|---|---|
-| Base | Primitives: palette, font family, weight, line height, letter spacing, border width, radius | none |
+| Base | Primitives: palette, font family, weight, line height, letter spacing, border width, radius, motion | none |
 | Theme | Semantic colors | Base, Inverse |
 | Typography | Font sizes, optical adjustments | Base, Tablet, Mobile landscape, Mobile portrait |
 | Layout | Spacing scale, page and section padding | Base, Tablet, Mobile landscape, Mobile portrait |
@@ -102,6 +102,14 @@ Bricolage Grotesque only supports 200–800, so 100 and 900 are removed.
 | Border width › hairline | `--border-width-hairline` | 1px |
 | Radius › none | `--radius-none` | 0px |
 
+### Motion
+| Variable | CSS | Value |
+|---|---|---|
+| duration-fast | `--duration-fast` | 150ms |
+| ease-standard | `--ease-standard` | ease-out |
+
+Use these for every hover/focus transition, e.g. `transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard)`.
+
 ---
 
 ## 2. Theme collection (semantic colors)
@@ -112,6 +120,7 @@ Bricolage Grotesque only supports 200–800, so 100 and 900 are removed.
 | Text › muted | `--text-muted` | concrete-600 | concrete-400 |
 | Text › on-accent | `--text-on-accent` | white | ink-900 |
 | Background › primary | `--background-primary` | stone-100 | ink-900 |
+| Background › hover | `--background-hover` | stone-300 | ink-700 |
 | Border › primary | `--border-primary` | stone-300 | ink-700 |
 | Accent › primary | `--accent-primary` | blue-500 | blue-300 |
 | Accent › hover | `--accent-hover` | blue-700 | white |
@@ -280,6 +289,10 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
   /* Border width / Radius */
   --border-width-hairline: 1px;
   --radius-none: 0px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --ease-standard: ease-out;
 }
 
 /* ========== Theme (semantic colors) — Base mode ========== */
@@ -288,6 +301,7 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
   --text-muted: var(--color-concrete-600);
   --text-on-accent: var(--color-white);
   --background-primary: var(--color-stone-100);
+  --background-hover: var(--color-stone-300);
   --border-primary: var(--color-stone-300);
   --accent-primary: var(--color-blue-500);
   --accent-hover: var(--color-blue-700);
@@ -300,6 +314,7 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
   --text-muted: var(--color-concrete-400);
   --text-on-accent: var(--color-ink-900);
   --background-primary: var(--color-ink-900);
+  --background-hover: var(--color-ink-700);
   --border-primary: var(--color-ink-700);
   --accent-primary: var(--color-blue-300);
   --accent-hover: var(--color-white);

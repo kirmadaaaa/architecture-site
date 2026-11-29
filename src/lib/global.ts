@@ -6,11 +6,16 @@
 import { z } from "astro/zod";
 import globalJson from "../../cms/pages/global.json";
 
-const link = z.object({ label: z.string(), href: z.string() });
+const link = z.object({
+  label: z.string(),
+  href: z.string(),
+  accent: z.boolean().optional(), // true = highlighted call-to-action style (navbar Contact)
+});
 
 const schema = z.object({
   site: z.object({
     name: z.string(),
+    logo_text: z.string(), // text placeholder until the real logo exists
     description: z.string(),
   }),
   navigation: z.object({

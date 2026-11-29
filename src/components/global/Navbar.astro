@@ -1,115 +1,117 @@
 ---
 // COMPONENT: Navbar — used on every page via BaseLayout.
-import { globalText } from "../../lib/global"; // text from cms/pages/global.json
+// Text and links come from cms/pages/global.json (site.logo_text, navigation.links).
+// A link with "accent": true gets the call-to-action style (Contact).
+//
+// Not built yet (later steps): sticky/scroll behaviour, active-page state, mobile menu.
+import { globalText } from "../../lib/global";
 
-// Mark the current page's link, like Webflow's automatic w--current class
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
-const isCurrent = (href: string) => path === href || path.startsWith(href + "/");
+const { site, navigation } = globalText;
 ---
 
-<nav class="navbar_component">
+<nav class="navbar_component" aria-label="Main">
   <div class="padding-global">
-    <div class="container-large">
-      <div class="navbar_container">
-        <a href="/" class="navbar_logo-link" aria-label="Home">
-          <span class="navbar_logo">{globalText.site.name}</span>
-        </a>
+    <div class="navbar_container">
+      <a href="/" class="navbar_logo-link" aria-label={`${site.name} — home`}>
+        <span class="navbar_logo">{site.logo_text}</span>
+      </a>
 
-        <div class="navbar_menu" id="navbar-menu">
-          {
-            globalText.navigation.links.map((link) => (
-              <a
-                href={link.href}
-                class:list={["navbar_link", { "w--current": isCurrent(link.href) }]}
-                aria-current={isCurrent(link.href) ? "page" : undefined}
-              >
-                {link.label}
+      <ul class="navbar_menu" role="list">
+        {
+          navigation.links.map((link) => (
+            <li class="navbar_item">
+              <a href={link.href} class:list={["navbar_link", { "is-accent": link.accent }]}>
+                <span>{link.label}</span>
+                {link.accent && (
+                  <svg class="navbar_link-icon icon-1x1-small" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
+                  </svg>
+                )}
               </a>
-            ))
-          }
-        </div>
-
-        <button class="navbar_menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="navbar-menu">
-          <span class="navbar_menu-line"></span>
-          <span class="navbar_menu-line"></span>
-        </button>
-      </div>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </nav>
 
-<script>
-  // Mobile menu open/close (functional only — interactions come later)
-  const button = document.querySelector<HTMLButtonElement>(".navbar_menu-button");
-  const menu = document.querySelector<HTMLElement>(".navbar_menu");
-  button?.addEventListener("click", () => {
-    const open = menu?.classList.toggle("is-open") ?? false;
-    button.classList.toggle("is-open", open);
-    button.setAttribute("aria-expanded", String(open));
-  });
-</script>
-
 <style is:global>
   .navbar_component {
-    position: sticky;
-    top: 0;
-    z-index: 100;
     background-color: var(--background-primary);
     border-bottom: var(--border-width-hairline) solid var(--border-primary);
   }
+
   .navbar_container {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding-top: var(--spacing-medium);
-    padding-bottom: var(--spacing-medium);
+    align-items: stretch; /* menu boxes run the full navbar height */
+  }
+
+  /* Logo (text placeholder until the real logo exists) */
+  .navbar_logo-link {
+    align-self: center;
+    color: var(--text-primary);
   }
   .navbar_logo {
     font-size: var(--font-size-body-large);
     font-weight: var(--font-weight-medium);
     letter-spacing: var(--letter-spacing-tight);
   }
+
+  /* Menu block. The negative bottom margin pulls the boxes down by one hairline,
+     so each box's bottom border sits exactly on the navbar's bottom border. */
   .navbar_menu {
     display: flex;
-    align-items: center;
-    gap: var(--spacing-large);
+    margin: 0 0 calc(-1 * var(--border-width-hairline));
+    padding: 0;
+    list-style: none;
   }
-  .navbar_link {
-    color: var(--text-muted);
-  }
-  .navbar_link:hover,
-  .navbar_link.w--current {
-    color: var(--text-primary);
-  }
-  .navbar_menu-button {
-    display: none;
-    flex-direction: column;
-    gap: var(--spacing-xxsmall);
-    padding: var(--spacing-xxsmall) 0;
-  }
-  .navbar_menu-line {
-    display: block;
-    width: var(--spacing-medium);
-    height: var(--border-width-hairline);
-    background-color: var(--text-primary);
+  .navbar_item {
+    display: flex;
   }
 
-  /* Layout-only change at Tablet: links collapse into a dropdown menu */
-  @media screen and (max-width: 991px) {
-    .navbar_menu-button { display: flex; }
-    .navbar_menu {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--spacing-small);
-      padding: var(--spacing-medium) var(--padding-global) var(--spacing-large);
-      background-color: var(--background-primary);
-      border-bottom: var(--border-width-hairline) solid var(--border-primary);
-    }
-    .navbar_menu.is-open { display: flex; }
+  /* Link boxes: right + bottom border on every box, left border on the first only,
+     so neighbouring boxes share a single line. */
+  .navbar_link {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xxsmall);
+    padding: var(--spacing-xsmall) var(--spacing-small);
+    border-right: var(--border-width-hairline) solid var(--border-primary);
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
+    color: var(--text-primary);
+    text-align: left;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+  .navbar_item:first-child .navbar_link {
+    border-left: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .navbar_link:hover {
+    background-color: var(--background-hover);
+  }
+
+  /* Accent link (Contact) */
+  .navbar_link.is-accent {
+    color: var(--accent-primary);
+  }
+  .navbar_link.is-accent:hover {
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
+  }
+  .navbar_link-icon {
+    flex: none;
+  }
+
+  /* Keyboard focus: a 2-hairline ring drawn inside the box (or around the logo) */
+  .navbar_link:focus-visible {
+    outline: calc(2 * var(--border-width-hairline)) solid var(--text-primary);
+    outline-offset: calc(-2 * var(--border-width-hairline));
+  }
+  .navbar_logo-link:focus-visible {
+    outline: calc(2 * var(--border-width-hairline)) solid var(--text-primary);
+    outline-offset: var(--spacing-tiny);
   }
 </style>

@@ -48,6 +48,10 @@
   /* Border width / Radius */
   --border-width-hairline: 1px;
   --radius-none: 0px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --ease-standard: ease-out;
 }
 
 /* ========== Theme (semantic colors) — Base mode ========== */
@@ -56,6 +60,7 @@
   --text-muted: var(--color-concrete-600);
   --text-on-accent: var(--color-white);
   --background-primary: var(--color-stone-100);
+  --background-hover: var(--color-stone-300);
   --border-primary: var(--color-stone-300);
   --accent-primary: var(--color-blue-500);
   --accent-hover: var(--color-blue-700);
@@ -68,6 +73,7 @@
   --text-muted: var(--color-concrete-400);
   --text-on-accent: var(--color-ink-900);
   --background-primary: var(--color-ink-900);
+  --background-hover: var(--color-ink-700);
   --border-primary: var(--color-ink-700);
   --accent-primary: var(--color-blue-300);
   --accent-hover: var(--color-white);

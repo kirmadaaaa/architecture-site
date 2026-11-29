@@ -101,9 +101,10 @@ Text that appears on every page lives in `cms/pages/global.json`:
 
 | Section | Field | What it changes |
 |---|---|---|
-| `site` | `name` | Studio name: navbar logo, footer wordmark, copyright line, browser tab titles |
+| `site` | `name` | Studio name: footer wordmark, copyright line, browser tab titles, and the logo link's screen-reader label |
+| `site` | `logo_text` | The text shown as the logo in the navbar (placeholder until the real logo exists) |
 | `site` | `description` | Default description for search engines (pages without their own) |
-| `navigation` | `links` | Navbar links, in order. Also used for the footer's first column. Each link is `{ "label": "Work", "href": "/projects" }` |
+| `navigation` | `links` | Navbar links, in order. Also used for the footer's first column. Each link is `{ "label": "Work", "href": "/projects" }`. Add `"accent": true` to the link that gets the highlighted call-to-action style (blue text + arrow; currently Contact). |
 | `footer` | `pages_heading` | Heading above the footer's first column |
 | `footer` | `utility_heading` | Heading above the footer's second column |
 | `footer` | `utility_links` | Links in the footer's second column, same format as navigation links |

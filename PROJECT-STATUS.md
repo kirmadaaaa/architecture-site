@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 27 Nov 2026 — studio name, navigation and footer text moved to cms/pages/global.json._
+_Last updated: 29 Nov 2026 — navbar built (desktop); tokens --background-hover, --duration-fast, --ease-standard added._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -25,6 +25,7 @@ CLAUDE.md · PROJECT-STATUS.md
 
 | Page | URL | State |
 |---|---|---|
+| Navbar (component, every page) | — | Desktop done. Not yet: sticky, active page, mobile menu, real links (all `#`) |
 | Home | `/` | Placeholder hero text; featured projects + latest journal done |
 | Work | `/projects` | Done (intro text placeholder) |
 | Projects template | `/projects/[slug]` | Done |
@@ -39,7 +40,7 @@ CLAUDE.md · PROJECT-STATUS.md
 ## Content
 - **CMS:** `cms/projects.json` (6), `cms/journal.json` (3), `cms/categories.json` (3). Pages only read from here.
 - **Shared text:** `cms/pages/global.json` (studio name, navigation, footer headings and links).
-- **Placeholder:** all images (SVGs), studio name ("Studio Name" in global.json), home hero, page intros, all static page text.
+- **Placeholder:** all images (SVGs), logo ("H&K" text placeholder), home hero, page intros, all static page text.
 
 ## Decisions
 - Webflow-style structure: tokens as CSS variables; component styles in each file as global classes.
@@ -49,6 +50,7 @@ CLAUDE.md · PROJECT-STATUS.md
 - Work page lives at `/projects` (nav label "Work"); `/work` returns 404 (site not live, so no redirect).
 - All CMS images follow one rule, no exceptions: `public/images/<collection>/<slug>/` (journal cover = `cover.svg`).
 - Static page text stays in page code. Moving it out needs the owner's OK and goes to `cms/pages/<page>.json` (shared text: `cms/pages/global.json`). No `cms/site.json`.
+- Studio name: Hartwell & Kessler. Navbar is full width (no container), links are bordered boxes; Contact is marked `"accent": true` in global.json.
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions
@@ -56,4 +58,5 @@ CLAUDE.md · PROJECT-STATUS.md
 - Template layout for each page (home sections, Studio, Services, Contact form?).
 - Verify `--font-size-caption` and `--font-size-error-code`; check the hero size on tablet.
 - Build sometimes fails with "out of memory": the PC has ~6 GB RAM and runs near full. Close apps or restart if it happens.
-- Real studio name and copy. Hosting (Netlify / Vercel) not set up. Interactions not started.
+- Footer wordmark is sized for a short word; "Hartwell & Kessler" is too long and gets cut off. What does the template's footer wordmark show?
+- Real copy. Hosting (Netlify / Vercel) not set up. Interactions not started.
