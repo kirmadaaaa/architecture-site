@@ -275,9 +275,13 @@ const strips = Array.from({ length: 10 });
 
     // b. Strips slide in from the right of their column, rightmost first, leftmost last
     const stripsStart = DURATION;
+    // Hidden position: 2px past the column's edge, not exactly on it. Parked exactly at 100%,
+    // the strip's edge lands on a fractional device pixel on scaled screens (125%, 150%, 2x…)
+    // and bleeds through the column's clip as a thin line.
+    const STRIP_HIDDEN = "translateX(calc(100% + 2px))";
     strips.forEach((strip, i) => {
       const order = strips.length - 1 - i;
-      add(strip, { transform: "translateX(100%)" }, { transform: "translateX(0)" }, stripsStart + order * STAGGER.strip);
+      add(strip, { transform: STRIP_HIDDEN }, { transform: "translateX(0)" }, stripsStart + order * STAGGER.strip);
     });
 
     // c. Right after the last strip lands
