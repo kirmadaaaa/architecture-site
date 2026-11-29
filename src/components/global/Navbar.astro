@@ -10,29 +10,27 @@ const { site, navigation } = globalText;
 ---
 
 <nav class="navbar_component" aria-label="Main">
-  <div class="padding-global">
-    <div class="navbar_container">
-      <a href="/" class="navbar_logo-link" aria-label={`${site.name} — home`}>
-        <span class="navbar_logo">{site.logo_text}</span>
-      </a>
+  <div class="navbar_container">
+    <a href="/" class="navbar_logo-link" aria-label={`${site.name} — home`}>
+      <span class="navbar_logo">{site.logo_text}</span>
+    </a>
 
-      <ul class="navbar_menu" role="list">
-        {
-          navigation.links.map((link) => (
-            <li class="navbar_item">
-              <a href={link.href} class:list={["navbar_link", { "is-accent": link.accent }]}>
-                <span>{link.label}</span>
-                {link.accent && (
-                  <svg class="navbar_link-icon icon-1x1-small" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
-                  </svg>
-                )}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    <ul class="navbar_menu" role="list">
+      {
+        navigation.links.map((link) => (
+          <li class="navbar_item">
+            <a href={link.href} class:list={["navbar_link", { "is-accent": link.accent }]}>
+              <span>{link.label}</span>
+              {link.accent && (
+                <svg class="navbar_link-icon icon-1x1-small" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
+                </svg>
+              )}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </nav>
 
@@ -48,9 +46,12 @@ const { site, navigation } = globalText;
     align-items: stretch; /* menu boxes run the full navbar height */
   }
 
-  /* Logo (text placeholder until the real logo exists) */
+  /* Logo (text placeholder until the real logo exists).
+     The navbar has no side padding; the logo carries the page-edge spacing. */
   .navbar_logo-link {
     align-self: center;
+    padding-left: var(--padding-global);
+    padding-right: var(--spacing-medium);
     color: var(--text-primary);
   }
   .navbar_logo {
@@ -67,14 +68,18 @@ const { site, navigation } = globalText;
     padding: 0;
     list-style: none;
   }
+  /* Menu item size: component-specific, so set here rather than as tokens */
   .navbar_item {
     display: flex;
+    min-width: 11rem;
+    min-height: 5rem;
   }
 
   /* Link boxes: right + bottom border on every box, left border on the first only,
      so neighbouring boxes share a single line. */
   .navbar_link {
     display: flex;
+    flex: 1; /* fill the item */
     align-items: center;
     gap: var(--spacing-xxsmall);
     padding: var(--spacing-xsmall) var(--spacing-small);
@@ -82,12 +87,18 @@ const { site, navigation } = globalText;
     border-bottom: var(--border-width-hairline) solid var(--border-primary);
     color: var(--text-primary);
     text-align: left;
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
     transition:
       background-color var(--duration-fast) var(--ease-standard),
       color var(--duration-fast) var(--ease-standard);
   }
   .navbar_item:first-child .navbar_link {
     border-left: var(--border-width-hairline) solid var(--border-primary);
+  }
+  /* The last box (Contact) touches the screen edge: no border against the edge */
+  .navbar_item:last-child .navbar_link {
+    border-right: 0;
   }
   .navbar_link:hover {
     background-color: var(--background-hover);

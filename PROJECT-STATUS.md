@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 29 Nov 2026 — navbar built (desktop); tokens --background-hover, --duration-fast, --ease-standard added._
+_Last updated: 29 Nov 2026 — navbar: 11rem × 5rem uppercase items, flush right; token rule updated (component-only sizes stay on the class)._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -50,7 +50,8 @@ CLAUDE.md · PROJECT-STATUS.md
 - Work page lives at `/projects` (nav label "Work"); `/work` returns 404 (site not live, so no redirect).
 - All CMS images follow one rule, no exceptions: `public/images/<collection>/<slug>/` (journal cover = `cover.svg`).
 - Static page text stays in page code. Moving it out needs the owner's OK and goes to `cms/pages/<page>.json` (shared text: `cms/pages/global.json`). No `cms/site.json`.
-- Studio name: Hartwell & Kessler. Navbar is full width (no container), links are bordered boxes; Contact is marked `"accent": true` in global.json.
+- Studio name: Hartwell & Kessler. Navbar: no side padding (logo carries `--padding-global` left, `--spacing-medium` right), menu flush right; items min 11rem × 5rem, uppercase; Contact is marked `"accent": true` in global.json and has no border against the screen edge.
+- Token rule: colors, type, spacing, borders, radius, motion always use tokens; sizes used by one component only (e.g. nav item min-width) are set on its class. Ask when unsure.
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions

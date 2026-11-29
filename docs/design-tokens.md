@@ -4,7 +4,9 @@ Source of truth for all styling on this site. Structured and named to Finsweet *
 
 ## Rules for Claude
 
-- Never hard-code a color, font size, spacing, width, border or radius value. Always use a token from this file via its CSS custom property (`var(--...)`).
+- Colors, typography, spacing, borders, radius and motion always use tokens from this file via their CSS custom property (`var(--...)`).
+- Sizes that belong to one component only (e.g. a nav item's min-width) are set directly on that component's class, not as tokens. Only create a token when a value is reused across components or needs to change per breakpoint.
+- If unsure whether a value is component-specific or reusable, ask.
 - Components use **Theme** tokens for color (`--text-primary`, `--background-primary`, `--accent-primary`...). Never use palette primitives (`--color-blue-500`) directly in components; they exist only to feed the Theme layer.
 - Dark sections are not a site-wide dark mode. Add the class `theme-inverse` to a section (e.g. the footer) and every Theme token inside it flips automatically. Do not create "-inverse" variables.
 - Responsive values change only through the breakpoint overrides in `tokens.css`. Components must not change token values (sizes, spacing) in their own media queries.
