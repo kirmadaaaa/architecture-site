@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 29 Nov 2026 — mobile menu: strips slide in horizontally, each clipped by its column._
+_Last updated: 29 Nov 2026 — mobile menu numbers now `--text-primary`; strip easing reviewed (see open questions)._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -57,7 +57,7 @@ CLAUDE.md · PROJECT-STATUS.md
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions
-- Mobile menu: number style (small, muted) was my pick. Confirm or correct.
+- Mobile menu strips: `--ease-out-strong` finishes ~98% of the slide in the first 60% of the time, so the slow end is barely visible (~2px). Options offered: gentler ease-out token, or longer strip duration.
 - Where the template uses the Outline style (`.text-style-outline`) — paused.
 - Template layout for each page (home sections, Studio, Services, Contact form?).
 - Verify `--font-size-caption` and `--font-size-error-code`; check the hero size on tablet.
