@@ -54,6 +54,7 @@ CLAUDE.md · PROJECT-STATUS.md
 - Token rule: colors, type, spacing, borders, radius, motion always use tokens; sizes used by one component only (e.g. nav item min-width) are set on its class. Ask when unsure.
 - Mobile menu = separate component (`MobileMenu.astro`) inside the navbar, same link list. Below 992px the desktop links are `display: none`; above it the mobile menu is. Close = the open timeline played in reverse. MENU button: width set by its content (`navbar_item is-menu`), right padding `--padding-global`; MENU/CLOSE slide + fade. Stagger values sit at the top of its script.
 - Nav items are `width: 11rem`; between 992px and ~1007px (Windows scrollbar) they shrink by 1–2px instead of overflowing.
+- Testing rules (width × scale matrix) are in CLAUDE.md › Testing.
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions

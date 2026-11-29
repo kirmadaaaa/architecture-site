@@ -67,6 +67,18 @@ Template pages, Variables, combo classes).
 | Collection Template pages | `src/pages/<collection>/[slug].astro` |
 | Static pages | `src/pages/*.astro` (Work page = `src/pages/projects/index.astro`, URL `/projects`) |
 
+## Testing
+- Check every visual change across this matrix before reporting it done:
+  - Widths: 375, 479, 767, 991, 1280, 1440, 1920px
+  - Device scale factors: 1, 1.25, 1.5, 2, 3
+  - Not every combination every time: always cover the widths the change affects, at scale
+    1, 1.5 and 2 minimum. Run the full matrix for animations and anything involving thin
+    lines, borders, strips or clipping.
+- Build so results don't depend on exact pixels: overlap shapes that must read as one surface,
+  don't park hidden elements exactly on a clip edge, prefer rem and tokens over fixed pixel layouts.
+- When a bug only appears at certain widths or scales, tell the owner which ones, so they
+  learn which setups are risky.
+
 ## Commands
 - `npm run dev` — local preview at http://localhost:4321
 - `npm run build` — production build (fails if a CMS item has a wrong field type)
