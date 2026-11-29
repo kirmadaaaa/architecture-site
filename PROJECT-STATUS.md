@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 29 Nov 2026 — menu strips slide in horizontally (each clipped by its column). MENU button: content width + fade on swap. Before: real nav links; mobile menu (≤991px) with open/close animation; tokens `--border-width-thick`, `--duration-medium`, `--ease-out-strong` added._
+_Last updated: 29 Nov 2026 — mobile menu: strips slide in horizontally, each clipped by its column._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
