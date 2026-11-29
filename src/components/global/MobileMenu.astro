@@ -33,7 +33,11 @@ const strips = Array.from({ length: 10 });
 
   <div class="menu_panel theme-inverse" id="menu-panel" hidden>
     <div class="menu_strips" aria-hidden="true">
-      {strips.map(() => <span class="menu_strip" />)}
+      {strips.map(() => (
+        <span class="menu_strip-column">
+          <span class="menu_strip" />
+        </span>
+      ))}
     </div>
 
     <div class="menu_scroll">
@@ -117,20 +121,25 @@ const strips = Array.from({ length: 10 });
     display: none;
   }
 
-  /* Background: 10 equal vertical strips */
+  /* Background: 10 equal vertical columns, each holding one full-height strip.
+     The column clips its strip, so a strip is invisible until it slides in from the right. */
   .menu_strips {
     position: absolute;
     inset: 0;
     display: flex;
+  }
+  .menu_strip-column {
+    flex: 1 1 0;
     overflow: hidden;
   }
-  .menu_strip {
-    flex: 1 1 0;
-    background-color: var(--background-primary);
-  }
   /* Overlap neighbours by a hairline so no sub-pixel gap shows the page through */
-  .menu_strip + .menu_strip {
+  .menu_strip-column + .menu_strip-column {
     margin-left: calc(-1 * var(--border-width-hairline));
+  }
+  .menu_strip {
+    display: block;
+    height: 100%;
+    background-color: var(--background-primary);
   }
 
   /* Content layer: scrolls on its own if the screen is too short (landscape phones) */
@@ -264,11 +273,11 @@ const strips = Array.from({ length: 10 });
     add(labelMenu, { transform: "translateY(0)", opacity: 1 }, { transform: "translateY(-100%)", opacity: 0 }, 0);
     add(labelClose, { transform: "translateY(100%)", opacity: 0 }, { transform: "translateY(0)", opacity: 1 }, 0);
 
-    // b. Strips wipe in, rightmost first, leftmost last
+    // b. Strips slide in from the right of their column, rightmost first, leftmost last
     const stripsStart = DURATION;
     strips.forEach((strip, i) => {
       const order = strips.length - 1 - i;
-      add(strip, { transform: "translateY(-100%)" }, { transform: "translateY(0)" }, stripsStart + order * STAGGER.strip);
+      add(strip, { transform: "translateX(100%)" }, { transform: "translateX(0)" }, stripsStart + order * STAGGER.strip);
     });
 
     // c. Right after the last strip lands

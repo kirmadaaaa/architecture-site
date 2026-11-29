@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 29 Nov 2026 — MENU button: content width + fade on swap. Before: real nav links; mobile menu (≤991px) with open/close animation; tokens `--border-width-thick`, `--duration-medium`, `--ease-out-strong` added._
+_Last updated: 29 Nov 2026 — menu strips slide in horizontally (each clipped by its column). MENU button: content width + fade on swap. Before: real nav links; mobile menu (≤991px) with open/close animation; tokens `--border-width-thick`, `--duration-medium`, `--ease-out-strong` added._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -57,7 +57,7 @@ CLAUDE.md · PROJECT-STATUS.md
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions
-- Mobile menu: number style (small, muted) and strip direction (wipe down from the navbar) were my picks. Confirm or correct.
+- Mobile menu: number style (small, muted) was my pick. Confirm or correct.
 - Where the template uses the Outline style (`.text-style-outline`) — paused.
 - Template layout for each page (home sections, Studio, Services, Contact form?).
 - Verify `--font-size-caption` and `--font-size-error-code`; check the hero size on tablet.
