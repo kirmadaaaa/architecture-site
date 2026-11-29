@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 29 Nov 2026 — navbar: 11rem × 5rem uppercase items, flush right; token rule updated (component-only sizes stay on the class)._
+_Last updated: 29 Nov 2026 — real nav links; mobile menu (≤991px) with open/close animation; tokens `--border-width-thick`, `--duration-medium`, `--ease-out-strong` added._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -12,7 +12,7 @@ cms/          CMS data (*.json), pages/global.json (shared text), schema.json, C
 docs/         design-tokens.md (styling source of truth)
 public/       favicon, images/projects/<slug>/, images/journal/<slug>/
 src/
-  components/ global/ (Navbar, Footer, PageHeader) · cms/ (cards, CollectionList, CmsImage, CategoryFilter)
+  components/ global/ (Navbar, MobileMenu, IconArrow, Footer, PageHeader) · cms/ (cards, CollectionList, CmsImage, CategoryFilter)
   layouts/    BaseLayout.astro
   lib/        cms.ts (sorting, filters, date/area formats) · global.ts (reads global.json)
   pages/      all pages + CMS templates
@@ -25,7 +25,7 @@ CLAUDE.md · PROJECT-STATUS.md
 
 | Page | URL | State |
 |---|---|---|
-| Navbar (component, every page) | — | Desktop done. Not yet: sticky, active page, mobile menu, real links (all `#`) |
+| Navbar (component, every page) | — | Done: desktop, real links, mobile menu + animation. Not yet: sticky, active page |
 | Home | `/` | Placeholder hero text; featured projects + latest journal done |
 | Work | `/projects` | Done (intro text placeholder) |
 | Projects template | `/projects/[slug]` | Done |
@@ -52,9 +52,12 @@ CLAUDE.md · PROJECT-STATUS.md
 - Static page text stays in page code. Moving it out needs the owner's OK and goes to `cms/pages/<page>.json` (shared text: `cms/pages/global.json`). No `cms/site.json`.
 - Studio name: Hartwell & Kessler. Navbar: no side padding (logo carries `--padding-global` left, `--spacing-medium` right), menu flush right; items min 11rem × 5rem, uppercase; Contact is marked `"accent": true` in global.json and has no border against the screen edge.
 - Token rule: colors, type, spacing, borders, radius, motion always use tokens; sizes used by one component only (e.g. nav item min-width) are set on its class. Ask when unsure.
+- Mobile menu = separate component (`MobileMenu.astro`) inside the navbar, same link list. Below 992px the desktop links are `display: none`; above it the mobile menu is. Close = the open timeline played in reverse. Stagger values sit at the top of its script.
+- Nav items are `width: 11rem`; between 992px and ~1007px (Windows scrollbar) they shrink by 1–2px instead of overflowing.
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions
+- Mobile menu: number style (small, muted) and strip direction (wipe down from the navbar) were my picks. Confirm or correct.
 - Where the template uses the Outline style (`.text-style-outline`) — paused.
 - Template layout for each page (home sections, Studio, Services, Contact form?).
 - Verify `--font-size-caption` and `--font-size-error-code`; check the hero size on tablet.

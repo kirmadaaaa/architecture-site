@@ -3,8 +3,13 @@
 // Text and links come from cms/pages/global.json (site.logo_text, navigation.links).
 // A link with "accent": true gets the call-to-action style (Contact).
 //
-// Not built yet (later steps): sticky/scroll behaviour, active-page state, mobile menu.
+// Below 992px the desktop links are hidden (display: none) and MobileMenu takes over.
+// Both read the same link list, so links are defined once, in global.json.
+//
+// Not built yet (later steps): sticky/scroll behaviour, active-page state.
 import { globalText } from "../../lib/global";
+import IconArrow from "./IconArrow.astro";
+import MobileMenu from "./MobileMenu.astro";
 
 const { site, navigation } = globalText;
 ---
@@ -21,21 +26,22 @@ const { site, navigation } = globalText;
           <li class="navbar_item">
             <a href={link.href} class:list={["navbar_link", { "is-accent": link.accent }]}>
               <span>{link.label}</span>
-              {link.accent && (
-                <svg class="navbar_link-icon icon-1x1-small" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
-                </svg>
-              )}
+              {link.accent && <IconArrow class="navbar_link-icon icon-1x1-small" />}
             </a>
           </li>
         ))
       }
     </ul>
+
+    <MobileMenu />
   </div>
 </nav>
 
 <style is:global>
+  /* position + z-index keep the navbar (and the open mobile menu inside it) above page content */
   .navbar_component {
+    position: relative;
+    z-index: 10;
     background-color: var(--background-primary);
     border-bottom: var(--border-width-hairline) solid var(--border-primary);
   }
@@ -64,14 +70,17 @@ const { site, navigation } = globalText;
      so each box's bottom border sits exactly on the navbar's bottom border. */
   .navbar_menu {
     display: flex;
+    min-width: 0; /* allows the items to shrink just above 992px instead of overflowing */
     margin: 0 0 calc(-1 * var(--border-width-hairline));
     padding: 0;
     list-style: none;
   }
-  /* Menu item size: component-specific, so set here rather than as tokens */
+  /* Menu item size: component-specific, so set here rather than as tokens.
+     11rem wide; may shrink a few px just above 992px (where a Windows scrollbar
+     leaves too little room) so the nav never overflows. */
   .navbar_item {
     display: flex;
-    min-width: 11rem;
+    width: 11rem;
     min-height: 5rem;
   }
 
@@ -124,5 +133,12 @@ const { site, navigation } = globalText;
   .navbar_logo-link:focus-visible {
     outline: calc(2 * var(--border-width-hairline)) solid var(--text-primary);
     outline-offset: var(--spacing-tiny);
+  }
+
+  /* Tablet and below: the desktop links are removed; MobileMenu shows its button */
+  @media (max-width: 991px) {
+    .navbar_menu {
+      display: none;
+    }
   }
 </style>

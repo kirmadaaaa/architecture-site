@@ -28,7 +28,8 @@ Template pages, Variables, combo classes).
 - Breakpoints (Webflow modes), desktop-first: 991px / 767px / 479px.
 - Component CSS lives in the component file as `<style is:global>` so classes stay
   global like in Webflow (no Astro scoped styles).
-- No interactions/animations until the structure is done.
+- Interactions/animations only when the owner asks for them (so far: navbar hover, mobile menu).
+  Use the motion tokens; animate only `transform` and `opacity`; respect `prefers-reduced-motion`.
 - Keep `PROJECT-STATUS.md` (project root) updated after every step: pages and their state,
   where content lives, decisions, open questions. Keep it to about one screen.
 - The design replicates a Webflow template the owner has. Ask the owner for
@@ -56,6 +57,7 @@ Template pages, Variables, combo classes).
 | Fonts | `@fontsource-variable/bricolage-grotesque` (imported in `BaseLayout.astro`) |
 | Global classes / utilities | `src/styles/client-first.css` |
 | Components | `src/components/global/`, `src/components/cms/` |
+| Interactions (IX2 timelines) | `<script>` in the component, e.g. `MobileMenu.astro` |
 | Shared text (studio name, nav, footer) | `cms/pages/global.json`, read by `src/lib/global.ts` |
 | CMS fields (source of truth) | `cms/schema.json` |
 | CMS items | `cms/<collection>.json` + images in `public/images/<collection>/<slug>/` |

@@ -47,11 +47,14 @@
 
   /* Border width / Radius */
   --border-width-hairline: 1px;
+  --border-width-thick: 2px;
   --radius-none: 0px;
 
   /* Motion */
   --duration-fast: 150ms;
   --ease-standard: ease-out;
+  --duration-medium: 300ms;
+  --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ========== Theme (semantic colors) — Base mode ========== */

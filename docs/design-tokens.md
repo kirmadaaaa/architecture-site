@@ -13,7 +13,7 @@ Source of truth for all styling on this site. Structured and named to Finsweet *
 - Layout media queries (grid columns, stacking, navbar → menu, show/hide) are allowed in components, but only at 991px, 767px and 479px.
 - `--max-width-text` and `--max-width-text-narrow` cap the width of text blocks (readable line length). They are not page containers. The page container is `--container-large`.
 - If a design needs a value that isn't here, stop and ask before inventing a new token.
-- Radius is 0 everywhere (sharp corners). Borders are a 1px hairline.
+- Radius is 0 everywhere (sharp corners). Borders are a 1px hairline; `--border-width-thick` (2px) only where a design asks for it (mobile menu rows).
 
 ## Naming conventions
 
@@ -102,6 +102,7 @@ Bricolage Grotesque only supports 200–800, so 100 and 900 are removed.
 | Group › Variable | CSS | Value |
 |---|---|---|
 | Border width › hairline | `--border-width-hairline` | 1px |
+| Border width › thick | `--border-width-thick` | 2px |
 | Radius › none | `--radius-none` | 0px |
 
 ### Motion
@@ -109,8 +110,11 @@ Bricolage Grotesque only supports 200–800, so 100 and 900 are removed.
 |---|---|---|
 | duration-fast | `--duration-fast` | 150ms |
 | ease-standard | `--ease-standard` | ease-out |
+| duration-medium | `--duration-medium` | 300ms |
+| ease-out-strong | `--ease-out-strong` | cubic-bezier(0.22, 1, 0.36, 1) |
 
-Use these for every hover/focus transition, e.g. `transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard)`.
+Use `--duration-fast` + `--ease-standard` for simple hover/focus colour changes, e.g. `transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard)`.
+Use `--duration-medium` + `--ease-out-strong` for movement (slides, reveals, the mobile menu). Stagger delays belong to one component and stay on that component. Animate only `transform` and `opacity`.
 
 ---
 
@@ -290,11 +294,14 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
 
   /* Border width / Radius */
   --border-width-hairline: 1px;
+  --border-width-thick: 2px;
   --radius-none: 0px;
 
   /* Motion */
   --duration-fast: 150ms;
   --ease-standard: ease-out;
+  --duration-medium: 300ms;
+  --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ========== Theme (semantic colors) — Base mode ========== */

@@ -6,11 +6,11 @@
   },
   "navigation": {
     "links": [
-      { "label": "Work", "href": "#" },
-      { "label": "Studio", "href": "#" },
-      { "label": "Services", "href": "#" },
-      { "label": "Journal", "href": "#" },
-      { "label": "Contact", "href": "#", "accent": true }
+      { "label": "Work", "href": "/projects" },
+      { "label": "Studio", "href": "/studio" },
+      { "label": "Services", "href": "/services" },
+      { "label": "Journal", "href": "/journal" },
+      { "label": "Contact", "href": "/contact", "accent": true }
     ]
   },
   "footer": {

@@ -1,0 +1,413 @@
+---
+// COMPONENT: MobileMenu — the tablet/mobile menu (Webflow: a separate mobile menu, not the
+// built-in Navbar dropdown). Lives inside the Navbar, shown only at 991px and below.
+//   - menu_component: wrapper; display: none on desktop, so its links can't be reached there.
+//   - MENU / CLOSE button: reuses the navbar_item + navbar_link classes, so it looks exactly
+//     like a desktop nav link.
+//   - menu_panel: the dropdown. theme-inverse (dark). Uses the `hidden` attribute when closed
+//     (= display: none), so screen readers and keyboards never reach it while closed.
+// Links come from cms/pages/global.json (navigation.links), the same list the desktop nav uses.
+// The open/close animation is in the <script> below; its timing constants are at the top.
+import { globalText } from "../../lib/global";
+import IconArrow from "./IconArrow.astro";
+
+const links = globalText.navigation.links;
+const strips = Array.from({ length: 10 });
+---
+
+<div class="menu_component">
+  <div class="navbar_item">
+    <button
+      class="navbar_link menu_button"
+      type="button"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="menu-panel"
+    >
+      <span class="menu_button-text" aria-hidden="true">
+        <span class="menu_button-label is-menu">Menu</span>
+        <span class="menu_button-label is-close">Close</span>
+      </span>
+    </button>
+  </div>
+
+  <div class="menu_panel theme-inverse" id="menu-panel" hidden>
+    <div class="menu_strips" aria-hidden="true">
+      {strips.map(() => <span class="menu_strip" />)}
+    </div>
+
+    <div class="menu_scroll">
+      <ul class="menu_list" role="list">
+        {
+          links.map((link, index) => (
+            <li class="menu_item">
+              <span class="menu_line" aria-hidden="true" />
+              <a href={link.href} class="menu_link" aria-label={link.label}>
+                <span class="menu_link-content">
+                  <span class="menu_number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  {/* Split into letters for the animation; hidden from screen readers (the link's aria-label reads the word) */}
+                  <span class="menu_label" aria-hidden="true">
+                    {[...link.label].map((char) => (
+                      <span class="menu_char">{char === " " ? " " : char}</span>
+                    ))}
+                  </span>
+                </span>
+                <IconArrow class="menu_link-icon icon-1x1-medium" />
+              </a>
+              {index === links.length - 1 && <span class="menu_line is-bottom" aria-hidden="true" />}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  /* Hidden on desktop (display: none), shown at 991px and below */
+  .menu_component {
+    display: none;
+    /* Same trick as .navbar_menu: the button's bottom border sits on the navbar's border */
+    margin-bottom: calc(-1 * var(--border-width-hairline));
+  }
+  @media (max-width: 991px) {
+    .menu_component {
+      display: flex;
+    }
+  }
+
+  /* MENU / CLOSE: both words share one grid cell; the cell clips whichever is moved out */
+  /* The button touches the screen edge, like Contact on desktop: no right border */
+  .navbar_link.menu_button {
+    border-right: 0;
+  }
+  .menu_button-text {
+    display: grid;
+    overflow: hidden;
+  }
+  .menu_button-label {
+    grid-area: 1 / 1;
+  }
+  .menu_button-label.is-close {
+    transform: translateY(100%);
+  }
+
+  /* Panel: fixed, from the navbar's bottom edge to the bottom of the screen.
+     --menu-top is set by the script (= where the navbar ends), so the navbar stays visible. */
+  .menu_panel {
+    position: fixed;
+    top: var(--menu-top, 0px);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    color: var(--text-primary);
+  }
+  /* theme-inverse normally paints the background; here the strips do it instead */
+  .menu_panel.theme-inverse {
+    background-color: transparent;
+  }
+  .menu_panel[hidden] {
+    display: none;
+  }
+
+  /* Background: 10 equal vertical strips */
+  .menu_strips {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow: hidden;
+  }
+  .menu_strip {
+    flex: 1 1 0;
+    background-color: var(--background-primary);
+  }
+  /* Overlap neighbours by a hairline so no sub-pixel gap shows the page through */
+  .menu_strip + .menu_strip {
+    margin-left: calc(-1 * var(--border-width-hairline));
+  }
+
+  /* Content layer: scrolls on its own if the screen is too short (landscape phones) */
+  .menu_scroll {
+    position: relative;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--spacing-xlarge) var(--padding-global);
+  }
+  .menu_list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Row: height set on the class (component-specific). overflow: hidden clips the border
+     lines while they slide in. */
+  .menu_item {
+    position: relative;
+    height: 4rem;
+    overflow: hidden;
+  }
+  .menu_line {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: var(--border-width-thick);
+    background-color: var(--border-primary);
+  }
+  .menu_line.is-bottom {
+    top: auto;
+    bottom: 0;
+  }
+
+  .menu_link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-medium);
+    height: 100%;
+    color: var(--text-primary);
+  }
+  .menu_link:focus-visible {
+    outline: calc(2 * var(--border-width-hairline)) solid var(--text-primary);
+    outline-offset: calc(-2 * var(--border-width-hairline));
+  }
+
+  /* Number + label slide right on hover; the arrow stays put */
+  .menu_link-content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-medium);
+    transition: transform var(--duration-medium) var(--ease-out-strong);
+  }
+  .menu_link:hover .menu_link-content,
+  .menu_link:focus-visible .menu_link-content {
+    transform: translateX(var(--spacing-medium));
+  }
+
+  .menu_number {
+    color: var(--text-muted);
+    font-size: var(--font-size-small);
+    font-variant-numeric: tabular-nums;
+  }
+  /* overflow: hidden = the mask the letters drop in through */
+  .menu_label {
+    display: flex;
+    overflow: hidden;
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weight-extra-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  .menu_char {
+    display: block;
+  }
+  .menu_link-icon {
+    flex: none;
+  }
+</style>
+
+<script>
+  // ---------------------------------------------------------------------------
+  // Mobile menu: open/close sequence (like a Webflow Interaction timeline).
+  // Durations and easing come from the motion tokens (--duration-medium,
+  // --ease-out-strong). Stagger delays belong to this component and live here:
+  const STAGGER = {
+    strip: 30, // between strips
+    letter: 25, // between letters in a label
+    row: 60, // between rows (letters, border lines and arrows)
+  };
+  // The close sequence is the open sequence played exactly in reverse.
+  // ---------------------------------------------------------------------------
+
+  type Step = { el: Element; from: Keyframe; to: Keyframe; delay: number; duration: number };
+
+  const nav = document.querySelector<HTMLElement>(".navbar_component")!;
+  const button = document.querySelector<HTMLButtonElement>(".menu_button")!;
+  const panel = document.getElementById("menu-panel")!;
+  const labelMenu = button.querySelector(".menu_button-label.is-menu")!;
+  const labelClose = button.querySelector(".menu_button-label.is-close")!;
+  const strips = [...panel.querySelectorAll(".menu_strip")];
+  const lines = [...panel.querySelectorAll(".menu_line")];
+  const rows = [...panel.querySelectorAll(".menu_item")];
+  const firstLink = panel.querySelector<HTMLElement>(".menu_link")!;
+
+  const tabletDown = matchMedia("(max-width: 991px)");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  const rootStyle = getComputedStyle(document.documentElement);
+  const DURATION = parseFloat(rootStyle.getPropertyValue("--duration-medium")) || 300;
+  const EASE = rootStyle.getPropertyValue("--ease-out-strong").trim() || "ease-out";
+
+  // The whole open sequence as a list of steps with start times (ms from the click).
+  function buildTimeline(): Step[] {
+    const steps: Step[] = [];
+    const add = (el: Element, from: Keyframe, to: Keyframe, delay: number, duration = DURATION) =>
+      steps.push({ el, from, to, delay, duration });
+
+    if (reducedMotion.matches) {
+      // Reduced motion: swap the button words instantly, fade the panel.
+      add(labelMenu, { transform: "translateY(0)" }, { transform: "translateY(-100%)" }, 0, 0);
+      add(labelClose, { transform: "translateY(100%)" }, { transform: "translateY(0)" }, 0, 0);
+      add(panel, { opacity: 0 }, { opacity: 1 }, 0);
+      return steps;
+    }
+
+    // a. Button: MENU slides up and out, CLOSE slides up into its place
+    add(labelMenu, { transform: "translateY(0)" }, { transform: "translateY(-100%)" }, 0);
+    add(labelClose, { transform: "translateY(100%)" }, { transform: "translateY(0)" }, 0);
+
+    // b. Strips wipe in, rightmost first, leftmost last
+    const stripsStart = DURATION;
+    strips.forEach((strip, i) => {
+      const order = strips.length - 1 - i;
+      add(strip, { transform: "translateY(-100%)" }, { transform: "translateY(0)" }, stripsStart + order * STAGGER.strip);
+    });
+
+    // c. Right after the last strip lands
+    const contentStart = stripsStart + (strips.length - 1) * STAGGER.strip + DURATION;
+
+    // Numbers: no animation, they're simply there once the strips have landed
+    // (hidden before that so they don't float over the page during the wipe)
+    panel.querySelectorAll(".menu_number").forEach((number) => {
+      add(number, { opacity: 0 }, { opacity: 1 }, contentStart, 0);
+    });
+
+    // Border lines slide in from the left, one after another, top to bottom
+    lines.forEach((line, i) => {
+      add(line, { transform: "translateX(-100%)" }, { transform: "translateX(0)" }, contentStart + i * STAGGER.row);
+    });
+
+    rows.forEach((row, r) => {
+      const rowStart = contentStart + r * STAGGER.row;
+      // Arrows fade in, one row after another
+      add(row.querySelector(".menu_link-icon")!, { opacity: 0 }, { opacity: 1 }, rowStart);
+      // Letters drop in from above, one after another
+      row.querySelectorAll(".menu_char").forEach((char, c) => {
+        add(
+          char,
+          { transform: "translateY(-100%)", opacity: 0 },
+          { transform: "translateY(0)", opacity: 1 },
+          rowStart + c * STAGGER.letter,
+        );
+      });
+    });
+
+    return steps;
+  }
+
+  let animations: Animation[] = [];
+
+  // Play the timeline forwards (open) or mirrored in time (close): a step that started
+  // last when opening starts first when closing, with its keyframes reversed.
+  function play(reverse: boolean) {
+    const steps = buildTimeline();
+    const total = Math.max(...steps.map((s) => s.delay + s.duration));
+    const next = steps.map((s) =>
+      s.el.animate(reverse ? [s.to, s.from] : [s.from, s.to], {
+        duration: s.duration,
+        delay: reverse ? total - s.delay - s.duration : s.delay,
+        easing: EASE,
+        fill: "both",
+      }),
+    );
+    animations.forEach((a) => a.cancel());
+    animations = next;
+    return Promise.all(next.map((a) => a.finished)).catch(() => {});
+  }
+
+  // ---- State -----------------------------------------------------------------
+  let state: "closed" | "opening" | "open" | "closing" = "closed";
+  let wanted: "open" | "closed" = "closed"; // a click/Esc during an animation is applied after it
+
+  function setMenuTop() {
+    panel.style.setProperty("--menu-top", `${Math.max(0, nav.getBoundingClientRect().bottom)}px`);
+  }
+
+  function setPageLocked(locked: boolean) {
+    const html = document.documentElement;
+    if (locked) {
+      const scrollbar = window.innerWidth - html.clientWidth;
+      html.style.overflow = "hidden";
+      if (scrollbar > 0) html.style.paddingRight = `${scrollbar}px`;
+    } else {
+      html.style.overflow = "";
+      html.style.paddingRight = "";
+    }
+    // Page content behind the menu can't be reached by keyboard while it's open
+    document.querySelectorAll(".page-wrapper > :not(.navbar_component)").forEach((el) => {
+      (el as HTMLElement).inert = locked;
+    });
+  }
+
+  async function open() {
+    state = "opening";
+    setMenuTop();
+    panel.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    setPageLocked(true);
+    firstLink.focus({ preventScroll: true });
+    await play(false);
+    state = "open";
+    settle();
+  }
+
+  async function close() {
+    state = "closing";
+    button.setAttribute("aria-expanded", "false");
+    if (panel.contains(document.activeElement)) button.focus({ preventScroll: true });
+    await play(true);
+    panel.hidden = true;
+    animations.forEach((a) => a.cancel());
+    animations = [];
+    setPageLocked(false);
+    state = "closed";
+    settle();
+  }
+
+  // Run whatever was asked for while an animation was playing
+  function settle() {
+    if (wanted === "open" && state === "closed") open();
+    else if (wanted === "closed" && state === "open") close();
+  }
+  function request(next: "open" | "closed") {
+    wanted = next;
+    settle();
+  }
+
+  // Close instantly, no animation (back to desktop width, back/forward cache)
+  function reset() {
+    animations.forEach((a) => a.cancel());
+    animations = [];
+    panel.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    setPageLocked(false);
+    state = "closed";
+    wanted = "closed";
+  }
+
+  // ---- Events ----------------------------------------------------------------
+  button.addEventListener("click", () => request(wanted === "open" ? "closed" : "open"));
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && wanted === "open") {
+      request("closed");
+      button.focus({ preventScroll: true });
+    }
+  });
+
+  // Clicking a link closes the menu while the browser goes to the page
+  panel.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a")) request("closed");
+  });
+
+  window.addEventListener("resize", () => {
+    if (state !== "closed") setMenuTop();
+  });
+  tabletDown.addEventListener("change", (event) => {
+    if (!event.matches) reset();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) reset();
+  });
+</script>

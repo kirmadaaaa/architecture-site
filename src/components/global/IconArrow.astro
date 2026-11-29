@@ -1,0 +1,12 @@
+---
+// COMPONENT: IconArrow — the right arrow used on Contact (navbar) and the mobile menu rows.
+// Size comes from the class passed in (e.g. "icon-1x1-small"). Colour = currentColor.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+  <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
+</svg>
