@@ -282,11 +282,11 @@ ol {
 .button.is-text:hover {
   color: var(--accent-primary);
 }
-/* Button with a trailing icon (e.g. "Start a project →"): larger, uppercase, one line */
+/* Button with a trailing icon (e.g. "Start a project →"): taller, uppercase, one line.
+   Text size = the base button's (--font-size-body). */
 .button.is-icon {
   gap: var(--spacing-small);
   padding: var(--spacing-small) var(--spacing-medium);
-  font-size: var(--font-size-body-large);
   text-transform: uppercase;
   white-space: nowrap;
 }
