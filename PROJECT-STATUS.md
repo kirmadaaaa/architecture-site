@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 30 Nov 2026 — home hero built (3 × 3 grid, one h1 via subgrid, new `--font-size-hero`); tablet/mobile is a basic version. Home `--quick` check: 36/36 passed._link is-menu`; remaining naming issues tracked below. Next: hero section._
+_Last updated: 30 Nov 2026 — audit before tablet styling: build + all pages `--quick` checked, safe fixes made, open items listed below. Next: tablet styling._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).

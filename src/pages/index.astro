@@ -20,8 +20,8 @@ const latestJournal = await getJournal(3);
 ---
 
 <BaseLayout title={globalText.site.name}>
-  <!-- Hero: a 3 × 3 grid. Row 1 "Hartwell"; row 2 subtext | & | Kessler; row 3 empty.
-       The free space right of "Kessler" is kept for an image (added later). -->
+  <!-- Hero: a 4-column × 3-row grid. Row 1 "Hartwell"; row 2 subtext | & | Kessler | image;
+       row 3 button (under "&") and "Available worldwide" (right). -->
   <header class="section_home-hero">
     <div class="padding-global">
       {/* Top: --spacing-xxlarge (6rem on desktop); bottom: --padding-section-large */}
@@ -139,9 +139,10 @@ const latestJournal = await getJournal(3);
   .section_home-hero {
     background-color: var(--background-primary);
   }
-  /* Columns: 1 subtext, 2 "&", 3 "Kessler" (each as wide as its content), 4 the image
-     (the rest). Row 3 is an empty band. Both 5rem values are component-specific (no
-     spacing token); --home-hero-row-2-bottom is shared by row 2 and the image. */
+  /* Columns: 1 subtext (width set by the "Hartw" ruler below), 2 "&", 3 "Kessler" (as wide
+     as their content), 4 the image (the rest). Row 3 holds the button and "Available
+     worldwide". Both 5rem values are component-specific (no spacing token);
+     --home-hero-row-2-bottom is shared by row 2 and the image. */
   .home-hero_component {
     --home-hero-row-2-bottom: 5rem;
     position: relative;

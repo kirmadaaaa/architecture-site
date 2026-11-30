@@ -225,6 +225,12 @@ const strips = Array.from({ length: 10 });
   .menu_link:focus-visible .menu_link-content {
     transform: translateX(var(--spacing-medium));
   }
+  /* Reduced motion: the row still shifts on hover, but instantly */
+  @media (prefers-reduced-motion: reduce) {
+    .menu_link-content {
+      transition: none;
+    }
+  }
 
   .menu_number {
     color: var(--text-primary);
