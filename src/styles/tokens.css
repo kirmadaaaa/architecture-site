@@ -55,6 +55,7 @@
   --ease-standard: ease-out;
   --duration-medium: 300ms;
   --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-standard: cubic-bezier(0.32, 0, 0.67, 0);
 }
 
 /* ========== Theme (semantic colors) — Base mode ========== */

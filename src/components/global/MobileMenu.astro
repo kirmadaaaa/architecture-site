@@ -230,12 +230,18 @@ const strips = Array.from({ length: 10 });
 <script>
   // ---------------------------------------------------------------------------
   // Mobile menu: open/close sequence (like a Webflow Interaction timeline).
-  // Durations and easing come from the motion tokens (--duration-medium,
+  // Durations and easing come from the motion tokens (--duration-medium, --ease-in-standard,
   // --ease-out-strong). Stagger delays belong to this component and live here:
   const STAGGER = {
     strip: 30, // between strips
     letter: 25, // between letters in a label
     row: 60, // between rows (letters, border lines and arrows)
+  };
+  // MENU/CLOSE button: a hand-off, not a crossfade (ms; adds up to 300 = --duration-medium).
+  const BUTTON_SWAP = {
+    out: 125, // MENU slides up and fades out (--ease-in-standard)
+    gap: 50, // button empty
+    in: 125, // CLOSE slides up and fades in (--ease-out-strong)
   };
   // How far each phase starts before the previous one has finished (ms).
   const OVERLAP = {
@@ -245,7 +251,8 @@ const strips = Array.from({ length: 10 });
   // The close sequence is the open sequence played exactly in reverse.
   // ---------------------------------------------------------------------------
 
-  type Step = { el: Element; from: Keyframe; to: Keyframe; delay: number; duration: number };
+  // easing = when opening; reverseEasing = when closing (defaults to the same curve).
+  type Step = { el: Element; from: Keyframe; to: Keyframe; delay: number; duration: number; easing: string; reverseEasing: string };
 
   const nav = document.querySelector<HTMLElement>(".navbar_component")!;
   const button = document.querySelector<HTMLButtonElement>(".menu_button")!;
@@ -263,12 +270,13 @@ const strips = Array.from({ length: 10 });
   const rootStyle = getComputedStyle(document.documentElement);
   const DURATION = parseFloat(rootStyle.getPropertyValue("--duration-medium")) || 300;
   const EASE = rootStyle.getPropertyValue("--ease-out-strong").trim() || "ease-out";
+  const EASE_IN = rootStyle.getPropertyValue("--ease-in-standard").trim() || "ease-in";
 
   // The whole open sequence as a list of steps with start times (ms from the click).
   function buildTimeline(): Step[] {
     const steps: Step[] = [];
-    const add = (el: Element, from: Keyframe, to: Keyframe, delay: number, duration = DURATION) =>
-      steps.push({ el, from, to, delay, duration });
+    const add = (el: Element, from: Keyframe, to: Keyframe, delay: number, duration = DURATION, easing = EASE, reverseEasing = easing) =>
+      steps.push({ el, from, to, delay, duration, easing, reverseEasing });
 
     if (reducedMotion.matches) {
       // Reduced motion: swap the button words instantly, fade the panel.
@@ -278,12 +286,16 @@ const strips = Array.from({ length: 10 });
       return steps;
     }
 
-    // a. Button: MENU slides up and fades out, CLOSE slides up and fades into its place
-    add(labelMenu, { transform: "translateY(0)", opacity: 1 }, { transform: "translateY(-100%)", opacity: 0 }, 0);
-    add(labelClose, { transform: "translateY(100%)", opacity: 0 }, { transform: "translateY(0)", opacity: 1 }, 0);
+    // a. Button hand-off: MENU slides up and out, a short empty moment, then CLOSE slides
+    //    up into place. Whichever word is leaving eases in, whichever is arriving eases out,
+    //    so on close the curves swap along with the roles.
+    const { out, gap, in: inn } = BUTTON_SWAP;
+    add(labelMenu, { transform: "translateY(0)", opacity: 1 }, { transform: "translateY(-100%)", opacity: 0 }, 0, out, EASE_IN, EASE);
+    add(labelClose, { transform: "translateY(100%)", opacity: 0 }, { transform: "translateY(0)", opacity: 1 }, out + gap, inn, EASE, EASE_IN);
+    const buttonEnd = out + gap + inn;
 
     // b. Strips slide in from the right of their column, rightmost first, leftmost last
-    const stripsStart = DURATION - OVERLAP.stripsIntoButton;
+    const stripsStart = buttonEnd - OVERLAP.stripsIntoButton;
     // Hidden position: one overhang past the column's right edge, not exactly on it.
     // - Parked exactly on the edge, the strip lands on a fractional device pixel on scaled
     //   screens (125%, 150%, 2x…) and bleeds through the clip as a thin line.
@@ -340,7 +352,7 @@ const strips = Array.from({ length: 10 });
       s.el.animate(reverse ? [s.to, s.from] : [s.from, s.to], {
         duration: s.duration,
         delay: reverse ? total - s.delay - s.duration : s.delay,
-        easing: EASE,
+        easing: reverse ? s.reverseEasing : s.easing,
         fill: "both",
       }),
     );

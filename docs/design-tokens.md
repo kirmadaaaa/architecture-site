@@ -112,9 +112,10 @@ Bricolage Grotesque only supports 200–800, so 100 and 900 are removed.
 | ease-standard | `--ease-standard` | ease-out |
 | duration-medium | `--duration-medium` | 300ms |
 | ease-out-strong | `--ease-out-strong` | cubic-bezier(0.22, 1, 0.36, 1) |
+| ease-in-standard | `--ease-in-standard` | cubic-bezier(0.32, 0, 0.67, 0) |
 
 Use `--duration-fast` + `--ease-standard` for simple hover/focus colour changes, e.g. `transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard)`.
-Use `--duration-medium` + `--ease-out-strong` for movement (slides, reveals, the mobile menu). Stagger delays belong to one component and stay on that component. Animate only `transform` and `opacity`.
+Use `--duration-medium` + `--ease-out-strong` for movement (slides, reveals, the mobile menu). Use `--ease-in-standard` for something leaving (it speeds up as it goes), e.g. the MENU word in the mobile menu button; things arriving use `--ease-out-strong`. Stagger delays belong to one component and stay on that component. Animate only `transform` and `opacity`.
 
 ---
 
@@ -302,6 +303,7 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
   --ease-standard: ease-out;
   --duration-medium: 300ms;
   --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-standard: cubic-bezier(0.32, 0, 0.67, 0);
 }
 
 /* ========== Theme (semantic colors) — Base mode ========== */
