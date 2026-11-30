@@ -143,7 +143,7 @@ Inverse mode = class `theme-inverse` on a section. Contrast note: `accent-primar
 | Variable | CSS | Base | Tablet | Mobile landscape | Mobile portrait |
 |---|---|---|---|---|---|
 | display | `--font-size-display` | 9rem | 7rem | 5rem | 3.75rem |
-| hero | `--font-size-hero` | clamp(2.75rem, 11vw - 1.3rem, 10.5rem) | — | — | — |
+| hero | `--font-size-hero` | clamp(2.75rem, 11vw - 1.3rem, 10.5rem) | clamp(2.75rem, 11vw + 0.2rem, 10.5rem) | clamp(2.75rem, 11vw - 1.3rem, 10.5rem) | — |
 | page-title | `--font-size-page-title` | clamp(3.5rem, 11.25vw + 1.125rem, 16rem) | — | — | — |
 | footer-wordmark | `--font-size-footer-wordmark` | 0.142 × (100vw − 2 × padding-global) | — | — | 0.13 × (100vw − 2 × padding-global) |
 | h1 | `--font-size-h1` | 5.5rem | 4.25rem | 3.25rem | 2.75rem |
@@ -163,7 +163,7 @@ Inverse mode = class `theme-inverse` on a section. Contrast note: `accent-primar
 Notes on the changes:
 - **hero** and **page-title** were pure `vw` values per breakpoint. They are now one fluid `clamp()` each, so they grow with user font settings and no longer jump at breakpoints; no breakpoint overrides needed.
   - **page-title** is fitted to hit the original sizes at 375 / 480 / 768 / 992 / 1440px.
-  - **hero** was changed by the owner for the home hero grid (Hartwell / & / Kessler): `clamp(2.75rem, 11vw - 1.3rem, 10.5rem)`, i.e. 44px (min) up to ~590px, ~5.5rem (88px) just above the tablet breakpoint (992px), ~138px at 1440px, 168px (max) from ~1720px up.
+  - **hero** was changed by the owner for the home hero grid (Hartwell / & / Kessler): `clamp(2.75rem, 11vw - 1.3rem, 10.5rem)`, i.e. 44px (min) up to ~590px, ~5.5rem (88px) just above the tablet breakpoint (992px), ~138px at 1440px, 168px (max) from ~1720px up. Tablet (768–991px) is 1.5rem larger (`11vw + 0.2rem`: ~88px at 768px, ~112px at 991px); phones use the base value again, so the size steps up at 991 → 992 and down at 768 → 767.
 - **footer-wordmark** is sized to fill the content width (viewport minus page padding on both sides). The template's `calc(14.2vw - 0.72rem)` was exactly this formula with the gutter baked in; it now reads `--padding-global` directly, so it stays correct if the gutter changes.
 
 ### Optical
@@ -387,6 +387,7 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
 /* ========== Tablet ========== */
 @media (max-width: 991px) {
   :root {
+    --font-size-hero: clamp(2.75rem, 11vw + 0.2rem, 10.5rem); /* 1.5rem larger than base */
     --font-size-display: 7rem;
     --font-size-h1: 4.25rem;
     --font-size-h2: 3.25rem;
@@ -403,6 +404,7 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
 /* ========== Mobile landscape ========== */
 @media (max-width: 767px) {
   :root {
+    --font-size-hero: clamp(2.75rem, 11vw - 1.3rem, 10.5rem); /* back to base on phones */
     --font-size-display: 5rem;
     --font-size-h1: 3.25rem;
     --font-size-h2: 2.75rem;
