@@ -61,7 +61,7 @@ CLAUDE.md · PROJECT-STATUS.md
 
 ## Open questions
 - Home hero ≤ 991px: the subtext moves below the grid, so column 1 is empty and collapses; the first vertical line then sits at the left edge. To refine.
-- Home hero at 992px: "Kessler" nearly fills column 3 (free space grows with width, ~420px at 1440px). Matters once the image goes there.
+- Home hero at 992px: "Kessler" (bold) leaves ~45px free in column 3 (grows with width, ~450px at 1440px). Matters once the image goes there.
 - Naming to fix when each page is built to the template (rule in CLAUDE.md):
   1. Most sections lack a `[name]_component` wrapper (home lists, Work, Journal, Category, all `section_project-*` / `section_journal-*`, Style Guide, placeholder pages).
   2. `home_section-header`: `home_` prefix, but the sections are `home-projects_` / `home-journal_`.

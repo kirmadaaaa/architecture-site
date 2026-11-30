@@ -145,7 +145,7 @@ const latestJournal = await getJournal(3);
     grid-template-columns: subgrid;
     grid-template-rows: subgrid;
     font-size: var(--font-size-hero);
-    font-weight: var(--font-weight-regular);
+    font-weight: var(--font-weight-bold);
     line-height: var(--line-height-solid);
     letter-spacing: var(--letter-spacing-tighter);
   }
@@ -154,25 +154,33 @@ const latestJournal = await getJournal(3);
     grid-row: 1;
     margin-left: calc(-1 * var(--glyph-overhang)); /* optical alignment with the grid edge */
   }
+  /* Row 2 spacing: 4rem above, 5rem below (5rem has no spacing token; component-specific,
+     like row 3's height). Set on every item in row 2, so the row grows by it. */
+  .home-hero_word.is-ampersand,
+  .home-hero_word.is-kessler,
+  .home-hero_subtext {
+    padding-top: var(--spacing-xlarge);
+    padding-bottom: 5rem;
+  }
   .home-hero_word.is-ampersand {
     grid-column: 2;
     grid-row: 2;
     align-self: start;
-    padding-left: var(--spacing-large);
-    padding-right: var(--spacing-large);
+    padding-left: var(--spacing-medium);
+    padding-right: var(--spacing-medium);
   }
   .home-hero_word.is-kessler {
     grid-column: 3;
     grid-row: 2;
     align-self: start;
-    padding-left: var(--spacing-large);
+    padding-left: var(--spacing-medium);
   }
 
-  /* Subtext: in the hero grid (row 2, column 1), not inside the h1 */
+  /* Subtext: in the hero grid (row 2, column 1), not inside the h1; sits at the row's bottom */
   .home-hero_subtext {
     grid-column: 1;
     grid-row: 2;
-    align-self: start;
+    align-self: end;
     max-width: 25rem;
     padding-right: var(--spacing-large);
     color: var(--text-primary);
@@ -184,8 +192,10 @@ const latestJournal = await getJournal(3);
     .home-hero_subtext {
       grid-column: 1 / -1;
       grid-row: 4;
+      align-self: start;
       padding-top: var(--spacing-large);
       padding-right: 0;
+      padding-bottom: 0;
     }
   }
 </style>
