@@ -28,7 +28,7 @@ CLAUDE.md · PROJECT-STATUS.md
 | Page | URL | State |
 |---|---|---|
 | Navbar (component, every page) | — | Done: desktop, real links, mobile menu + animation, sticky on the home page (slides up once "Hartwell" reaches it, back down above that point). Not yet: active page |
-| Home | `/` | Hero built (desktop; tablet/mobile basic, to refine; image beside "Kessler" to come). Featured projects + latest journal: structure only |
+| Home | `/` | Hero built with placeholder image (desktop; tablet/mobile basic, to refine). Featured projects + latest journal: structure only |
 | Work | `/projects` | Done (intro text placeholder) |
 | Projects template | `/projects/[slug]` | Done |
 | Categories template | `/categories/[slug]` | Done |
@@ -61,7 +61,8 @@ CLAUDE.md · PROJECT-STATUS.md
 
 ## Open questions
 - Home hero ≤ 991px: the subtext moves below the grid, so column 1 is empty and collapses; the first vertical line then sits at the left edge. To refine.
-- Home hero at 992px: "Kessler" (bold) leaves ~45px free in column 3 (grows with width, ~450px at 1440px). Matters once the image goes there.
+- Home hero image (column 4) gets narrow below ~1300px: ~320px wide at 1440, ~210 at 1280, ~80 at 1100, ~8 at 992 (hidden ≤ 991). Needs a decision.
+- Home hero image sits 1rem from the word boxes = ~0.13em + 1rem from the letters (≈34px at 1440). Optical correction possible.
 - Naming to fix when each page is built to the template (rule in CLAUDE.md):
   1. Most sections lack a `[name]_component` wrapper (home lists, Work, Journal, Category, all `section_project-*` / `section_journal-*`, Style Guide, placeholder pages).
   2. `home_section-header`: `home_` prefix, but the sections are `home-projects_` / `home-journal_`.

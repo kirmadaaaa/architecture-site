@@ -41,6 +41,13 @@ const latestJournal = await getJournal(3);
                 <span class="home-hero_word is-kessler">Kessler</span>
               </h1>
               <p class="home-hero_subtext">Architecture and interiors studio designing calm, lasting homes</p>
+
+              {/* Image beside the name: column 4, rows 1–2. Comes after the lines in the HTML,
+                  so it paints above them. */}
+              <figure class="home-hero_figure">
+                <img src="/images/home/hero.svg" alt="Placeholder: hero image" class="home-hero_image" loading="eager" />
+                <figcaption class="home-hero_caption">Project name, Location</figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -105,13 +112,14 @@ const latestJournal = await getJournal(3);
   .section_home-hero {
     background-color: var(--background-primary);
   }
-  /* Columns: 1 and 2 as wide as their content, 3 takes the rest.
-     Row 3 is an empty band; its height belongs to this component (not a token).
-     position: relative = anchor for the image that will sit beside "Kessler". */
+  /* Columns: 1 subtext, 2 "&", 3 "Kessler" (each as wide as its content), 4 the image
+     (the rest). Row 3 is an empty band. Both 5rem values are component-specific (no
+     spacing token); --home-hero-row-2-bottom is shared by row 2 and the image. */
   .home-hero_component {
+    --home-hero-row-2-bottom: 5rem;
     position: relative;
     display: grid;
-    grid-template-columns: auto auto 1fr;
+    grid-template-columns: auto auto auto minmax(0, 1fr);
     grid-template-rows: auto auto 5rem;
   }
 
@@ -167,7 +175,7 @@ const latestJournal = await getJournal(3);
   .home-hero_word.is-kessler,
   .home-hero_subtext {
     padding-top: var(--spacing-xlarge);
-    padding-bottom: 5rem;
+    padding-bottom: var(--home-hero-row-2-bottom);
   }
   .home-hero_word.is-ampersand {
     grid-column: 2;
@@ -194,8 +202,40 @@ const latestJournal = await getJournal(3);
     font-size: var(--font-size-body);
   }
 
-  /* Tablet and below (basic version): the subtext moves below the grid */
+  /* Image + caption, beside the name (column 4, rows 1–2):
+     - top 1rem above "Hartwell" (the top of row 1)
+     - bottom 1rem below "Kessler" (row 2 minus Kessler's bottom padding)
+     - 3rem after "Kessler"; right edge = the content edge.
+     contain: size = the figure never sizes the grid; its height comes only from the rows.
+     The background hides the lines behind it (it paints above them). */
+  .home-hero_figure {
+    grid-column: 4;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: calc(-1 * var(--spacing-small)) 0 calc(var(--home-hero-row-2-bottom) - var(--spacing-small)) 3rem;
+    contain: size;
+    background-color: var(--background-primary);
+  }
+  /* Fills the space; a two-line caption makes the image shorter, never the figure taller */
+  .home-hero_image {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    object-fit: cover;
+  }
+  .home-hero_caption {
+    padding-top: var(--spacing-xsmall);
+    color: var(--text-muted);
+    font-size: var(--font-size-small);
+  }
+
+  /* Tablet and below (basic version): the subtext moves below the grid, no image yet */
   @media (max-width: 991px) {
+    .home-hero_figure {
+      display: none;
+    }
     .home-hero_subtext {
       grid-column: 1 / -1;
       grid-row: 4;
