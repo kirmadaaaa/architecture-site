@@ -7,9 +7,9 @@
 // Both read the same link list, so links are defined once, in global.json.
 //
 // Sticky (only on pages with a data-navbar-stop element, e.g. the home hero's "Hartwell"):
-// the navbar stays at the top of the screen, above the page, until the top of that text
-// reaches its bottom edge; from there the text pushes it up and out with the scroll.
-// Pages without the attribute keep a normal, non-sticky navbar.
+// the navbar stays at the top of the screen, above the page. When the top of that text
+// reaches its bottom edge, the navbar slides up out of view; scrolling back above that
+// point slides it back down. Pages without the attribute keep a normal, non-sticky navbar.
 //
 // Not built yet (later steps): active-page state.
 import { globalText } from "../../lib/global";
@@ -43,46 +43,84 @@ const { site, navigation } = globalText;
 </nav>
 
 <script>
-  // Sticky navbar that gets pushed up by a page element (custom attribute data-navbar-stop).
-  // It moves with `top`, not `transform`: a transform here would make the mobile menu
-  // panel (position: fixed, inside the navbar) position itself against the navbar
-  // instead of the screen.
+  // Sticky navbar that hides once the page scrolls past a trigger element
+  // (custom attribute data-navbar-stop, e.g. the home hero's "Hartwell").
+  //   - Trigger point: the top of that text's letters reaches the navbar's bottom edge.
+  //   - Past it (scrolling down): the navbar slides up out of view (translateY(-100%)).
+  //   - Back above it (scrolling up): it slides back down.
+  // Time-based, not linked to scroll position: --duration-medium + --ease-out-strong.
+  // The point is detected with an IntersectionObserver, not a scroll-event loop.
   const nav = document.querySelector<HTMLElement>(".navbar_component")!;
   const stop = document.querySelector<HTMLElement>("[data-navbar-stop]");
 
   if (stop) {
     nav.classList.add("is-sticky");
-    // Distance from the element's box top to the top of its letters (the tallest glyph).
-    // Large type with tight line-height has space above the letters; the navbar should
-    // meet the letters themselves, not the box.
-    let inkOffset = 0;
-    const measureInk = () => {
+
+    const rootStyle = getComputedStyle(document.documentElement);
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const DURATION = parseFloat(rootStyle.getPropertyValue("--duration-medium")) || 300;
+    const EASE = rootStyle.getPropertyValue("--ease-out-strong").trim() || "ease-out";
+
+    // ---- Slide up / down ----
+    let shown = true;
+    let slide: Animation | null = null;
+    const setShown = (next: boolean) => {
+      if (next === shown) return;
+      shown = next;
+      // Start from wherever the navbar is now, so reversing mid-slide doesn't jump
+      const current = getComputedStyle(nav).transform;
+      slide?.cancel();
+      const anim = nav.animate(
+        [{ transform: current === "none" ? "translateY(0)" : current }, { transform: next ? "translateY(0)" : "translateY(-100%)" }],
+        { duration: reducedMotion.matches ? 0 : DURATION, easing: EASE, fill: "forwards" },
+      );
+      slide = anim;
+      // Once back in place, remove the transform entirely: any transform on the navbar
+      // would make the mobile menu panel (position: fixed, inside it) position itself
+      // against the navbar instead of the screen.
+      anim.finished
+        .then(() => {
+          if (shown && slide === anim) {
+            anim.cancel();
+            slide = null;
+          }
+        })
+        .catch(() => {});
+    };
+    // Keyboard users tabbing into a hidden navbar bring it back
+    nav.addEventListener("focusin", () => setShown(true));
+
+    // ---- Trigger point ----
+    // Distance from the element's box top to the top of its letters (tallest glyph + half
+    // the text stroke). Large type with tight line-height has space above the letters.
+    const inkOffset = () => {
       const cs = getComputedStyle(stop);
       const ctx = document.createElement("canvas").getContext("2d")!;
       ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
       const m = ctx.measureText(stop.textContent ?? "");
       const halfLeading = (parseFloat(cs.lineHeight) - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2;
-      // A text stroke (outline) adds half its width outside each letter
       const stroke = parseFloat(cs.getPropertyValue("-webkit-text-stroke-width")) || 0;
-      inkOffset = halfLeading + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent - stroke / 2;
+      return halfLeading + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent - stroke / 2;
     };
-    const update = () => {
-      const height = nav.offsetHeight;
-      const inkTop = stop.getBoundingClientRect().top + inkOffset;
-      // 0 while the text is below the navbar; negative (pushed up) once it reaches it
-      const offset = Math.max(-height, Math.min(0, inkTop - height));
-      nav.style.setProperty("--navbar-offset", `${offset}px`);
+    // The observer's top edge (rootMargin) is moved down to where the element's box top is
+    // when its letters touch the navbar's bottom edge: navbar height − ink offset.
+    // threshold 1: it reports when the element stops (or starts) being fully below that line.
+    let observer: IntersectionObserver | null = null;
+    const observe = () => {
+      observer?.disconnect();
+      const line = Math.round(nav.offsetHeight - inkOffset());
+      observer = new IntersectionObserver(
+        ([entry]) => setShown(entry.boundingClientRect.top >= entry.rootBounds!.top),
+        { rootMargin: `${-line}px 0px 0px 0px`, threshold: 1 },
+      );
+      observer.observe(stop);
     };
-    measureInk();
-    update();
-    document.fonts.ready.then(() => {
-      measureInk();
-      update();
-    });
-    addEventListener("scroll", update, { passive: true });
+    observe();
+    document.fonts.ready.then(observe); // the letters' size is final only once the font loads
+    let resizeTimer = 0;
     addEventListener("resize", () => {
-      measureInk();
-      update();
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(observe, 150);
     });
   }
 </script>
@@ -95,11 +133,10 @@ const { site, navigation } = globalText;
     background-color: var(--background-primary);
     border-bottom: var(--border-width-hairline) solid var(--border-primary);
   }
-  /* Added by the script when the page has a data-navbar-stop element.
-     --navbar-offset (set on scroll) goes negative to push the navbar up. */
+  /* Added by the script when the page has a data-navbar-stop element */
   .navbar_component.is-sticky {
     position: sticky;
-    top: var(--navbar-offset, 0px);
+    top: 0;
   }
 
   .navbar_container {
