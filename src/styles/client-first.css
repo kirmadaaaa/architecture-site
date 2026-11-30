@@ -250,8 +250,13 @@ ol {
   font-size: var(--font-size-body);
   line-height: var(--line-height-tight);
   text-align: center;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
 }
-.button:hover {
+.button:hover,
+.button:focus-visible {
   background-color: var(--accent-hover);
   border-color: var(--accent-hover);
 }
@@ -276,6 +281,17 @@ ol {
 }
 .button.is-text:hover {
   color: var(--accent-primary);
+}
+/* Button with a trailing icon (e.g. "Start a project →"): larger, uppercase, one line */
+.button.is-icon {
+  gap: var(--spacing-small);
+  padding: var(--spacing-small) var(--spacing-medium);
+  font-size: var(--font-size-body-large);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.button-icon {
+  flex: none;
 }
 .button-group {
   display: flex;

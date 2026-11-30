@@ -2,6 +2,7 @@
 // PAGE: Home
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CollectionList from "../components/cms/CollectionList.astro";
+import IconArrow from "../components/global/IconArrow.astro";
 import ProjectCard from "../components/cms/ProjectCard.astro";
 import JournalCard from "../components/cms/JournalCard.astro";
 import { getFeaturedProjects, getJournal, getCategoryNames } from "../lib/cms";
@@ -50,6 +51,15 @@ const latestJournal = await getJournal(3);
                 <img src="/images/home/hero.svg" alt="Placeholder: hero image" class="home-hero_image" loading="eager" />
                 <figcaption class="home-hero_caption">Project name, Location</figcaption>
               </figure>
+
+              {/* Call to action: centred in the "&" column of row 3. The cell is empty for
+                  the grid (the button is absolutely positioned), so it never widens the column. */}
+              <div class="home-hero_cta">
+                <a href="/contact" class="button is-icon home-hero_cta-button">
+                  <span>Start a project</span>
+                  <IconArrow class="button-icon icon-1x1-small" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -252,8 +262,28 @@ const latestJournal = await getJournal(3);
     font-size: var(--font-size-small);
   }
 
+  /* "Start a project": its cell is row 3, column 2. The button is taken out of the flow
+     (absolute) and centred in the cell, so it can be wider than the column and overlap
+     the lines without changing the grid. Positioned = paints above the lines. */
+  .home-hero_cta {
+    grid-column: 2;
+    grid-row: 3;
+    position: relative;
+  }
+  .home-hero_cta-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
   /* Tablet and below (basic version): the subtext moves below the grid, no image yet */
   @media (max-width: 991px) {
+    /* Column 1 is empty here, so the "&" column sits at the left edge and a centred
+       button would stick out past the screen: centre it in the whole row instead */
+    .home-hero_cta {
+      grid-column: 1 / -1;
+    }
     .home-hero_figure {
       display: none;
     }
