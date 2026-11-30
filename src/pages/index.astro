@@ -52,14 +52,19 @@ const latestJournal = await getJournal(3);
                 <figcaption class="home-hero_caption">Project name, Location</figcaption>
               </figure>
 
-              {/* Call to action: centred in the "&" column of row 3. The cell is empty for
-                  the grid (the button is absolutely positioned), so it never widens the column. */}
-              <div class="home-hero_cta">
-                <a href="/contact" class="button is-icon home-hero_cta-button">
-                  <span>Start a project</span>
-                  <IconArrow class="button-icon icon-1x1-small" />
-                </a>
+              {/* "Start a project": the cell sits in row 3, "&" column; the wrapper is centred in
+                  it (absolutely positioned), so the button never widens the column. The link
+                  itself is just the global button. */}
+              <div class="home-hero_button-cell">
+                <div class="home-hero_button-wrapper">
+                  <a href="/contact" class="button is-icon">
+                    <span>Start a project</span>
+                    <IconArrow class="button-icon icon-1x1-small" />
+                  </a>
+                </div>
               </div>
+
+              <p class="home-hero_availability">Available worldwide</p>
             </div>
           </div>
         </div>
@@ -265,24 +270,44 @@ const latestJournal = await getJournal(3);
   /* "Start a project": its cell is row 3, column 2. The button is taken out of the flow
      (absolute) and centred in the cell, so it can be wider than the column and overlap
      the lines without changing the grid. Positioned = paints above the lines. */
-  .home-hero_cta {
+  .home-hero_button-cell {
     grid-column: 2;
     grid-row: 3;
     position: relative;
   }
-  .home-hero_cta-button {
+  .home-hero_button-wrapper {
     position: absolute;
     top: 50%;
     left: 50%;
+    display: flex; /* no extra line-height space under the button */
     transform: translate(-50%, -50%);
+  }
+
+  /* "Available worldwide": last row, last column, right-aligned, vertically centred */
+  .home-hero_availability {
+    grid-column: 4;
+    grid-row: 3;
+    align-self: center;
+    justify-self: end;
+    color: var(--text-primary);
+    font-size: var(--font-size-body);
+    text-align: right;
   }
 
   /* Tablet and below (basic version): the subtext moves below the grid, no image yet */
   @media (max-width: 991px) {
     /* Column 1 is empty here, so the "&" column sits at the left edge and a centred
        button would stick out past the screen: centre it in the whole row instead */
-    .home-hero_cta {
+    .home-hero_button-cell {
       grid-column: 1 / -1;
+    }
+    /* No room beside the centred button on small screens: below the subtext instead */
+    .home-hero_availability {
+      grid-column: 1 / -1;
+      grid-row: 5;
+      justify-self: start;
+      padding-top: var(--spacing-small);
+      text-align: left;
     }
     .home-hero_figure {
       display: none;
