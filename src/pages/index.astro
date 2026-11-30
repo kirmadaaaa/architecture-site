@@ -24,10 +24,10 @@ const latestJournal = await getJournal(3);
        row 3 button (under "&") and "Available worldwide" (right). -->
   <header class="section_home-hero">
     <div class="padding-global">
-      {/* Top: --spacing-xxlarge (6rem on desktop); bottom: --padding-section-large */}
-      <div class="padding-top padding-xxlarge">
-        <div class="padding-bottom padding-section">
-          <div class="container-large">
+      <div class="container-large">
+        {/* Top: --spacing-xxlarge (6rem on desktop); bottom: --padding-section-large */}
+        <div class="padding-top padding-xxlarge">
+          <div class="padding-bottom padding-section">
             {/* data-column-sizer: column 1 is exactly as wide as this text in the hero font,
                 so the first vertical line falls between the "w" and "e" of "Hartwell" */}
             <div class="home-hero_component" data-column-sizer="Hartw">
@@ -145,7 +145,6 @@ const latestJournal = await getJournal(3);
      --home-hero-row-2-bottom is shared by row 2 and the image. */
   .home-hero_component {
     --home-hero-row-2-bottom: 5rem;
-    position: relative;
     display: grid;
     grid-template-columns: auto auto auto minmax(0, 1fr);
     grid-template-rows: auto auto 5rem;
