@@ -258,7 +258,7 @@ const strips = Array.from({ length: 10 });
     gap: var(--spacing-small);
     padding-bottom: var(--spacing-large);
     margin-bottom: var(--spacing-small);
-    border-bottom: calc(var(--border-width-thick) * 2) solid var(--text-primary);
+    border-bottom: var(--border-width-thick) solid var(--border-primary); /* same as the link row lines */
   }
   .menu_email-label {
     color: var(--text-muted);
@@ -267,7 +267,7 @@ const strips = Array.from({ length: 10 });
   }
   .menu_email-link {
     color: var(--text-primary);
-    font-size: var(--font-size-body-large);
+    font-size: var(--font-size-h5);
     text-transform: lowercase;
   }
   .menu_social-list {
