@@ -143,7 +143,7 @@ Inverse mode = class `theme-inverse` on a section. Contrast note: `accent-primar
 | Variable | CSS | Base | Tablet | Mobile landscape | Mobile portrait |
 |---|---|---|---|---|---|
 | display | `--font-size-display` | 9rem | 7rem | 5rem | 3.75rem |
-| hero | `--font-size-hero` | clamp(2.75rem, 7.75vw + 1rem, 10rem) | — | — | — |
+| hero | `--font-size-hero` | clamp(2.75rem, 7.75vw + 1rem, 12rem) | — | — | — |
 | page-title | `--font-size-page-title` | clamp(3.5rem, 11.25vw + 1.125rem, 16rem) | — | — | — |
 | footer-wordmark | `--font-size-footer-wordmark` | 0.142 × (100vw − 2 × padding-global) | — | — | 0.13 × (100vw − 2 × padding-global) |
 | h1 | `--font-size-h1` | 5.5rem | 4.25rem | 3.25rem | 2.75rem |
@@ -163,7 +163,7 @@ Inverse mode = class `theme-inverse` on a section. Contrast note: `accent-primar
 Notes on the changes:
 - **hero** and **page-title** were pure `vw` values per breakpoint. They are now one fluid `clamp()` each, so they grow with user font settings and no longer jump at breakpoints; no breakpoint overrides needed.
   - **page-title** is fitted to hit the original sizes at 375 / 480 / 768 / 992 / 1440px.
-  - **hero** was changed by the owner for the home hero grid (Hartwell / & / Kessler): `clamp(2.75rem, 7.75vw + 1rem, 10rem)`, i.e. 44px on small phones, ~93px at 992px, 160px from ~1860px up.
+  - **hero** was changed by the owner for the home hero grid (Hartwell / & / Kessler): `clamp(2.75rem, 7.75vw + 1rem, 12rem)`, i.e. 44px on small phones, ~93px at 992px, ~165px at 1920px, 192px only from ~2270px up.
 - **footer-wordmark** is sized to fill the content width (viewport minus page padding on both sides). The template's `calc(14.2vw - 0.72rem)` was exactly this formula with the gutter baked in; it now reads `--padding-global` directly, so it stays correct if the gutter changes.
 
 ### Optical
@@ -360,7 +360,7 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
 
   /* Typography › Font size */
   --font-size-display: 9rem;
-  --font-size-hero: clamp(2.75rem, 7.75vw + 1rem, 10rem);
+  --font-size-hero: clamp(2.75rem, 7.75vw + 1rem, 12rem);
   --font-size-page-title: clamp(3.5rem, 11.25vw + 1.125rem, 16rem);
   --footer-wordmark-ratio: 0.142;
   --font-size-footer-wordmark: calc(var(--footer-wordmark-ratio) * (100vw - 2 * var(--padding-global)));

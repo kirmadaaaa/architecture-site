@@ -20,25 +20,28 @@ const latestJournal = await getJournal(3);
        The free space right of "Kessler" is kept for an image (added later). -->
   <header class="section_home-hero">
     <div class="padding-global">
-      <div class="padding-section-large">
-        <div class="container-large">
-          <div class="home-hero_component">
-            {/* Grid lines, drawn as borders on three decorative boxes placed in the grid */}
-            <div class="home-hero_line is-row-2" aria-hidden="true"></div>
-            <div class="home-hero_line is-row-3" aria-hidden="true"></div>
-            <div class="home-hero_line is-column-2" aria-hidden="true"></div>
+      {/* Top: --spacing-xxlarge (6rem on desktop); bottom: --padding-section-large */}
+      <div class="padding-top padding-xxlarge">
+        <div class="padding-bottom padding-section">
+          <div class="container-large">
+            <div class="home-hero_component">
+              {/* Grid lines, drawn as borders on three decorative boxes placed in the grid */}
+              <div class="home-hero_line is-row-2" aria-hidden="true"></div>
+              <div class="home-hero_line is-row-3" aria-hidden="true"></div>
+              <div class="home-hero_line is-column-2" aria-hidden="true"></div>
 
-            {/* data-navbar-stop (custom attribute): the sticky navbar is pushed up by this
-                text when they meet (see Navbar.astro). */}
-            {/* One h1 = "Hartwell & Kessler". It spans rows 1–2 and uses subgrid, so its
-                three words sit in the hero's own grid cells (see the CSS). */}
-            <h1 class="home-hero_heading">
-              {/* {" "} = real spaces in the HTML, so the text reads "Hartwell & Kessler" everywhere */}
-              <span class="home-hero_word is-hartwell" data-navbar-stop>Hartwell</span>{" "}
-              <span class="home-hero_word is-ampersand">&amp;</span>{" "}
-              <span class="home-hero_word is-kessler">Kessler</span>
-            </h1>
-            <p class="home-hero_subtext">Architecture and interiors studio designing calm, lasting homes</p>
+              {/* data-navbar-stop (custom attribute): the sticky navbar is pushed up by this
+                  text when they meet (see Navbar.astro). */}
+              {/* One h1 = "Hartwell & Kessler". It spans rows 1–2 and uses subgrid, so its
+                  three words sit in the hero's own grid cells (see the CSS). */}
+              <h1 class="home-hero_heading">
+                {/* {" "} = real spaces in the HTML, so the text reads "Hartwell & Kessler" everywhere */}
+                <span class="home-hero_word is-hartwell" data-navbar-stop>Hartwell</span>{" "}
+                <span class="home-hero_word is-ampersand">&amp;</span>{" "}
+                <span class="home-hero_word is-kessler">Kessler</span>
+              </h1>
+              <p class="home-hero_subtext">Architecture and interiors studio designing calm, lasting homes</p>
+            </div>
           </div>
         </div>
       </div>
