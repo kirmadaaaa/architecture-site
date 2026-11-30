@@ -61,7 +61,7 @@ CLAUDE.md · PROJECT-STATUS.md
 
 ## Open questions
 - Home hero ≤ 991px: the subtext moves below the grid, so column 1 is empty and collapses; the first vertical line then sits at the left edge. To refine.
-- Home hero image (column 4) gets narrow below ~1300px: ~320px wide at 1440, ~210 at 1280, ~80 at 1100, ~8 at 992 (hidden ≤ 991). Needs a decision.
+- Home hero image (column 4) is too narrow with the bigger hero font (7rem at 992px): ~320px wide at 1920, ~185 at 1440, ~95 at 1280, nothing below ~1250 (clipped, no overflow). Needs a decision.
 - Home hero image sits 1rem from the word boxes = ~0.13em + 1rem from the letters (≈34px at 1440). Optical correction possible.
 - Naming to fix when each page is built to the template (rule in CLAUDE.md):
   1. Most sections lack a `[name]_component` wrapper (home lists, Work, Journal, Category, all `section_project-*` / `section_journal-*`, Style Guide, placeholder pages).

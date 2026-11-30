@@ -216,6 +216,7 @@ const latestJournal = await getJournal(3);
     min-width: 0;
     margin: calc(-1 * var(--spacing-small)) 0 calc(var(--home-hero-row-2-bottom) - var(--spacing-small)) 3rem;
     contain: size;
+    overflow: hidden; /* when the column is narrower than the 3rem gap, nothing spills out */
     background-color: var(--background-primary);
   }
   /* Fills the space; a two-line caption makes the image shorter, never the figure taller */
