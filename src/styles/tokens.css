@@ -40,6 +40,7 @@
   --line-height-relaxed: 1.7;
 
   /* Letter spacing */
+  --letter-spacing-tightest: -0.06em;
   --letter-spacing-tighter: -0.04em;
   --letter-spacing-tight: -0.02em;
   --letter-spacing-normal: 0em;
@@ -125,6 +126,12 @@
   --font-size-small: 1rem;
   --font-size-caption: 0.875rem;              /* verify */
   --font-size-error-code: clamp(6rem, 26vw, 26rem); /* verify */
+
+  /* Typography › Roles (aliases of the scale above; follow its breakpoint values) */
+  --font-size-eyebrow: var(--font-size-small);
+  --font-size-section-heading: var(--font-size-h2);
+  --font-size-statement: var(--font-size-h3);
+  --font-size-stat: var(--font-size-h1);
 
   /* Typography › Optical */
   --glyph-overhang: 0.06em;

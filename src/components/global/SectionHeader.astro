@@ -1,0 +1,35 @@
+---
+// COMPONENT: SectionHeader — the small label row at the top of a home section,
+// e.g. "STUDIO ........ [01]".
+// Properties:
+//   label  – the section's name; rendered as its h2 (styled as an eyebrow)
+//   number – optional, e.g. "01"; shown as "[01]" on the right, decorative (hidden from
+//            screen readers)
+interface Props {
+  label: string;
+  number?: string;
+}
+const { label, number } = Astro.props;
+---
+
+<div class="section-header_component">
+  <h2 class="section-header_label text-style-eyebrow">{label}</h2>
+  {number && <span class="section-header_number text-style-eyebrow" aria-hidden="true">[{number}]</span>}
+</div>
+
+<style is:global>
+  .section-header_component {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--spacing-small);
+  }
+  /* The h2 tag styles (size, weight, spacing) are replaced by the eyebrow style */
+  .section-header_label {
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-normal);
+  }
+  .section-header_number {
+    color: var(--accent-primary);
+  }
+</style>

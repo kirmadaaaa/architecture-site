@@ -162,6 +162,12 @@ ol {
 
 /* Text style */
 .text-style-allcaps { text-transform: uppercase; letter-spacing: var(--letter-spacing-wide); }
+/* Eyebrow: small uppercase label (section labels, stat labels, small links) */
+.text-style-eyebrow {
+  font-size: var(--font-size-eyebrow);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
 
 /* Text align */
 .text-align-left   { text-align: left; }

@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 30 Nov 2026 — audit before tablet styling: build + all pages `--quick` checked, safe fixes made, open items listed below. Next: tablet styling._
+_Last updated: 30 Nov 2026 — home Studio section built (desktop; tablet to do): SectionHeader component, stats, scroll-revealed statement (GSAP ScrollTrigger), CSS ticker. New tokens: --letter-spacing-tightest, font-size roles (eyebrow, section-heading, statement, stat)._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -13,10 +13,10 @@ cms/          CMS data (*.json), pages/global.json (shared text), schema.json, C
 docs/         design-tokens.md (styling source of truth)
 public/       favicon, images/projects/<slug>/, images/journal/<slug>/ (CMS images only)
 src/
-  components/ global/ (Navbar, MobileMenu, IconArrow, Footer, PageHeader) · cms/ (cards, CollectionList, CmsImage, CategoryFilter)
+  components/ global/ (Navbar, MobileMenu, IconArrow, Footer, PageHeader, SectionHeader) · cms/ (cards, CollectionList, CmsImage, CategoryFilter)
   assets/     images/ (static images for pages, optimised by Astro; list: images.md)
   layouts/    BaseLayout.astro
-  lib/        cms.ts (sorting, filters, date/area formats) · global.ts (reads global.json)
+  lib/        cms.ts (sorting, filters, date/area formats) · global.ts (reads global.json) · gsap.ts (GSAP + ScrollTrigger, registered once)
   pages/      all pages + CMS templates
   styles/     tokens.css, client-first.css
 scripts/      visual-check/ (dev-only test tool)
@@ -30,7 +30,7 @@ CLAUDE.md · PROJECT-STATUS.md
 | Page | URL | State |
 |---|---|---|
 | Navbar (component, every page) | — | Done: desktop, real links, mobile menu + animation, sticky on the home page (slides up once "Hartwell" reaches it, back down above that point). Not yet: active page |
-| Home | `/` | Hero built (desktop + tablet; phones to refine). Featured projects + latest journal: structure only |
+| Home | `/` | Hero built (desktop + tablet; phones to refine). Studio section built (desktop; tablet to do). Featured projects + latest journal: structure only |
 | Work | `/projects` | Done (intro text placeholder) |
 | Projects template | `/projects/[slug]` | Done |
 | Categories template | `/categories/[slug]` | Done |
@@ -56,7 +56,7 @@ CLAUDE.md · PROJECT-STATUS.md
 - Static page text stays in page code. Moving it out needs the owner's OK and goes to `cms/pages/<page>.json` (shared text: `cms/pages/global.json`). No `cms/site.json`.
 - Studio name: Hartwell & Kessler. Navbar: no side padding (logo carries `--padding-global` left, `--spacing-medium` right), menu flush right; items 11rem wide × min 5rem tall, uppercase; Contact is marked `"accent": true` in global.json and has no border against the screen edge.
 - Token rule: colors, type, spacing, borders, radius, motion always use tokens; sizes used by one component only (e.g. nav item width) are set on its class. Ask when unsure.
-- Mobile menu = separate component (`MobileMenu.astro`) inside the navbar, same link list. Below 992px the desktop links are `display: none`; above it the mobile menu is. Close = the open timeline played in reverse. Strips overhang their left neighbour by 0.5rem (`clip-path`, component value) and park 0.5rem past the clip when hidden, so neither the ease-out tail nor sub-pixel rounding shows a line. MENU button: width set by its content (`navbar_item is-menu`), right padding `--padding-global`; MENU/CLOSE hand-off (`BUTTON_SWAP`): the leaving word slides up and fades out with `--ease-in-standard`, the button is empty 50ms, the arriving word slides in with `--ease-out-strong`; on close the curves follow the roles. Bottom block (`menu_bottom`: email + socials) is pushed down with `margin-top: auto` in the `menu_scroll` flex column, appears instantly with the numbers; short screens scroll. Stagger and overlap values (`STAGGER`, `OVERLAP`) sit at the top of its script; strips start 200ms before the button swap ends, content 150ms before the last strip lands (total 1210ms). Animation stays on the Web Animations API; GSAP to be reconsidered when scroll effects arrive.
+- Mobile menu = separate component (`MobileMenu.astro`) inside the navbar, same link list. Below 992px the desktop links are `display: none`; above it the mobile menu is. Close = the open timeline played in reverse. Strips overhang their left neighbour by 0.5rem (`clip-path`, component value) and park 0.5rem past the clip when hidden, so neither the ease-out tail nor sub-pixel rounding shows a line. MENU button: width set by its content (`navbar_item is-menu`), right padding `--padding-global`; MENU/CLOSE hand-off (`BUTTON_SWAP`): the leaving word slides up and fades out with `--ease-in-standard`, the button is empty 50ms, the arriving word slides in with `--ease-out-strong`; on close the curves follow the roles. Bottom block (`menu_bottom`: email + socials) is pushed down with `margin-top: auto` in the `menu_scroll` flex column, appears instantly with the numbers; short screens scroll. Stagger and overlap values (`STAGGER`, `OVERLAP`) sit at the top of its script; strips start 200ms before the button swap ends, content 150ms before the last strip lands (total 1210ms). The mobile menu stays on the Web Animations API; scroll-driven effects use GSAP + ScrollTrigger (`src/lib/gsap.ts`).
 - Nav items are `width: 11rem`; between 992px and ~1007px (Windows scrollbar) they shrink by 1–2px instead of overflowing.
 - Buttons: global `.button` (client-first.css) + combo classes (`is-secondary`, `is-small`, `is-text`, `is-icon`). `is-icon` = taller padding, uppercase, one line, trailing icon (`button-icon`). All buttons: hover/focus colour transition.
 - Testing rules (width × scale matrix) and the `check:visual` tool are in CLAUDE.md › Testing.

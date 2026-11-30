@@ -3,6 +3,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CollectionList from "../components/cms/CollectionList.astro";
 import IconArrow from "../components/global/IconArrow.astro";
+import SectionHeader from "../components/global/SectionHeader.astro";
 import { Image } from "astro:assets";
 // Static images: src/assets/images/ (list + alt texts: src/assets/images/images.md)
 import heroImage from "../assets/images/two-storey-house-timber-roof-glass-doors.jpg";
@@ -17,6 +18,17 @@ const categoryNames = await getCategoryNames();
 
 // Collection List: Journal, newest first, limit 3
 const latestJournal = await getJournal(3);
+
+// Studio section (static content, like the hero)
+const studioStats = [
+  { label: "Founded", value: "2012" },
+  { label: "Completed projects", value: "140+" },
+  { label: "Countries", value: "12" },
+  { label: "Awards & Publications", value: "24" },
+];
+const studioStatement =
+  "We design houses and their interiors as one continuous thought — from the first line drawn on site to the last handle on a cabinet door.";
+const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", "Furniture", "Landscape"];
 ---
 
 <BaseLayout title={globalText.site.name}>
@@ -81,6 +93,72 @@ const latestJournal = await getJournal(3);
       </div>
     </div>
   </header>
+
+  <!-- Studio: 3 columns (≈ 50 / 30 / 20%), 2 rows.
+       Row 1: intro | paragraph | link. Row 2: stats (2 × 2) | statement + ticker (cols 2–3). -->
+  <section class="section_home-studio">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-section-medium">
+          <div class="home-studio_component">
+            <div class="home-studio_intro">
+              <SectionHeader label="Studio" number="01" />
+              <p class="home-studio_intro-text">Architecture and interiors, designed as one.</p>
+            </div>
+            <div class="home-studio_about">
+              <p class="home-studio_paragraph">
+                Founded in 2012, the studio works on private houses and renovations worldwide, with
+                architects and interior designers under one roof.
+              </p>
+            </div>
+            <div class="home-studio_link-cell">
+              <a href="/studio" class="home-studio_link text-style-eyebrow">
+                <span>About the studio</span>
+                <IconArrow class="home-studio_link-icon icon-1x1-small" />
+              </a>
+            </div>
+
+            {/* Stats: a description list (label = dt, number = dd) */}
+            <dl class="home-studio_stats">
+              {
+                studioStats.map((stat) => (
+                  <div class="home-studio_stat">
+                    <dt class="home-studio_stat-label text-style-eyebrow">{stat.label}</dt>
+                    <dd class="home-studio_stat-value">{stat.value}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+
+            <div class="home-studio_statement-cell">
+              <div class="home-studio_statement-wrapper">
+                {/* One span per word for the scroll reveal; real spaces between them, so the
+                    sentence reads normally (screen readers, search engines, copy-paste) */}
+                <p class="home-studio_statement">
+                  {studioStatement.split(" ").map((word, i) => (
+                    <>{i > 0 && " "}<span class="home-studio_word">{word}</span></>
+                  ))}
+                </p>
+              </div>
+              {/* Ticker: the list twice in one track, which moves by exactly one list width
+                  and starts over (seamless). The copy is hidden from screen readers. */}
+              <div class="home-studio_ticker">
+                <div class="home-studio_ticker-track">
+                  {[false, true].map((isCopy) => (
+                    <ul class="home-studio_ticker-list" role="list" aria-hidden={isCopy ? "true" : undefined}>
+                      {studioTicker.map((item) => (
+                        <li class="home-studio_ticker-item text-style-eyebrow">{item}</li>
+                      ))}
+                    </ul>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="section_home-projects">
     <div class="padding-global">
@@ -193,7 +271,7 @@ const latestJournal = await getJournal(3);
     font-size: var(--font-size-hero);
     font-weight: var(--font-weight-extra-bold); /* 800 = the font's heaviest weight */
     line-height: var(--line-height-solid);
-    letter-spacing: -0.06em; /* hero only, tighter than any token (--letter-spacing-tighter = -0.04em) */
+    letter-spacing: var(--letter-spacing-tightest);
   }
   /* Invisible ruler that sets column 1's width: the text of data-column-sizer ("Hartw")
      in the hero type, shifted left like "Hartwell". Column 1 therefore ends exactly where
@@ -331,4 +409,196 @@ const latestJournal = await getJournal(3);
       aspect-ratio: 5 / 4;
     }
   }
+  /* ---- Home studio ----
+     Tune here: one full ticker loop (seconds). */
+  .home-studio_component {
+    --home-studio-ticker-duration: 40s;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 2fr);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
+  }
+
+  /* Row 1: intro | paragraph | link. Lines between columns are left borders. */
+  .home-studio_intro,
+  .home-studio_about,
+  .home-studio_link-cell {
+    padding-top: var(--spacing-xlarge);
+    padding-bottom: var(--spacing-xlarge);
+  }
+  .home-studio_intro {
+    padding-right: var(--spacing-large);
+  }
+  .home-studio_about,
+  .home-studio_link-cell {
+    padding-left: var(--spacing-large);
+    border-left: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .home-studio_about {
+    padding-right: var(--spacing-large);
+  }
+  .home-studio_intro-text {
+    margin-top: var(--spacing-xlarge);
+    font-size: var(--font-size-section-heading);
+    font-weight: var(--font-weight-extra-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tightest);
+  }
+  .home-studio_paragraph {
+    font-size: var(--font-size-body-large);
+  }
+
+  /* "About the studio →": permanent underline in the text colour. Hover/focus: text and
+     underline turn accent; the arrow slides right. */
+  .home-studio_link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-small);
+    padding-bottom: var(--spacing-xxsmall);
+    border-bottom: var(--border-width-thick) solid currentColor;
+    color: var(--text-primary);
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+  .home-studio_link-icon {
+    flex: none;
+    transition: transform var(--duration-medium) var(--ease-out-strong);
+  }
+  .home-studio_link:hover,
+  .home-studio_link:focus-visible {
+    color: var(--accent-primary);
+  }
+  .home-studio_link:hover .home-studio_link-icon,
+  .home-studio_link:focus-visible .home-studio_link-icon {
+    transform: translateX(var(--spacing-tiny));
+  }
+
+  /* Row 2, column 1: stats, 2 × 2. Solid lines between cells; dashed line under each label. */
+  .home-studio_stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .home-studio_stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .home-studio_stat:nth-child(even) {
+    border-left: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .home-studio_stat:nth-child(n + 3) {
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .home-studio_stat-label {
+    padding: var(--spacing-medium);
+    border-bottom: var(--border-width-hairline) dashed var(--border-primary);
+  }
+  .home-studio_stat-value {
+    margin: 0;
+    padding: var(--spacing-xxlarge) var(--spacing-medium) var(--spacing-large);
+    font-size: var(--font-size-stat);
+    font-weight: var(--font-weight-extra-bold);
+    line-height: var(--line-height-solid);
+    letter-spacing: var(--letter-spacing-tightest);
+  }
+
+  /* Row 2, columns 2–3: statement (vertically centred) with the ticker along the bottom */
+  .home-studio_statement-cell {
+    grid-column: 2 / -1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+    border-left: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .home-studio_statement-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-xlarge) var(--spacing-large);
+  }
+  .home-studio_statement {
+    font-size: var(--font-size-statement);
+    font-weight: var(--font-weight-extra-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tightest);
+  }
+
+  .home-studio_ticker {
+    overflow: hidden;
+    padding-top: var(--spacing-medium);
+    padding-bottom: var(--spacing-medium);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .home-studio_ticker-track {
+    display: flex;
+    width: max-content;
+    animation: home-studio-ticker var(--home-studio-ticker-duration) linear infinite;
+  }
+  /* Each list ends with the same gap that sits between items, so the loop has no seam */
+  .home-studio_ticker-list {
+    display: flex;
+    gap: var(--spacing-large);
+    margin: 0;
+    padding: 0 var(--spacing-large) 0 0;
+    list-style: none;
+  }
+  .home-studio_ticker-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-small);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .home-studio_ticker-item::before {
+    content: "";
+    flex: none;
+    width: var(--spacing-xxsmall);
+    height: var(--spacing-xxsmall);
+    background-color: var(--accent-primary);
+  }
+  @keyframes home-studio-ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-studio_ticker-track {
+      animation: none;
+    }
+    .home-studio_link-icon {
+      transition: none;
+    }
+  }
 </style>
+
+<script>
+  // Studio statement: word-by-word reveal, scrubbed by scroll (GSAP ScrollTrigger).
+  // Each word goes from 0.2 to full opacity in reading order while the statement moves from
+  // 85% of the screen height up to 30% (measured at its top edge); scrolling back reverses it.
+  // Reduced motion: no animation, all words stay at full opacity.
+  import { gsap } from "../lib/gsap";
+
+  const statement = document.querySelector(".home-studio_statement");
+  if (statement) {
+    const words = statement.querySelectorAll(".home-studio_word");
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(
+        words,
+        { opacity: 0.2 },
+        {
+          opacity: 1,
+          ease: "none",
+          stagger: 0.3, // each word starts a little after the previous one
+          scrollTrigger: {
+            trigger: statement,
+            start: "top 85%", // statement's top enters the lower part of the screen
+            end: "top 30%", // fully revealed when its top reaches 30% of the screen
+            scrub: true,
+          },
+        },
+      );
+    });
+  }
+</script>

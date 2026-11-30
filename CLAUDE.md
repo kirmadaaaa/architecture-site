@@ -82,6 +82,7 @@ Template pages, Variables, combo classes).
 | `text-size-large` / `regular` / `small` / `caption` | `--font-size-body-large` / `-body` / `-small` / `-caption` |
 | `text-weight-xlight … xbold` | `--font-weight-extra-light … --font-weight-extra-bold` |
 | `text-color-primary` / `muted` / `accent` | `--text-primary` / `--text-muted` / `--accent-primary` |
+| `text-style-eyebrow` | `--font-size-eyebrow` + uppercase + `--letter-spacing-wide` |
 | `theme-inverse` (class on a section) | flips all Theme tokens |
 
 ## Map
@@ -91,7 +92,7 @@ Template pages, Variables, combo classes).
 | Fonts | `@fontsource-variable/bricolage-grotesque` (imported in `BaseLayout.astro`) |
 | Global classes / utilities | `src/styles/client-first.css` |
 | Components | `src/components/global/`, `src/components/cms/` |
-| Interactions (IX2 timelines) | `<script>` in the component, e.g. `MobileMenu.astro` |
+| Interactions (IX2 timelines) | `<script>` in the component, e.g. `MobileMenu.astro`. Scroll-driven ones use GSAP + ScrollTrigger from `src/lib/gsap.ts` (registered once) |
 | Shared text (studio name, nav, footer) | `cms/pages/global.json`, read by `src/lib/global.ts` |
 | CMS fields (source of truth) | `cms/schema.json` |
 | CMS items | `cms/<collection>.json` + images in `public/images/<collection>/<slug>/` |

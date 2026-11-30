@@ -93,6 +93,7 @@ Bricolage Grotesque only supports 200–800, so 100 and 900 are removed.
 ### Letter spacing
 | Variable | CSS | Value |
 |---|---|---|
+| tightest | `--letter-spacing-tightest` | -0.06em |
 | tighter | `--letter-spacing-tighter` | -0.04em |
 | tight | `--letter-spacing-tight` | -0.02em |
 | normal | `--letter-spacing-normal` | 0em |
@@ -157,6 +158,16 @@ Inverse mode = class `theme-inverse` on a section. Contrast note: `accent-primar
 | small | `--font-size-small` | 1rem | — | — | — |
 | caption | `--font-size-caption` | 0.875rem* | — | — | — |
 | error-code | `--font-size-error-code` | clamp(6rem, 26vw, 26rem)* | — | — | — |
+
+### Font size roles (aliases)
+Named by what they're for. Each points at a size from the scale above, so it follows that size's breakpoint values; change the alias to restyle every use at once.
+
+| Variable | CSS | Value |
+|---|---|---|
+| eyebrow | `--font-size-eyebrow` | `var(--font-size-small)` (small uppercase labels: section labels, stat labels, ticker) |
+| section-heading | `--font-size-section-heading` | `var(--font-size-h2)` |
+| statement | `--font-size-statement` | `var(--font-size-h3)` |
+| stat | `--font-size-stat` | `var(--font-size-h1)` (big numbers) |
 
 \* Base value was hidden in the Webflow screenshot; inferred. **Verify.**
 
@@ -290,6 +301,7 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
   --line-height-relaxed: 1.7;
 
   /* Letter spacing */
+  --letter-spacing-tightest: -0.06em;
   --letter-spacing-tighter: -0.04em;
   --letter-spacing-tight: -0.02em;
   --letter-spacing-normal: 0em;
@@ -375,6 +387,12 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
   --font-size-small: 1rem;
   --font-size-caption: 0.875rem;              /* verify */
   --font-size-error-code: clamp(6rem, 26vw, 26rem); /* verify */
+
+  /* Typography › Roles (aliases of the scale above; follow its breakpoint values) */
+  --font-size-eyebrow: var(--font-size-small);
+  --font-size-section-heading: var(--font-size-h2);
+  --font-size-statement: var(--font-size-h3);
+  --font-size-stat: var(--font-size-h1);
 
   /* Typography › Optical */
   --glyph-overhang: 0.06em;
