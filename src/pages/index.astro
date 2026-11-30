@@ -5,7 +5,7 @@ import CollectionList from "../components/cms/CollectionList.astro";
 import IconArrow from "../components/global/IconArrow.astro";
 import { Image } from "astro:assets";
 // Static images: src/assets/images/ (list + alt texts: src/assets/images/images.md)
-import heroImage from "../assets/images/home-hero-placeholder.svg";
+import heroImage from "../assets/images/two-storey-house-timber-roof-glass-doors.jpg";
 import ProjectCard from "../components/cms/ProjectCard.astro";
 import JournalCard from "../components/cms/JournalCard.astro";
 import { getFeaturedProjects, getJournal, getCategoryNames } from "../lib/cms";
@@ -51,7 +51,14 @@ const latestJournal = await getJournal(3);
               {/* Image beside the name: column 4, rows 1–2. Comes after the lines in the HTML,
                   so it paints above them. */}
               <figure class="home-hero_figure">
-                <Image src={heroImage} alt="Placeholder: hero image" class="home-hero_image" loading="eager" />
+                <Image
+                  src={heroImage}
+                  alt="A two-storey house with deep timber roof overhangs, floor-to-ceiling glass doors opening onto a lawn, and a stone-clad wall beside a path of stepping stones."
+                  widths={[400, 800, 1200]}
+                  sizes="(min-width: 992px) 25vw, 1px"
+                  class="home-hero_image"
+                  loading="eager"
+                />
                 <figcaption class="home-hero_caption">Project name, Location</figcaption>
               </figure>
 
