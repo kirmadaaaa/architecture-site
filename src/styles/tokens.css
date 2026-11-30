@@ -110,7 +110,7 @@
 
   /* Typography › Font size */
   --font-size-display: 9rem;
-  --font-size-hero: clamp(2.75rem, 11vw + 0.2rem, 12rem);
+  --font-size-hero: clamp(2.75rem, 11vw - 1.3rem, 10.5rem);
   --font-size-page-title: clamp(3.5rem, 11.25vw + 1.125rem, 16rem);
   --footer-wordmark-ratio: 0.142;
   --font-size-footer-wordmark: calc(var(--footer-wordmark-ratio) * (100vw - 2 * var(--padding-global)));
