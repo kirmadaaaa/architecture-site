@@ -55,15 +55,19 @@ Template pages, Variables, combo classes).
 - **`assets-inbox/`** (project root, git-ignored) is where the owner drops new images.
   "Process the inbox" means, for each image:
   1. Look at it.
-  2. Name it lowercase-kebab-case and descriptive (`stone-house-living-room-dusk.jpg`):
-     no spaces, no camera names (IMG_1234, DSC…).
-  3. Write alt text: one sentence describing what's actually in it for someone who can't see
+  2. Write alt text: one sentence describing what's actually in it for someone who can't see
      it, without "image of" / "photo of".
+  3. Name the file from the alt text: its first 6–8 meaningful words, lowercase-kebab-case,
+     without filler words ("a", "the", "with", "and"…), e.g.
+     `two-storey-house-timber-roof-glass-doors.jpg`. Add `-01`, `-02` if two names would be the
+     same. No spaces, no camera or stock-site names (IMG_1234, DSC…, pexels-…). Keep names short:
+     Windows paths are limited to 260 characters and the build adds folders and a hash.
   4. If it's wider than 3000px, scale it down to 3000px wide (sharp, installed with Astro).
      Astro makes the smaller sizes.
   5. **Show the owner the table rows (name, alt, description, size) and wait for corrections**
      before finalising.
   6. Move it to `src/assets/images/`, remove it from the inbox, add it to `images.md`.
+  Images dropped straight into `src/assets/images/` with raw names get the same treatment.
 
 ## Utility class → token map
 | Utility | Token |

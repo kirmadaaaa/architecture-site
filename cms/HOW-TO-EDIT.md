@@ -128,8 +128,8 @@ Images used directly on pages (home hero, studio, services, about) are not CMS i
 
 1. Drop the files into the `assets-inbox/` folder in the project root. Any names are fine (`IMG_4821.jpg` is OK). This folder is never uploaded to GitHub.
 2. Ask Claude to **"process the inbox"**. For each image, Claude:
-   - gives it a clear name (e.g. `stone-house-living-room-dusk.jpg`),
    - writes the alt text (a one-sentence description for people who can't see it),
+   - names the file after the first 6–8 key words of that description (e.g. `two-storey-house-timber-roof-glass-doors.jpg`),
    - shrinks it to 3000px wide if it's bigger (the site makes the smaller sizes itself).
 3. Claude shows you a table of the new names and alt texts. Correct anything that's wrong.
 4. Claude then moves the images into `src/assets/images/`, empties the inbox and updates `images.md`.
