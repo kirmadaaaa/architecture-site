@@ -298,6 +298,17 @@ ol {
 }
 .button-icon {
   flex: none;
+  transition: transform var(--duration-medium) var(--ease-out-strong);
+}
+/* Arrow slides 10px right on hover/focus (same as the "About the studio" link; no token) */
+.button:hover .button-icon,
+.button:focus-visible .button-icon {
+  transform: translateX(0.625rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .button-icon {
+    transition: none;
+  }
 }
 .button-group {
   display: flex;
