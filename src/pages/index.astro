@@ -24,7 +24,9 @@ const latestJournal = await getJournal(3);
       <div class="padding-top padding-xxlarge">
         <div class="padding-bottom padding-section">
           <div class="container-large">
-            <div class="home-hero_component">
+            {/* data-column-sizer: column 1 is exactly as wide as this text in the hero font,
+                so the first vertical line falls between the "w" and "e" of "Hartwell" */}
+            <div class="home-hero_component" data-column-sizer="Hartw">
               {/* Grid lines, drawn as borders on three decorative boxes placed in the grid */}
               <div class="home-hero_line is-row-2" aria-hidden="true"></div>
               <div class="home-hero_line is-row-3" aria-hidden="true"></div>
@@ -157,12 +159,29 @@ const latestJournal = await getJournal(3);
     display: grid;
     grid-template-columns: subgrid;
     grid-template-rows: subgrid;
+    /* Heavier than the font's 800: a thin outline in the text colour thickens every letter */
+    -webkit-text-stroke: 0.02em currentColor;
+  }
+  /* Hero type, shared by the h1 and the column-1 ruler below */
+  .home-hero_heading,
+  .home-hero_component::before {
     font-size: var(--font-size-hero);
     font-weight: var(--font-weight-extra-bold); /* 800 = the font's heaviest weight */
     line-height: var(--line-height-solid);
     letter-spacing: -0.06em; /* hero only, tighter than any token (--letter-spacing-tighter = -0.04em) */
-    /* Heavier than the font's 800: a thin outline in the text colour thickens every letter */
-    -webkit-text-stroke: 0.02em currentColor;
+  }
+  /* Invisible ruler that sets column 1's width: the text of data-column-sizer ("Hartw")
+     in the hero type, shifted left like "Hartwell". Column 1 therefore ends exactly where
+     the "e" starts. Zero height, in the fixed-height row 3, so it adds no height. */
+  .home-hero_component::before {
+    content: attr(data-column-sizer);
+    grid-column: 1;
+    grid-row: 3;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    white-space: nowrap;
+    margin-left: calc(-1 * var(--glyph-overhang));
   }
   .home-hero_word.is-hartwell {
     grid-column: 1 / -1;
@@ -192,12 +211,13 @@ const latestJournal = await getJournal(3);
   }
 
   /* Subtext: in the hero grid (row 2, column 1), not inside the h1; sits at the row's bottom */
+  /* contain: inline-size = the subtext doesn't widen column 1; it takes the column's width */
   .home-hero_subtext {
     grid-column: 1;
     grid-row: 2;
     align-self: end;
-    max-width: 25rem;
-    padding-right: var(--spacing-large);
+    contain: inline-size;
+    padding-right: var(--spacing-small);
     color: var(--text-primary);
     font-size: var(--font-size-body);
   }
@@ -237,10 +257,15 @@ const latestJournal = await getJournal(3);
     .home-hero_figure {
       display: none;
     }
+    /* No ruler: column 1 is empty here, the subtext sits below the grid */
+    .home-hero_component::before {
+      display: none;
+    }
     .home-hero_subtext {
       grid-column: 1 / -1;
       grid-row: 4;
       align-self: start;
+      max-width: 25rem;
       padding-top: var(--spacing-large);
       padding-right: 0;
       padding-bottom: 0;
