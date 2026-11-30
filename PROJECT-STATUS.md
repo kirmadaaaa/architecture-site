@@ -30,7 +30,7 @@ CLAUDE.md · PROJECT-STATUS.md
 | Page | URL | State |
 |---|---|---|
 | Navbar (component, every page) | — | Done: desktop, real links, mobile menu + animation, sticky on the home page (slides up once "Hartwell" reaches it, back down above that point). Not yet: active page |
-| Home | `/` | Hero built with placeholder image (desktop; tablet/mobile basic, to refine). Featured projects + latest journal: structure only |
+| Home | `/` | Hero built (desktop + tablet; phones to refine). Featured projects + latest journal: structure only |
 | Work | `/projects` | Done (intro text placeholder) |
 | Projects template | `/projects/[slug]` | Done |
 | Categories template | `/categories/[slug]` | Done |
@@ -63,7 +63,7 @@ CLAUDE.md · PROJECT-STATUS.md
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions
-- Home hero ≤ 991px: the subtext moves below the grid, so column 1 is empty and collapses; the first vertical line then sits at the left edge. To refine.
+- Home hero on phones (below ~420px): "Hartw" + "&" + "Kessler" don't fit, so column 1 shrinks (line no longer between w and e), "Kessler" touches the right edge, "Available worldwide" wraps beside the button. Needs a phone design.
 - Home hero image width: ~360px at 1920, ~305 at 1440, ~215 at 1100, ~185 at 992 (hidden ≤ 991). Column 1 = width of "Hartw" (line between w and e), set by `data-column-sizer`.
 - Home hero image sits 1rem from the word boxes = ~0.13em + 1rem from the letters (≈34px at 1440). Optical correction possible.
 - Naming to fix when each page is built to the template (rule in CLAUDE.md):

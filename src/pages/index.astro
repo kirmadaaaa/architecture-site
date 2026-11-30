@@ -54,8 +54,8 @@ const latestJournal = await getJournal(3);
                 <Image
                   src={heroImage}
                   alt="A two-storey house with deep timber roof overhangs, floor-to-ceiling glass doors opening onto a lawn, and a stone-clad wall beside a path of stepping stones."
-                  widths={[400, 800, 1200]}
-                  sizes="(min-width: 992px) 25vw, 1px"
+                  widths={[400, 800, 1200, 1600, 2000]}
+                  sizes="(min-width: 992px) 25vw, 100vw"
                   class="home-hero_image"
                   loading="eager"
                 />
@@ -304,28 +304,11 @@ const latestJournal = await getJournal(3);
     text-align: right;
   }
 
-  /* Tablet and below (basic version): the subtext moves below the grid, no image yet */
+  /* ---- Tablet and below (≤ 991px, the MENU-button view) ----
+     The grid and its lines stay exactly as on desktop (column 1 keeps its "Hartw" width).
+     Below the grid: the subtext, then the image (full width, height = 4/5 of the width).
+     The desktop figure styles (grid placement, negative margins, contain) are overridden. */
   @media (max-width: 991px) {
-    /* Column 1 is empty here, so the "&" column sits at the left edge and a centred
-       button would stick out past the screen: centre it in the whole row instead */
-    .home-hero_button-cell {
-      grid-column: 1 / -1;
-    }
-    /* No room beside the centred button on small screens: below the subtext instead */
-    .home-hero_availability {
-      grid-column: 1 / -1;
-      grid-row: 5;
-      justify-self: start;
-      padding-top: var(--spacing-small);
-      text-align: left;
-    }
-    .home-hero_figure {
-      display: none;
-    }
-    /* No ruler: column 1 is empty here, the subtext sits below the grid */
-    .home-hero_component::before {
-      display: none;
-    }
     .home-hero_subtext {
       grid-column: 1 / -1;
       grid-row: 4;
@@ -334,6 +317,18 @@ const latestJournal = await getJournal(3);
       padding-top: var(--spacing-large);
       padding-right: 0;
       padding-bottom: 0;
+    }
+    .home-hero_figure {
+      grid-column: 1 / -1;
+      grid-row: 5;
+      margin: var(--spacing-large) 0 0;
+      contain: none;
+      overflow: visible;
+    }
+    .home-hero_image {
+      flex: none;
+      height: auto;
+      aspect-ratio: 5 / 4;
     }
   }
 </style>
