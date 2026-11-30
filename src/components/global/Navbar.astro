@@ -62,7 +62,9 @@ const { site, navigation } = globalText;
       ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
       const m = ctx.measureText(stop.textContent ?? "");
       const halfLeading = (parseFloat(cs.lineHeight) - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2;
-      inkOffset = halfLeading + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;
+      // A text stroke (outline) adds half its width outside each letter
+      const stroke = parseFloat(cs.getPropertyValue("-webkit-text-stroke-width")) || 0;
+      inkOffset = halfLeading + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent - stroke / 2;
     };
     const update = () => {
       const height = nav.offsetHeight;
