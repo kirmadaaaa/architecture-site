@@ -41,8 +41,8 @@ Template pages, Variables, combo classes).
 | `padding-global` | `--padding-global` |
 | `container-large` | `--container-large` |
 | `padding-section-large` / `-medium` / `-small` | `--padding-section-large` / `--spacing-xxlarge` / `--spacing-xlarge` |
-| `margin-` / `padding-` / `spacer-` + `tiny … xxlarge` | `--spacing-tiny … --spacing-xxlarge` |
-| `margin-section` / `padding-section` / `spacer-section` | `--padding-section-large` |
+| `margin-` / `padding-` + `tiny … xxlarge` | `--spacing-tiny … --spacing-xxlarge` |
+| `margin-section` / `padding-section` | `--padding-section-large` |
 | `max-width-text` / `max-width-text-narrow` | `--max-width-text` / `--max-width-text-narrow` |
 | `heading-style-display`, `heading-style-h1…h6` | `--font-size-display`, `--font-size-h1…h6` |
 | `text-size-large` / `regular` / `small` / `caption` | `--font-size-body-large` / `-body` / `-small` / `-caption` |

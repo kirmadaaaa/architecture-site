@@ -1,6 +1,6 @@
 # How to edit the CMS
 
-All projects, journal entries and categories live in three files in this `cms/` folder, and text shared by every page (studio name, navigation, footer) lives in `cms/pages/global.json`. You never need to touch the page code to add, change or remove them. Think of each file as a Webflow CMS Collection, and each `{ ... }` block in it as one Collection Item.
+All projects, journal entries and categories live in three files in this `cms/` folder, and text shared by every page (studio name, navigation, contact email and socials, footer) lives in `cms/pages/global.json`. You never need to touch the page code to add, change or remove them. Think of each file as a Webflow CMS Collection, and each `{ ... }` block in it as one Collection Item.
 
 | Collection | File | Images go in |
 |---|---|---|
