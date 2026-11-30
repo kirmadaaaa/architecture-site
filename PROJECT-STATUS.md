@@ -5,7 +5,7 @@ _Last updated: 30 Nov 2026 — clean-up pass done (23 unused utilities removed, 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
 `npm install` once, then `npm run dev` → http://localhost:4321 (live reload). `npm run build` → `dist/`.
-`npm run check:visual` (dev server running) → the approved width × scale matrix (CLAUDE.md › Testing; full run on request only); `-- --page projects` / `-- --component mobile-menu` / `-- --quick` for less. Results in `screenshots/visual-check/`.
+`npm run check:visual` (dev server running) → the approved width × scale matrix (CLAUDE.md › Testing; runs only when the owner asks); `-- --page projects` / `-- --component mobile-menu` / `-- --quick` for less. Results in `screenshots/visual-check/`.
 
 ## Folder structure
 ```

@@ -73,7 +73,7 @@ Template pages, Variables, combo classes).
 | Static pages | `src/pages/*.astro` (Work page = `src/pages/projects/index.astro`, URL `/projects`) |
 
 ## Testing
-- Check every visual change across this matrix before reporting it done. **Only these
+- The test matrix. **Only these
   combinations**; don't add widths or scales without asking the owner. No real device is 1920 @ 3.
 
   | Width | Scales | Real devices it represents |
@@ -86,10 +86,12 @@ Template pages, Variables, combo classes).
   | 1440 | 1, 1.25, 1.5, 2 | larger laptops, desktop monitors |
   | 1920 | 1, 1.25, 1.5, 2 | Full HD and 4K desktop monitors (4K = 1920 @ 2) |
 
-  Not every combination every time: always cover the widths the change affects, at scale
-  1, 1.5 and 2 where the table has them (`--quick`). Run the full matrix for animations and
-  anything involving thin lines, borders, strips or clipping. The owner runs full-matrix
-  checks on request (with other apps closed): don't start one unasked.
+  **Run `check:visual` only when the owner asks** (`--quick` or full matrix); it takes minutes
+  (mobile menu `--quick` ≈ 2 min, full run ≈ 15 min). By default, verify a change with a fast
+  spot check instead (a screenshot or measurement at one or two settings, seconds), and say
+  in the report that the matrix wasn't run. Suggest a run when a change is risky: animations
+  and anything involving thin lines, borders, strips or clipping (full matrix), or a layout
+  change across breakpoints (`--quick`).
 - Build so results don't depend on exact pixels: overlap shapes that must read as one surface,
   don't park hidden elements exactly on a clip edge, prefer rem and tokens over fixed pixel layouts.
 - When a bug only appears at certain widths or scales, tell the owner which ones, so they
