@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 30 Nov 2026 — clean-up pass done (23 unused utilities removed, docs fixed); MENU button renamed to the combo class `navbar_link is-menu`; remaining naming issues tracked below. Next: hero section._
+_Last updated: 30 Nov 2026 — home hero built (3 × 3 grid, one h1 via subgrid, new `--font-size-hero`); tablet/mobile is a basic version. Home `--quick` check: 36/36 passed._link is-menu`; remaining naming issues tracked below. Next: hero section._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -28,7 +28,7 @@ CLAUDE.md · PROJECT-STATUS.md
 | Page | URL | State |
 |---|---|---|
 | Navbar (component, every page) | — | Done: desktop, real links, mobile menu + animation. Not yet: sticky, active page |
-| Home | `/` | Placeholder hero text; featured projects + latest journal done |
+| Home | `/` | Hero built (desktop; tablet/mobile basic, to refine; image beside "Kessler" to come). Featured projects + latest journal: structure only |
 | Work | `/projects` | Done (intro text placeholder) |
 | Projects template | `/projects/[slug]` | Done |
 | Categories template | `/categories/[slug]` | Done |
@@ -42,7 +42,7 @@ CLAUDE.md · PROJECT-STATUS.md
 ## Content
 - **CMS:** `cms/projects.json` (6), `cms/journal.json` (3), `cms/categories.json` (3). Pages only read from here.
 - **Shared text:** `cms/pages/global.json` (studio name, navigation, contact email + socials, footer headings and links). Social links are `#` placeholders.
-- **Placeholder:** all images (SVGs), logo ("H&K" text placeholder), home hero, page intros, all static page text.
+- **Placeholder:** all images (SVGs), logo ("H&K" text placeholder), page intros, all static page text. Home hero text lives in `src/pages/index.astro`.
 
 ## Decisions
 - Webflow-style structure: tokens as CSS variables; component styles in each file as global classes.
@@ -60,6 +60,8 @@ CLAUDE.md · PROJECT-STATUS.md
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions
+- Home hero ≤ 991px: the subtext moves below the grid, so column 1 is empty and collapses; the first vertical line then sits at the left edge. To refine.
+- Home hero at 992px: "Kessler" nearly fills column 3 (free space grows with width, ~420px at 1440px). Matters once the image goes there.
 - Naming to fix when each page is built to the template (rule in CLAUDE.md):
   1. Most sections lack a `[name]_component` wrapper (home lists, Work, Journal, Category, all `section_project-*` / `section_journal-*`, Style Guide, placeholder pages).
   2. `home_section-header`: `home_` prefix, but the sections are `home-projects_` / `home-journal_`.
@@ -68,7 +70,7 @@ CLAUDE.md · PROJECT-STATUS.md
   5. `collection-list` / `collection-empty` look like global utilities but are component styles.
 - Where the template uses the Outline style (`.text-style-outline`) — paused.
 - Template layout for each page (home sections, Studio, Services, Contact form?).
-- Verify `--font-size-caption` and `--font-size-error-code`; check the hero size on tablet.
+- Verify `--font-size-caption` and `--font-size-error-code`.
 - Build sometimes fails with "out of memory": the PC has ~6 GB RAM and runs near full. Close apps or restart if it happens.
 - Footer wordmark is sized for a short word; "Hartwell & Kessler" is too long and gets cut off. What does the template's footer wordmark show?
 - Real copy. Hosting (Netlify / Vercel) not set up. Interactions: navbar hover and the mobile menu are done; none elsewhere yet.
