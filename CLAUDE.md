@@ -33,8 +33,10 @@ Template pages, Variables, combo classes).
 - Breakpoints (Webflow modes), desktop-first: 991px / 767px / 479px.
 - Component CSS lives in the component file as `<style is:global>` so classes stay
   global like in Webflow (no Astro scoped styles).
-- Interactions/animations only when the owner asks for them (so far: navbar hover, mobile menu).
-  Use the motion tokens; animate only `transform` and `opacity`; respect `prefers-reduced-motion`.
+- Interactions/animations only when the owner asks for them (so far: navbar hover, mobile menu,
+  sticky navbar pushed up by the home hero). Use the motion tokens; animate only `transform` and
+  `opacity`; respect `prefers-reduced-motion`. Exception (owner informed): the sticky navbar moves
+  with `top`, because a transform would break the mobile menu's fixed panel inside it.
 - Keep `PROJECT-STATUS.md` (project root) updated after every step: pages and their state,
   where content lives, decisions, open questions. Keep it to about one screen.
 - The design replicates a Webflow template the owner has. Ask the owner for

@@ -27,7 +27,7 @@ CLAUDE.md · PROJECT-STATUS.md
 
 | Page | URL | State |
 |---|---|---|
-| Navbar (component, every page) | — | Done: desktop, real links, mobile menu + animation. Not yet: sticky, active page |
+| Navbar (component, every page) | — | Done: desktop, real links, mobile menu + animation, sticky on the home page (pushed up by "Hartwell"). Not yet: active page |
 | Home | `/` | Hero built (desktop; tablet/mobile basic, to refine; image beside "Kessler" to come). Featured projects + latest journal: structure only |
 | Work | `/projects` | Done (intro text placeholder) |
 | Projects template | `/projects/[slug]` | Done |

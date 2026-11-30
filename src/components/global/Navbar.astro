@@ -6,7 +6,12 @@
 // Below 992px the desktop links are hidden (display: none) and MobileMenu takes over.
 // Both read the same link list, so links are defined once, in global.json.
 //
-// Not built yet (later steps): sticky/scroll behaviour, active-page state.
+// Sticky (only on pages with a data-navbar-stop element, e.g. the home hero's "Hartwell"):
+// the navbar stays at the top of the screen, above the page, until the top of that text
+// reaches its bottom edge; from there the text pushes it up and out with the scroll.
+// Pages without the attribute keep a normal, non-sticky navbar.
+//
+// Not built yet (later steps): active-page state.
 import { globalText } from "../../lib/global";
 import IconArrow from "./IconArrow.astro";
 import MobileMenu from "./MobileMenu.astro";
@@ -37,6 +42,49 @@ const { site, navigation } = globalText;
   </div>
 </nav>
 
+<script>
+  // Sticky navbar that gets pushed up by a page element (custom attribute data-navbar-stop).
+  // It moves with `top`, not `transform`: a transform here would make the mobile menu
+  // panel (position: fixed, inside the navbar) position itself against the navbar
+  // instead of the screen.
+  const nav = document.querySelector<HTMLElement>(".navbar_component")!;
+  const stop = document.querySelector<HTMLElement>("[data-navbar-stop]");
+
+  if (stop) {
+    nav.classList.add("is-sticky");
+    // Distance from the element's box top to the top of its letters (the tallest glyph).
+    // Large type with tight line-height has space above the letters; the navbar should
+    // meet the letters themselves, not the box.
+    let inkOffset = 0;
+    const measureInk = () => {
+      const cs = getComputedStyle(stop);
+      const ctx = document.createElement("canvas").getContext("2d")!;
+      ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const m = ctx.measureText(stop.textContent ?? "");
+      const halfLeading = (parseFloat(cs.lineHeight) - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2;
+      inkOffset = halfLeading + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent;
+    };
+    const update = () => {
+      const height = nav.offsetHeight;
+      const inkTop = stop.getBoundingClientRect().top + inkOffset;
+      // 0 while the text is below the navbar; negative (pushed up) once it reaches it
+      const offset = Math.max(-height, Math.min(0, inkTop - height));
+      nav.style.setProperty("--navbar-offset", `${offset}px`);
+    };
+    measureInk();
+    update();
+    document.fonts.ready.then(() => {
+      measureInk();
+      update();
+    });
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", () => {
+      measureInk();
+      update();
+    });
+  }
+</script>
+
 <style is:global>
   /* position + z-index keep the navbar (and the open mobile menu inside it) above page content */
   .navbar_component {
@@ -44,6 +92,12 @@ const { site, navigation } = globalText;
     z-index: 10;
     background-color: var(--background-primary);
     border-bottom: var(--border-width-hairline) solid var(--border-primary);
+  }
+  /* Added by the script when the page has a data-navbar-stop element.
+     --navbar-offset (set on scroll) goes negative to push the navbar up. */
+  .navbar_component.is-sticky {
+    position: sticky;
+    top: var(--navbar-offset, 0px);
   }
 
   .navbar_container {
