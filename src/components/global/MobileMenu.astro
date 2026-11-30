@@ -7,11 +7,13 @@
 //   - menu_panel: the dropdown. theme-inverse (dark). Uses the `hidden` attribute when closed
 //     (= display: none), so screen readers and keyboards never reach it while closed.
 // Links come from cms/pages/global.json (navigation.links), the same list the desktop nav uses.
+// The email + socials block at the bottom comes from global.json too (contact).
 // The open/close animation is in the <script> below; its timing constants are at the top.
 import { globalText } from "../../lib/global";
 import IconArrow from "./IconArrow.astro";
 
 const links = globalText.navigation.links;
+const contact = globalText.contact;
 const strips = Array.from({ length: 10 });
 ---
 
@@ -63,6 +65,21 @@ const strips = Array.from({ length: 10 });
           ))
         }
       </ul>
+
+      {/* Bottom block: pushed to the bottom of the panel (margin-top: auto) */}
+      <div class="menu_bottom">
+        <div class="menu_email">
+          <div class="menu_email-label">{contact.email_label}</div>
+          <a href={`mailto:${contact.email}`} class="menu_email-link">{contact.email}</a>
+        </div>
+        <ul class="menu_social-list" role="list">
+          {contact.socials.map((social) => (
+            <li>
+              <a href={social.href} class="menu_social-link" target="_blank" rel="noopener">{social.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </div>
 </div>
@@ -146,13 +163,17 @@ const strips = Array.from({ length: 10 });
     background-color: var(--background-primary);
   }
 
-  /* Content layer: scrolls on its own if the screen is too short (landscape phones) */
+  /* Content layer: a vertical flex column, links at the top, bottom block pushed down.
+     If the screen is too short for both (landscape phones), it scrolls; nothing overlaps.
+     No bottom padding: the socials' margin-bottom sets the space to the screen's edge. */
   .menu_scroll {
     position: relative;
+    display: flex;
+    flex-direction: column;
     height: 100%;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: var(--spacing-xlarge) var(--padding-global);
+    padding: var(--spacing-xlarge) var(--padding-global) 0;
   }
   .menu_list {
     margin: 0;
@@ -224,6 +245,60 @@ const strips = Array.from({ length: 10 });
   }
   .menu_link-icon {
     flex: none;
+  }
+
+  /* ---- Bottom block: email + socials ---- */
+  .menu_bottom {
+    margin-top: auto;
+  }
+  .menu_email {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-small);
+    padding-bottom: var(--spacing-large);
+    margin-bottom: var(--spacing-small);
+    border-bottom: calc(var(--border-width-thick) * 2) solid var(--text-primary);
+  }
+  .menu_email-label {
+    color: var(--text-muted);
+    font-size: var(--font-size-body);
+    text-transform: uppercase;
+  }
+  .menu_email-link {
+    color: var(--text-primary);
+    font-size: var(--font-size-body-large);
+    text-transform: lowercase;
+  }
+  .menu_social-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: var(--spacing-small);
+    margin: 0 0 var(--spacing-large);
+    padding: 0;
+    list-style: none;
+  }
+  .menu_social-link {
+    color: var(--text-primary);
+    font-size: var(--font-size-body);
+    text-transform: uppercase;
+  }
+  /* Underline on hover, keyboard focus and click. The border is always there (transparent)
+     so the text doesn't jump when it appears. */
+  .menu_email-link,
+  .menu_social-link {
+    display: inline-block;
+    text-decoration: none;
+    border-bottom: var(--border-width-thick) solid transparent;
+  }
+  .menu_email-link:hover,
+  .menu_email-link:focus-visible,
+  .menu_email-link:active,
+  .menu_social-link:hover,
+  .menu_social-link:focus-visible,
+  .menu_social-link:active {
+    border-bottom-color: var(--text-primary);
   }
 </style>
 
@@ -317,6 +392,8 @@ const strips = Array.from({ length: 10 });
     panel.querySelectorAll(".menu_number").forEach((number) => {
       add(number, { opacity: 0 }, { opacity: 1 }, contentStart, 0);
     });
+    // Email + socials: the same, appear instantly with the numbers
+    add(panel.querySelector(".menu_bottom")!, { opacity: 0 }, { opacity: 1 }, contentStart, 0);
 
     // Border lines slide in from the left, one after another, top to bottom
     lines.forEach((line, i) => {

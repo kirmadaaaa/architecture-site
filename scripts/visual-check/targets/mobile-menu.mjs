@@ -103,6 +103,37 @@ export async function checkMobileMenu(ctx, combos) {
     })()`);
     ctx.check(where, "menu labels fit their rows", fit.overflow <= 0 && fit.tooWide.length === 0, `overflow ${fit.overflow}px, overlapping arrow: ${fit.tooWide.join(", ")}`);
 
+    // Email + socials block: below the links, never overlapping them, at a normal and at a
+    // short screen height (phone in landscape). If it doesn't fit, the panel scrolls to it.
+    const bottomLayout = () =>
+      b.evaluate(`(() => {
+        const scroller = document.querySelector('.menu_scroll');
+        scroller.scrollTop = scroller.scrollHeight;
+        const list = document.querySelector('.menu_list').getBoundingClientRect();
+        const block = document.querySelector('.menu_bottom').getBoundingClientRect();
+        const socials = document.querySelector('.menu_social-list').getBoundingClientRect();
+        const panel = scroller.getBoundingClientRect();
+        const r = { gap: Math.round(block.top - list.bottom), socialsBottom: socials.bottom, panelBottom: panel.bottom,
+          scrolls: scroller.scrollHeight > scroller.clientHeight, visible: getComputedStyle(document.querySelector('.menu_bottom')).opacity };
+        scroller.scrollTop = 0;
+        return r;
+      })()`);
+    for (const h of [height, 360]) {
+      if (h !== height) {
+        await b.setViewport(width, scale, h);
+        await sleep(200);
+      }
+      const l = await bottomLayout();
+      const label = h === height ? `${h}px tall` : `short screen (${h}px tall)`;
+      ctx.check(where, `email/socials below the links, no overlap — ${label}`, l.gap >= 0, `block starts ${l.gap}px below the links`);
+      ctx.check(where, `email/socials reachable at the panel bottom — ${label}`, l.visible === "1" && l.socialsBottom <= l.panelBottom + 0.5, `socials end ${l.socialsBottom}, panel ${l.panelBottom}, opacity ${l.visible}, scrolls ${l.scrolls}`);
+      if (h !== height) {
+        await ctx.save(`mobile-menu/${width}@${scale}x-6-short-screen.png`, () => b.screenshot());
+        await b.setViewport(width, scale, height);
+        await sleep(200);
+      }
+    }
+
     // ---- Close (Esc) ----
     for (const type of ["keyDown", "keyUp"]) {
       await b.send("Input.dispatchKeyEvent", { type, key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });

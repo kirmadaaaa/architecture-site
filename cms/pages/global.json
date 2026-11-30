@@ -13,6 +13,15 @@
       { "label": "Contact", "href": "/contact", "accent": true }
     ]
   },
+  "contact": {
+    "email_label": "Email",
+    "email": "studio@hartwellkessler.com",
+    "socials": [
+      { "label": "Instagram", "href": "#" },
+      { "label": "LinkedIn", "href": "#" },
+      { "label": "Pinterest", "href": "#" }
+    ]
+  },
   "footer": {
     "pages_heading": "Pages",
     "utility_heading": "Template",

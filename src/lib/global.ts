@@ -1,4 +1,4 @@
-// GLOBAL TEXT — reads cms/pages/global.json (studio name, navigation, footer).
+// GLOBAL TEXT — reads cms/pages/global.json (studio name, navigation, contact, footer).
 // Components import from here instead of hard-coding shared text.
 // The shape is checked when the site builds, so a typo in a field name
 // stops the build with an error naming the field.
@@ -20,6 +20,11 @@ const schema = z.object({
   }),
   navigation: z.object({
     links: z.array(link),
+  }),
+  contact: z.object({
+    email_label: z.string(), // label above the address (shown in capitals by CSS)
+    email: z.string(), // shown as written, linked with mailto:
+    socials: z.array(link), // open in a new tab
   }),
   footer: z.object({
     pages_heading: z.string(),

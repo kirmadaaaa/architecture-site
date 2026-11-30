@@ -95,7 +95,7 @@ Same as projects: edit the field, or delete the whole `{ … }` block and its im
 
 ---
 
-## Studio name, navigation and footer
+## Studio name, navigation, contact and footer
 
 Text that appears on every page lives in `cms/pages/global.json`:
 
@@ -105,6 +105,9 @@ Text that appears on every page lives in `cms/pages/global.json`:
 | `site` | `logo_text` | The text shown as the logo in the navbar (placeholder until the real logo exists) |
 | `site` | `description` | Default description for search engines (pages without their own) |
 | `navigation` | `links` | Navbar links, in order. The same list feeds the mobile menu (numbered 01, 02… automatically) and the footer's first column. Each link is `{ "label": "Work", "href": "/projects" }`. Add `"accent": true` to the link that gets the highlighted call-to-action style (blue text + arrow; currently Contact). |
+| `contact` | `email_label` | The small label above the email address ("Email"; shown in capitals automatically) |
+| `contact` | `email` | The studio's email address, shown in the mobile menu (and later the footer). Clicking it opens the visitor's mail app. |
+| `contact` | `socials` | Social media links, in order, same format as navigation links: `{ "label": "Instagram", "href": "https://instagram.com/…" }`. Labels are shown in capitals automatically. They open in a new tab. Currently `#` (placeholders). |
 | `footer` | `pages_heading` | Heading above the footer's first column |
 | `footer` | `utility_heading` | Heading above the footer's second column |
 | `footer` | `utility_links` | Links in the footer's second column, same format as navigation links |
