@@ -149,7 +149,7 @@ const latestJournal = await getJournal(3);
     font-size: var(--font-size-hero);
     font-weight: var(--font-weight-extra-bold); /* 800 = the font's heaviest weight */
     line-height: var(--line-height-solid);
-    letter-spacing: var(--letter-spacing-tighter);
+    letter-spacing: -0.08em; /* hero only, tighter than any token (--letter-spacing-tighter = -0.04em) */
   }
   .home-hero_word.is-hartwell {
     grid-column: 1 / -1;
