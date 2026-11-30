@@ -3,6 +3,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CollectionList from "../components/cms/CollectionList.astro";
 import IconArrow from "../components/global/IconArrow.astro";
+import { Image } from "astro:assets";
+// Static images: src/assets/images/ (list + alt texts: src/assets/images/images.md)
+import heroImage from "../assets/images/home-hero-placeholder.svg";
 import ProjectCard from "../components/cms/ProjectCard.astro";
 import JournalCard from "../components/cms/JournalCard.astro";
 import { getFeaturedProjects, getJournal, getCategoryNames } from "../lib/cms";
@@ -48,7 +51,7 @@ const latestJournal = await getJournal(3);
               {/* Image beside the name: column 4, rows 1–2. Comes after the lines in the HTML,
                   so it paints above them. */}
               <figure class="home-hero_figure">
-                <img src="/images/home/hero.svg" alt="Placeholder: hero image" class="home-hero_image" loading="eager" />
+                <Image src={heroImage} alt="Placeholder: hero image" class="home-hero_image" loading="eager" />
                 <figcaption class="home-hero_caption">Project name, Location</figcaption>
               </figure>
 

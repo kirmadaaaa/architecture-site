@@ -42,6 +42,29 @@ Template pages, Variables, combo classes).
 - The design replicates a Webflow template the owner has. Ask the owner for
   layout details; don't guess silently.
 
+## Static images
+- **Static images** (used directly in pages: hero, studio, services, about) live in
+  `src/assets/images/`, the one static image folder for the whole site. Render them with Astro's
+  `<Image>` / `<Picture>` (`astro:assets`): import the file, set `widths` + `sizes` for photos,
+  `loading="eager"` only above the fold (lazy is the default). Never a plain `<img>` for them.
+- **CMS images** stay in `public/images/<collection>/<slug>/`; don't move or touch them.
+- **`src/assets/images/images.md`** lists every static image: file name, alt text, short
+  description, size, where it's used. Keep it updated. When the owner asks for an image by name or
+  description, take it and its alt text from this list. Alt text is never empty, unless the owner
+  says the image is purely decorative (then `alt=""`).
+- **`assets-inbox/`** (project root, git-ignored) is where the owner drops new images.
+  "Process the inbox" means, for each image:
+  1. Look at it.
+  2. Name it lowercase-kebab-case and descriptive (`stone-house-living-room-dusk.jpg`):
+     no spaces, no camera names (IMG_1234, DSC…).
+  3. Write alt text: one sentence describing what's actually in it for someone who can't see
+     it, without "image of" / "photo of".
+  4. If it's wider than 3000px, scale it down to 3000px wide (sharp, installed with Astro).
+     Astro makes the smaller sizes.
+  5. **Show the owner the table rows (name, alt, description, size) and wait for corrections**
+     before finalising.
+  6. Move it to `src/assets/images/`, remove it from the inbox, add it to `images.md`.
+
 ## Utility class → token map
 | Utility | Token |
 |---|---|
@@ -68,6 +91,7 @@ Template pages, Variables, combo classes).
 | Shared text (studio name, nav, footer) | `cms/pages/global.json`, read by `src/lib/global.ts` |
 | CMS fields (source of truth) | `cms/schema.json` |
 | CMS items | `cms/<collection>.json` + images in `public/images/<collection>/<slug>/` |
+| Static images (Assets panel) | `src/assets/images/` + list in `images.md`; new ones via `assets-inbox/` |
 | How the JSON is loaded | `src/content.config.ts` (mirrors schema.json) |
 | Collection List sort / filter, display formats | `src/lib/cms.ts` |
 | Editing guide for the owner | `cms/HOW-TO-EDIT.md` (keep it updated when the CMS changes) |

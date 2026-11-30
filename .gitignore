@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # Review screenshots (not part of the site)
 screenshots/
+
+# Drop folder for new images (processed into src/assets/images/, never committed)
+assets-inbox/

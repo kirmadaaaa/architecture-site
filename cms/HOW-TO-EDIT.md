@@ -120,6 +120,25 @@ Other page text (headings, intros) still lives in the page code for now.
 
 ---
 
+## Static images (not CMS)
+
+Images used directly on pages (home hero, studio, services, about) are not CMS items. They live in `src/assets/images/`, the site's Assets folder, and `src/assets/images/images.md` lists each one with its alt text and where it's used.
+
+**To add new images:**
+
+1. Drop the files into the `assets-inbox/` folder in the project root. Any names are fine (`IMG_4821.jpg` is OK). This folder is never uploaded to GitHub.
+2. Ask Claude to **"process the inbox"**. For each image, Claude:
+   - gives it a clear name (e.g. `stone-house-living-room-dusk.jpg`),
+   - writes the alt text (a one-sentence description for people who can't see it),
+   - shrinks it to 3000px wide if it's bigger (the site makes the smaller sizes itself).
+3. Claude shows you a table of the new names and alt texts. Correct anything that's wrong.
+4. Claude then moves the images into `src/assets/images/`, empties the inbox and updates `images.md`.
+5. To use one, ask for it by name or description, e.g. "use the living room photo in the studio hero".
+
+Don't put these images in `public/images/`. That folder is only for CMS items, and images there aren't optimised.
+
+---
+
 ## Writing rich text
 
 `description` (projects) and `body` (journal) are HTML inside one pair of quotes:

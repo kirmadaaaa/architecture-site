@@ -11,14 +11,16 @@ Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design
 ```
 cms/          CMS data (*.json), pages/global.json (shared text), schema.json, CMS-RULES.md, HOW-TO-EDIT.md
 docs/         design-tokens.md (styling source of truth)
-public/       favicon, images/projects/<slug>/, images/journal/<slug>/
+public/       favicon, images/projects/<slug>/, images/journal/<slug>/ (CMS images only)
 src/
   components/ global/ (Navbar, MobileMenu, IconArrow, Footer, PageHeader) · cms/ (cards, CollectionList, CmsImage, CategoryFilter)
+  assets/     images/ (static images for pages, optimised by Astro; list: images.md)
   layouts/    BaseLayout.astro
   lib/        cms.ts (sorting, filters, date/area formats) · global.ts (reads global.json)
   pages/      all pages + CMS templates
   styles/     tokens.css, client-first.css
 scripts/      visual-check/ (dev-only test tool)
+assets-inbox/ drop folder for new images (git-ignored); "process the inbox" → src/assets/images/
 CLAUDE.md · PROJECT-STATUS.md
 ```
 
