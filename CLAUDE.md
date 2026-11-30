@@ -19,6 +19,11 @@ Template pages, Variables, combo classes).
   `container-large` is the only page container; cap text blocks with `max-width-text`.
 - Custom classes use `folder_element` (underscore). Utility classes have no underscore.
   Variants are combo classes with an `is-` prefix. Current link = `w--current`.
+- When a page or section is built or rebuilt to the template, fix its naming at the same time:
+  every section gets a `[name]_component` wrapper, one consistent prefix per component
+  (projects: one name, not `work_`/`projects_`/`project-`), prefixes match between `section_`
+  and `_component`, combo classes use `is-`. Known issues are listed in
+  `PROJECT-STATUS.md` › Open questions.
 - Dark sections get the class `theme-inverse` (flips every Theme color token inside).
 - Components must not change token values (sizes, spacing) in their own media queries;
   those change only via the breakpoint overrides in tokens.css.

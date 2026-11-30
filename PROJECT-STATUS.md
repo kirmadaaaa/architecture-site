@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 30 Nov 2026 — clean-up pass: 23 unused utility classes removed, starter README replaced, stale docs fixed; site renders identically (45 full-page screenshots compared). Next: hero section._
+_Last updated: 30 Nov 2026 — clean-up pass done (23 unused utilities removed, docs fixed); MENU button renamed to the combo class `navbar_link is-menu`; remaining naming issues tracked below. Next: hero section._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -60,6 +60,12 @@ CLAUDE.md · PROJECT-STATUS.md
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions
+- Naming to fix when each page is built to the template (rule in CLAUDE.md):
+  1. Most sections lack a `[name]_component` wrapper (home lists, Work, Journal, Category, all `section_project-*` / `section_journal-*`, Style Guide, placeholder pages).
+  2. `home_section-header`: `home_` prefix, but the sections are `home-projects_` / `home-journal_`.
+  3. Projects use three prefixes: `projects_card`, `work_list`, `project-*_`.
+  4. `section_404` wraps `error-404_component` (prefixes don't match).
+  5. `collection-list` / `collection-empty` look like global utilities but are component styles.
 - Where the template uses the Outline style (`.text-style-outline`) — paused.
 - Template layout for each page (home sections, Studio, Services, Contact form?).
 - Verify `--font-size-caption` and `--font-size-error-code`; check the hero size on tablet.

@@ -20,7 +20,7 @@ export async function checkNavbar(ctx, combos) {
       const nav = box(document.querySelector('.navbar_component'));
       const container = document.querySelector('.navbar_container');
       const links = [...document.querySelectorAll('.navbar_menu .navbar_link')].map(box);
-      const button = document.querySelector('.menu_button');
+      const button = document.querySelector('.navbar_link.is-menu');
       return {
         navBottom: nav.bottom, navRight: nav.right,
         overflow: container.scrollWidth - container.clientWidth,

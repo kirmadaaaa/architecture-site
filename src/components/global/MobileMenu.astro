@@ -20,7 +20,7 @@ const strips = Array.from({ length: 10 });
 <div class="menu_component">
   <div class="navbar_item is-menu">
     <button
-      class="navbar_link menu_button"
+      class="navbar_link is-menu"
       type="button"
       aria-label="Menu"
       aria-expanded="false"
@@ -103,7 +103,7 @@ const strips = Array.from({ length: 10 });
   }
   /* The button touches the screen edge, like Contact on desktop: no right border.
      Left padding as a nav link; right padding matches the page edge. */
-  .navbar_link.menu_button {
+  .navbar_link.is-menu {
     padding-right: var(--padding-global);
     border-right: 0;
   }
@@ -330,7 +330,7 @@ const strips = Array.from({ length: 10 });
   type Step = { el: Element; from: Keyframe; to: Keyframe; delay: number; duration: number; easing: string; reverseEasing: string };
 
   const nav = document.querySelector<HTMLElement>(".navbar_component")!;
-  const button = document.querySelector<HTMLButtonElement>(".menu_button")!;
+  const button = document.querySelector<HTMLButtonElement>(".navbar_link.is-menu")!;
   const panel = document.getElementById("menu-panel")!;
   const labelMenu = button.querySelector(".menu_button-label.is-menu")!;
   const labelClose = button.querySelector(".menu_button-label.is-close")!;

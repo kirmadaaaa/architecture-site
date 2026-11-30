@@ -50,7 +50,7 @@ export async function checkMobileMenu(ctx, combos) {
     await shot("1-closed");
 
     // ---- Open ----
-    const navBottom = await b.evaluate(`(document.querySelector('.menu_button').click(),
+    const navBottom = await b.evaluate(`(document.querySelector('.navbar_link.is-menu').click(),
       document.getAnimations().forEach((a) => a.pause()),
       document.querySelector('.navbar_component').getBoundingClientRect().bottom)`);
     const row = Math.round(navBottom + 120); // a row across the middle of the panel
@@ -59,7 +59,7 @@ export async function checkMobileMenu(ctx, combos) {
     const state = () =>
       b.evaluate(`(() => {
         const panel = document.getElementById('menu-panel');
-        const button = document.querySelector('.menu_button');
+        const button = document.querySelector('.navbar_link.is-menu');
         return {
           expanded: button.getAttribute('aria-expanded'),
           focus: document.activeElement === document.querySelector('.menu_link') ? 'first link' : document.activeElement === button ? 'button' : document.activeElement.className,
