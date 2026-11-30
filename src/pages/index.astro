@@ -414,7 +414,9 @@ const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", 
   .home-studio_component {
     --home-studio-ticker-duration: 40s;
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 2fr);
+    /* 50% | the rest | 20%, but column 3 is never narrower than the one-line link;
+       when it needs more, only column 2 (the paragraph) gets narrower */
+    grid-template-columns: 50% minmax(0, 1fr) minmax(20%, max-content);
     border-top: var(--border-width-hairline) solid var(--border-primary);
     border-bottom: var(--border-width-hairline) solid var(--border-primary);
   }
@@ -457,6 +459,7 @@ const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", 
     padding-bottom: var(--spacing-xxsmall);
     border-bottom: var(--border-width-thick) solid currentColor;
     color: var(--text-primary);
+    white-space: nowrap;
     transition: color var(--duration-fast) var(--ease-standard);
   }
   .home-studio_link-icon {
