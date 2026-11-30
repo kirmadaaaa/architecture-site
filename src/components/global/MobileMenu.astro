@@ -237,6 +237,11 @@ const strips = Array.from({ length: 10 });
     letter: 25, // between letters in a label
     row: 60, // between rows (letters, border lines and arrows)
   };
+  // How far each phase starts before the previous one has finished (ms).
+  const OVERLAP = {
+    stripsIntoButton: 200, // strips start this long before the MENU/CLOSE swap ends
+    contentIntoStrips: 150, // text, lines and arrows start this long before the last strip lands
+  };
   // The close sequence is the open sequence played exactly in reverse.
   // ---------------------------------------------------------------------------
 
@@ -278,7 +283,7 @@ const strips = Array.from({ length: 10 });
     add(labelClose, { transform: "translateY(100%)", opacity: 0 }, { transform: "translateY(0)", opacity: 1 }, 0);
 
     // b. Strips slide in from the right of their column, rightmost first, leftmost last
-    const stripsStart = DURATION;
+    const stripsStart = DURATION - OVERLAP.stripsIntoButton;
     // Hidden position: one overhang past the column's right edge, not exactly on it.
     // - Parked exactly on the edge, the strip lands on a fractional device pixel on scaled
     //   screens (125%, 150%, 2x…) and bleeds through the clip as a thin line.
@@ -292,10 +297,10 @@ const strips = Array.from({ length: 10 });
       add(strip, { transform: STRIP_HIDDEN }, { transform: "translateX(0)" }, stripsStart + order * STAGGER.strip);
     });
 
-    // c. Right after the last strip lands
-    const contentStart = stripsStart + (strips.length - 1) * STAGGER.strip + DURATION;
+    // c. Just before the last strip lands (it's ~95% in by then, so the text lands on dark)
+    const contentStart = stripsStart + (strips.length - 1) * STAGGER.strip + DURATION - OVERLAP.contentIntoStrips;
 
-    // Numbers: no animation, they're simply there once the strips have landed
+    // Numbers: no animation, they're simply there once the strips have (nearly) landed
     // (hidden before that so they don't float over the page during the wipe)
     panel.querySelectorAll(".menu_number").forEach((number) => {
       add(number, { opacity: 0 }, { opacity: 1 }, contentStart, 0);
