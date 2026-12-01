@@ -168,6 +168,7 @@ Named by what they're for. Each points at a size from the scale above, so it fol
 | section-heading | `--font-size-section-heading` | `var(--font-size-h2)` |
 | statement | `--font-size-statement` | `var(--font-size-h3)` |
 | stat | `--font-size-stat` | `var(--font-size-h1)` (big numbers) |
+| project-title | `--font-size-project-title` | `var(--font-size-h3)` (project name in a project row) |
 
 \* Base value was hidden in the Webflow screenshot; inferred. **Verify.**
 
@@ -395,6 +396,7 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
   --font-size-section-heading: var(--font-size-h2);
   --font-size-statement: var(--font-size-h3);
   --font-size-stat: var(--font-size-h1);
+  --font-size-project-title: var(--font-size-h3);
 
   /* Typography › Optical */
   --glyph-overhang: 0.06em;

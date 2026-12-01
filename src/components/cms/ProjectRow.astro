@@ -1,0 +1,126 @@
+---
+// COMPONENT: ProjectRow — one Projects Collection Item shown as a wide row:
+// image + dark caption bar on the left; name, facts and "View project" on the right.
+// Fields used: name, slug, hero_image, one_liner, location, year, area,
+// category (Reference → the category's name).
+//
+// The whole row is clickable: "View project" is the row's only link, and its combo class
+// is-stretched spreads its click area over the entire row (no nested links). Hovering
+// anywhere on the row therefore hovers the link.
+import CmsImage from "./CmsImage.astro";
+import { formatArea, getProjectCategory, type Project } from "../../lib/cms";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { name, slug, hero_image, one_liner, location, year, area } = project.data;
+const category = await getProjectCategory(project);
+
+const facts = [
+  { label: "Location", value: location },
+  { label: "Year", value: year },
+  { label: "Area", value: formatArea(area) },
+  { label: "Type", value: category?.data.name },
+];
+---
+
+<article class="project-row_component">
+  <div class="project-row_media">
+    <div class="project-row_image-wrapper">
+      <CmsImage image={hero_image} />
+    </div>
+    <div class="project-row_caption theme-inverse">
+      <span class="project-row_caption-name text-style-eyebrow">{name}</span>{" "}
+      {one_liner && <span class="project-row_caption-text">{one_liner}</span>}
+    </div>
+  </div>
+
+  <div class="project-row_content">
+    <h3 class="project-row_title">{name}</h3>
+    <dl class="project-row_facts">
+      {
+        facts.map((fact) => (
+          <div class="project-row_fact">
+            <dt class="project-row_fact-label text-style-eyebrow">{fact.label}</dt>
+            <dd class="project-row_fact-value">{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <a href={`/projects/${slug}`} class="text-link is-stretched text-style-eyebrow" aria-label={`View project: ${name}`}>
+      View project
+    </a>
+  </div>
+</article>
+
+<style is:global>
+  /* Two equal columns. position: relative = the area the stretched link covers. */
+  .project-row_component {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--spacing-large);
+    padding-top: var(--spacing-large);
+    padding-bottom: var(--spacing-large);
+  }
+
+  /* Left: image (component-specific 7:5 frame) with the caption bar under it */
+  .project-row_image-wrapper {
+    aspect-ratio: 7 / 5;
+    overflow: hidden;
+  }
+  .project-row_caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--spacing-medium);
+    padding: var(--spacing-medium);
+  }
+  /* The name stays on one line; the one-liner wraps beside it */
+  .project-row_caption-name {
+    flex: none;
+    white-space: nowrap;
+  }
+  .project-row_caption-text {
+    font-size: var(--font-size-body);
+    text-align: right;
+  }
+
+  /* Right: title at the top; facts and link pushed to the bottom */
+  .project-row_content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: var(--spacing-large);
+  }
+  .project-row_title {
+    font-size: var(--font-size-project-title);
+    font-weight: var(--font-weight-extra-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tightest);
+  }
+  .project-row_facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--spacing-medium);
+    align-self: stretch;
+    margin: auto 0 var(--spacing-xlarge);
+  }
+  /* Dashed line above each fact = above the first row and between the rows */
+  .project-row_fact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xxsmall);
+    padding-top: var(--spacing-medium);
+    padding-bottom: var(--spacing-medium);
+    border-top: var(--border-width-hairline) dashed var(--border-primary);
+  }
+  .project-row_fact-label {
+    color: var(--text-muted);
+  }
+  .project-row_fact-value {
+    margin: 0;
+    font-size: var(--font-size-body-large);
+  }
+</style>

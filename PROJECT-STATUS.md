@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 1 Dec 2026 — home Studio section: tablet (one column) and mobile (stats 1 × 4) layouts; new token --max-width-medium (35rem) + utility max-width-medium. Tablet reference screenshots not yet in docs/reference/._
+_Last updated: 1 Dec 2026 — home "Selected work" built (desktop; tablet/mobile to do): ProjectRow component (featured projects from the CMS), shared classes text-link + heading-style-section, token --font-size-project-title._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -13,7 +13,7 @@ cms/          CMS data (*.json), pages/global.json (shared text), schema.json, C
 docs/         design-tokens.md (styling source of truth)
 public/       favicon, images/projects/<slug>/, images/journal/<slug>/ (CMS images only)
 src/
-  components/ global/ (Navbar, MobileMenu, IconArrow, Footer, PageHeader, SectionHeader) · cms/ (cards, CollectionList, CmsImage, CategoryFilter)
+  components/ global/ (Navbar, MobileMenu, IconArrow, Footer, PageHeader, SectionHeader) · cms/ (cards, ProjectRow, CollectionList, CmsImage, CategoryFilter)
   assets/     images/ (static images for pages, optimised by Astro; list: images.md)
   layouts/    BaseLayout.astro
   lib/        cms.ts (sorting, filters, date/area formats) · global.ts (reads global.json) · gsap.ts (GSAP + ScrollTrigger, registered once)
@@ -30,7 +30,7 @@ CLAUDE.md · PROJECT-STATUS.md
 | Page | URL | State |
 |---|---|---|
 | Navbar (component, every page) | — | Done: desktop, real links, mobile menu + animation, sticky on the home page (slides up once "Hartwell" reaches it, back down above that point). Not yet: active page |
-| Home | `/` | Hero built (desktop + tablet; phones to refine). Studio section built (desktop, tablet, mobile). Featured projects + latest journal: structure only |
+| Home | `/` | Hero built (desktop + tablet; phones to refine). Studio section built (desktop, tablet, mobile). Selected work built (desktop; tablet/mobile to do). Latest journal: structure only |
 | Work | `/projects` | Done (intro text placeholder) |
 | Projects template | `/projects/[slug]` | Done |
 | Categories template | `/categories/[slug]` | Done |
@@ -69,7 +69,7 @@ CLAUDE.md · PROJECT-STATUS.md
 - Naming to fix when each page is built to the template (rule in CLAUDE.md):
   1. Most sections lack a `[name]_component` wrapper (home lists, Work, Journal, Category, all `section_project-*` / `section_journal-*`, Style Guide, placeholder pages).
   2. `home_section-header`: `home_` prefix, but the sections are `home-projects_` / `home-journal_`.
-  3. Projects use three prefixes: `projects_card`, `work_list`, `project-*_`.
+  3. Projects use several prefixes: `projects_card`, `work_list`, `project-*_` (project page), `project-row_` (home).
   4. `section_404` wraps `error-404_component` (prefixes don't match).
   5. `collection-list` / `collection-empty` look like global utilities but are component styles.
 - Where the template uses the Outline style (`.text-style-outline`) — paused.

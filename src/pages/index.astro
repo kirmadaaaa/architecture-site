@@ -7,14 +7,13 @@ import SectionHeader from "../components/global/SectionHeader.astro";
 import { Image } from "astro:assets";
 // Static images: src/assets/images/ (list + alt texts: src/assets/images/images.md)
 import heroImage from "../assets/images/two-storey-house-timber-roof-glass-doors.jpg";
-import ProjectCard from "../components/cms/ProjectCard.astro";
+import ProjectRow from "../components/cms/ProjectRow.astro";
 import JournalCard from "../components/cms/JournalCard.astro";
-import { getFeaturedProjects, getJournal, getCategoryNames } from "../lib/cms";
+import { getFeaturedProjects, getJournal } from "../lib/cms";
 import { globalText } from "../lib/global";
 
-// Collection List: Projects, filter featured = true, sorted by order
+// Collection List: Projects, filter featured = true, sorted by order (no limit)
 const featured = await getFeaturedProjects();
-const categoryNames = await getCategoryNames();
 
 // Collection List: Journal, newest first, limit 3
 const latestJournal = await getJournal(3);
@@ -103,7 +102,7 @@ const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", 
           <div class="home-studio_component">
             <div class="home-studio_intro">
               <SectionHeader label="Studio" number="01" />
-              <p class="home-studio_intro-text">Architecture and interiors, designed as one.</p>
+              <p class="home-studio_intro-text heading-style-section">Architecture and interiors, designed as one.</p>
             </div>
             <div class="home-studio_about">
               <p class="home-studio_paragraph">
@@ -112,9 +111,9 @@ const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", 
               </p>
             </div>
             <div class="home-studio_link-cell">
-              <a href="/studio" class="home-studio_link text-style-eyebrow">
+              <a href="/studio" class="text-link text-style-eyebrow">
                 <span>About the studio</span>
-                <IconArrow class="home-studio_link-icon icon-1x1-small" />
+                <IconArrow class="text-link-icon icon-1x1-small" />
               </a>
             </div>
 
@@ -160,23 +159,43 @@ const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", 
     </div>
   </section>
 
-  <section class="section_home-projects">
+  <!-- Selected work: header row (label | intro + link), then one ProjectRow per featured
+       project (Collection List: Projects, featured = true, sorted by order, no limit). -->
+  <section class="section_home-work">
     <div class="padding-global">
       <div class="container-large">
-        <div class="padding-bottom padding-section">
-          <div class="home_section-header margin-bottom margin-large">
-            <h2 class="heading-style-h3">Selected work</h2>
-            <a href="/projects" class="button is-text">All projects</a>
-          </div>
-          <CollectionList name="home-projects" count={featured.length}>
-            {
-              featured.map((project) => (
-                <div class="home-projects_item">
-                  <ProjectCard project={project} categoryName={categoryNames.get(project.data.category?.id ?? "")} />
+        <div class="padding-section-medium">
+          <div class="home-work_component">
+            <div class="home-work_header">
+              <div class="home-work_header-label">
+                <SectionHeader label="Selected work" number="02" />
+              </div>
+              <div>
+                <p class="heading-style-section">Houses shaped by their site, and by the people who live in them.</p>
+                <div class="margin-top margin-xlarge">
+                  <a href="/projects" class="text-link text-style-eyebrow">
+                    <span>All projects</span>
+                    <IconArrow class="text-link-icon icon-1x1-small" />
+                  </a>
                 </div>
-              ))
-            }
-          </CollectionList>
+              </div>
+            </div>
+            <div class="home-work_list-wrapper">
+              {
+                featured.length > 0 ? (
+                  <div class="home-work_list" role="list">
+                    {featured.map((project) => (
+                      <div class="home-work_item" role="listitem">
+                        <ProjectRow project={project} />
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div class="collection-empty">No featured projects yet.</div>
+                )
+              }
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -439,41 +458,14 @@ const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", 
   .home-studio_about {
     padding-right: var(--spacing-large);
   }
+  /* Type comes from heading-style-section */
   .home-studio_intro-text {
     margin-top: var(--spacing-xlarge);
-    font-size: var(--font-size-section-heading);
-    font-weight: var(--font-weight-extra-bold);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tightest);
   }
   .home-studio_paragraph {
     font-size: var(--font-size-body-large);
   }
 
-  /* "About the studio →": permanent underline in the text colour. Hover/focus: text and
-     underline turn accent; the arrow slides right. */
-  .home-studio_link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-small);
-    padding-bottom: var(--spacing-xxsmall);
-    border-bottom: var(--border-width-thick) solid currentColor;
-    color: var(--text-primary);
-    white-space: nowrap;
-    transition: color var(--duration-fast) var(--ease-standard);
-  }
-  .home-studio_link-icon {
-    flex: none;
-    transition: transform var(--duration-medium) var(--ease-out-strong);
-  }
-  .home-studio_link:hover,
-  .home-studio_link:focus-visible {
-    color: var(--accent-primary);
-  }
-  .home-studio_link:hover .home-studio_link-icon,
-  .home-studio_link:focus-visible .home-studio_link-icon {
-    transform: translateX(0.625rem); /* 10px, same as the button arrow (no token) */
-  }
 
   /* Row 2, column 1: stats, 2 × 2. Solid lines between cells; dashed line under each label. */
   .home-studio_stats {
@@ -570,9 +562,6 @@ const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", 
     .home-studio_ticker-track {
       animation: none;
     }
-    .home-studio_link-icon {
-      transition: none;
-    }
   }
 
   /* ---- Studio, tablet and below (≤ 991px): one column ----
@@ -625,6 +614,23 @@ const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", 
     .home-studio_stat + .home-studio_stat {
       border-top: var(--border-width-hairline) solid var(--border-primary);
     }
+  }
+  /* ---- Home "Selected work" ----
+     Header row: label (≈ 5/12) | intro + link (≈ 7/12), lines above and below.
+     Rows: a line between project rows. No left/right edges. */
+  .home-work_header {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-top: var(--spacing-medium);
+    padding-bottom: var(--spacing-xxlarge);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .home-work_header-label {
+    padding-right: var(--spacing-large);
+  }
+  .home-work_item + .home-work_item {
+    border-top: var(--border-width-hairline) solid var(--border-primary);
   }
 </style>
 

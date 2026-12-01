@@ -133,6 +133,7 @@
   --font-size-section-heading: var(--font-size-h2);
   --font-size-statement: var(--font-size-h3);
   --font-size-stat: var(--font-size-h1);
+  --font-size-project-title: var(--font-size-h3);
 
   /* Typography › Optical */
   --glyph-overhang: 0.06em;

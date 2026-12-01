@@ -137,6 +137,13 @@ ol {
 .heading-style-h4 { font-size: var(--font-size-h4); }
 .heading-style-h5 { font-size: var(--font-size-h5); }
 .heading-style-h6 { font-size: var(--font-size-h6); }
+/* Section intro heading (home Studio / Selected work intros) */
+.heading-style-section {
+  font-size: var(--font-size-section-heading);
+  font-weight: var(--font-weight-extra-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tightest);
+}
 
 /* Text size */
 .text-size-large   { font-size: var(--font-size-body-large); }
@@ -311,6 +318,44 @@ ol {
     transition: none;
   }
 }
+/* Text link: permanent underline in the text colour, optional trailing arrow
+   (.text-link-icon). Hover/focus: text + underline turn accent, the arrow slides 10px.
+   Pair with text-style-eyebrow for the uppercase look. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-small);
+  padding-bottom: var(--spacing-xxsmall);
+  border-bottom: var(--border-width-thick) solid currentColor;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+.text-link:hover,
+.text-link:focus-visible {
+  color: var(--accent-primary);
+}
+.text-link-icon {
+  flex: none;
+  transition: transform var(--duration-medium) var(--ease-out-strong);
+}
+.text-link:hover .text-link-icon,
+.text-link:focus-visible .text-link-icon {
+  transform: translateX(0.625rem); /* 10px, same as the button arrow (no token) */
+}
+/* is-stretched: the link's click area covers its nearest positioned parent (e.g. a whole
+   card or row), so the parent is clickable without nesting links */
+.text-link.is-stretched::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .text-link-icon {
+    transition: none;
+  }
+}
+
 .button-group {
   display: flex;
   flex-wrap: wrap;
