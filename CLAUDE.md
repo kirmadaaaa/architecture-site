@@ -39,6 +39,10 @@ Template pages, Variables, combo classes).
   navbar at rest: it would break the mobile menu's fixed panel inside it.
 - Keep `PROJECT-STATUS.md` (project root) updated after every step: pages and their state,
   where content lives, decisions, open questions. Keep it to about one screen.
+- **Small changes** (a value, a property, one rule): do the simplest fix directly. No spot-checks,
+  no doc updates (PROJECT-STATUS included), no report beyond one line saying what changed.
+  Don't commit them one by one; commit small changes together later. Save full checks, doc
+  updates and detailed reports for new sections, layouts and animations.
 - The design replicates a Webflow template the owner has. Ask the owner for
   layout details; don't guess silently.
 

@@ -5,16 +5,16 @@
     "featured": true,
     "order": 1,
     "hero_image": {
-      "src": "/images/projects/mountain-house/hero.svg",
-      "alt": "Mountain House – hero"
+      "src": "/images/projects/mountain-house/hero.jpg",
+      "alt": "A two-storey mountain house at dusk with glowing floor-to-ceiling windows, a stone chimney wall and dark timber cladding under a snow-covered flat roof, set among snowy pines."
     },
     "cover_image": {
-      "src": "/images/projects/mountain-house/cover.svg",
-      "alt": "Mountain House – cover"
+      "src": "/images/projects/mountain-house/cover.jpg",
+      "alt": "A two-storey mountain house at dusk with glowing floor-to-ceiling windows, a stone chimney wall and dark timber cladding under a snow-covered flat roof, set among snowy pines."
     },
     "floor_plan": {
-      "src": "/images/projects/mountain-house/floor-plan.svg",
-      "alt": "Mountain House – floor plan"
+      "src": "/images/projects/mountain-house/floor-plan.jpg",
+      "alt": "Hand-drawn floor plan of the main and upper levels, showing two great rooms around a central stone fireplace, the kitchen and dining area, guest and master suites, a mudroom and an outdoor terrace with a fire pit."
     },
     "summary": "A family home set into a steep alpine hillside, built from local larch and quarried stone.",
     "one_liner": "A timber and stone retreat that follows the slope instead of fighting it.",
@@ -25,24 +25,24 @@
     "description": "<p>The house steps down the hillside in three stone-based volumes, each topped by a low timber roof that reads as a continuation of the surrounding slope. Rooms are arranged so that every living space looks out across the valley.</p><p>Larch cladding was sourced within thirty kilometres of the site. Inside, thick stone walls hold heat from the wood stove through the night, keeping energy use low through long winters.</p>",
     "gallery": [
       {
-        "src": "/images/projects/mountain-house/gallery-1.svg",
-        "alt": "Mountain House – image 1"
+        "src": "/images/projects/mountain-house/gallery-1.jpg",
+        "alt": "An aerial view at sunset of the house among snow-covered pines and aspens, with a frozen creek winding through the valley towards snowy peaks."
       },
       {
-        "src": "/images/projects/mountain-house/gallery-2.svg",
-        "alt": "Mountain House – image 2"
+        "src": "/images/projects/mountain-house/gallery-2.jpg",
+        "alt": "A double-height living room with a tall stone fireplace, a grey sectional sofa and sheepskin armchairs on a wool rug, a gallery landing above and the kitchen beyond."
       },
       {
-        "src": "/images/projects/mountain-house/gallery-3.svg",
-        "alt": "Mountain House – image 3"
+        "src": "/images/projects/mountain-house/gallery-3.jpg",
+        "alt": "A kitchen with a dark marble waterfall island and four wooden stools, walnut cabinets, a timber-beamed ceiling and sliding glass doors onto a snowy terrace."
       },
       {
-        "src": "/images/projects/mountain-house/gallery-4.svg",
-        "alt": "Mountain House – image 4"
+        "src": "/images/projects/mountain-house/gallery-4.jpg",
+        "alt": "A bathroom with a freestanding white tub beside a full-height window onto snowy pines, a double vanity with backlit round mirrors and a glass walk-in shower."
       },
       {
-        "src": "/images/projects/mountain-house/gallery-5.svg",
-        "alt": "Mountain House – image 5"
+        "src": "/images/projects/mountain-house/gallery-5.jpg",
+        "alt": "A mudroom with a stone wall and window, a timber bench with ski boots and skis, and built-in walnut lockers with coat hooks and wicker baskets."
       }
     ],
     "architecture": "Studio Alder & Pine",

@@ -65,24 +65,20 @@ const facts = [
     padding-bottom: var(--spacing-large);
   }
 
-  /* Left: the media block (image + caption bar) has one aspect ratio as a whole:
-     7:5 on desktop, 5:4 on tablet, 1:1 on mobile (component-specific values).
-     The caption keeps its natural height and the image fills the rest, so a longer
-     caption makes the image shorter, never the block taller. */
-  /* The ratio is the minimum: if the text column beside it is taller (small desktops),
-     the block stretches to the row's height (align-self: stretch), so the caption bar's
-     bottom always lines up with "View project". The extra height goes to the image. */
+  /* Left: the media block (image + caption bar). Desktop: no ratio, it spans the row's
+     full height (set by the text column). Tablet 5:4, mobile 1:1. The caption keeps its
+     natural height and the image fills the rest. */
   .project-row_media {
     display: flex;
     flex-direction: column;
     align-self: stretch;
-    width: 100%; /* the width is the column's; the ratio only sets the minimum height */
-    aspect-ratio: 7 / 5;
   }
+  /* contain: size = the image never sets the block's height; it only fills it */
   .project-row_image-wrapper {
     flex: 1;
     min-height: 0;
     overflow: hidden;
+    contain: size;
   }
   .project-row_caption {
     flex: none;
