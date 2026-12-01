@@ -106,6 +106,7 @@
   /* Sizes */
   --container-large: 100rem;
   --max-width-text: 42rem;
+  --max-width-medium: 35rem;
   --max-width-text-narrow: 28rem;
   --size-illustration: 13.75rem;
 

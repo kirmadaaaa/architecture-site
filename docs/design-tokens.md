@@ -11,7 +11,7 @@ Source of truth for all styling on this site. Structured and named to Finsweet *
 - Dark sections are not a site-wide dark mode. Add the class `theme-inverse` to a section (e.g. the footer) and every Theme token inside it flips automatically. Do not create "-inverse" variables.
 - Responsive values change only through the breakpoint overrides in `tokens.css`. Components must not change token values (sizes, spacing) in their own media queries.
 - Layout media queries (grid columns, stacking, navbar → menu, show/hide) are allowed in components, but only at 991px, 767px and 479px.
-- `--max-width-text` and `--max-width-text-narrow` cap the width of text blocks (readable line length). They are not page containers. The page container is `--container-large`.
+- `--max-width-text`, `--max-width-medium` and `--max-width-text-narrow` cap the width of text blocks (readable line length). They are not page containers. The page container is `--container-large`.
 - If a design needs a value that isn't here, stop and ask before inventing a new token.
 - Radius is 0 everywhere (sharp corners). Borders are a 1px hairline; `--border-width-thick` (2px) only where a design asks for it (mobile menu rows).
 
@@ -214,6 +214,7 @@ Notes on the changes:
 |---|---|---|---|---|---|
 | Container › large | `--container-large` | 100rem | — | — | — |
 | Max width › text | `--max-width-text` | 42rem | — | — | — |
+| Max width › medium | `--max-width-medium` | 35rem | — | — | — |
 | Max width › text-narrow | `--max-width-text-narrow` | 28rem | — | — | — |
 | Size › illustration | `--size-illustration` | 13.75rem | 12rem | 11rem | 10rem |
 
@@ -367,6 +368,7 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
   /* Sizes */
   --container-large: 100rem;
   --max-width-text: 42rem;
+  --max-width-medium: 35rem;
   --max-width-text-narrow: 28rem;
   --size-illustration: 13.75rem;
 

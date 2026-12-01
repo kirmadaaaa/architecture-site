@@ -197,6 +197,7 @@ ol {
 
 /* Max width */
 .max-width-text        { width: 100%; max-width: var(--max-width-text); }
+.max-width-medium      { width: 100%; max-width: var(--max-width-medium); }
 .max-width-text-narrow { width: 100%; max-width: var(--max-width-text-narrow); }
 .align-center { margin-left: auto; margin-right: auto; }
 

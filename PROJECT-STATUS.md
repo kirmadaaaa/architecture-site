@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 30 Nov 2026 — home Studio section built (desktop; tablet to do): SectionHeader component, stats, scroll-revealed statement (GSAP ScrollTrigger), CSS ticker. New tokens: --letter-spacing-tightest, font-size roles (eyebrow, section-heading, statement, stat)._
+_Last updated: 1 Dec 2026 — home Studio section: tablet (one column) and mobile (stats 1 × 4) layouts; new token --max-width-medium (35rem) + utility max-width-medium. Tablet reference screenshots not yet in docs/reference/._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -30,7 +30,7 @@ CLAUDE.md · PROJECT-STATUS.md
 | Page | URL | State |
 |---|---|---|
 | Navbar (component, every page) | — | Done: desktop, real links, mobile menu + animation, sticky on the home page (slides up once "Hartwell" reaches it, back down above that point). Not yet: active page |
-| Home | `/` | Hero built (desktop + tablet; phones to refine). Studio section built (desktop; tablet to do). Featured projects + latest journal: structure only |
+| Home | `/` | Hero built (desktop + tablet; phones to refine). Studio section built (desktop, tablet, mobile). Featured projects + latest journal: structure only |
 | Work | `/projects` | Done (intro text placeholder) |
 | Projects template | `/projects/[slug]` | Done |
 | Categories template | `/categories/[slug]` | Done |
