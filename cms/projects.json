@@ -58,16 +58,16 @@
     "featured": true,
     "order": 2,
     "hero_image": {
-      "src": "/images/projects/alberto-apartment/hero.svg",
-      "alt": "Alberto Apartment – hero"
+      "src": "/images/projects/alberto-apartment/hero.jpg",
+      "alt": "A six-storey brick apartment building at dusk with tall lit windows, timber-lined balconies with planters and a glass entrance marked Alberto, on a tree-lined street with parked cars and people walking."
     },
     "cover_image": {
-      "src": "/images/projects/alberto-apartment/cover.svg",
-      "alt": "Alberto Apartment – cover"
+      "src": "/images/projects/alberto-apartment/cover.jpg",
+      "alt": "A wide street view at dusk of the brick apartment building with stacked timber balconies and planted terraces, its lit entrance and the tree-lined pavement in front."
     },
     "floor_plan": {
-      "src": "/images/projects/alberto-apartment/floor-plan.svg",
-      "alt": "Alberto Apartment – floor plan"
+      "src": "/images/projects/alberto-apartment/floor-plan.jpg",
+      "alt": "Floor plan of a two-bedroom apartment: a master bedroom with en-suite bathroom and walk-in closet, a second bedroom, a guest bathroom, and an open living area and kitchen opening onto a long planted balcony."
     },
     "summary": "A full interior redesign of a 1930s apartment, replacing a maze of small rooms with calm, connected space.",
     "one_liner": "A compact city apartment reorganised around one long wall of oak joinery.",
@@ -78,24 +78,24 @@
     "description": "<p>The original plan was a sequence of dark corridors and closed rooms. By removing two non-structural walls, the kitchen, dining and living areas now share one bright space with views to the courtyard.</p><p>A continuous oak wall hides storage, a desk and a folding bed, so the apartment adapts easily between daily life and guests.</p>",
     "gallery": [
       {
-        "src": "/images/projects/alberto-apartment/gallery-1.svg",
-        "alt": "Alberto Apartment – image 1"
+        "src": "/images/projects/alberto-apartment/gallery-1.jpg",
+        "alt": "A living room with a grey corner sofa in front of an exposed brick wall, floor-to-ceiling windows on the left, oak shelving, a timber ceiling with track lights and the dining table beyond."
       },
       {
-        "src": "/images/projects/alberto-apartment/gallery-2.svg",
-        "alt": "Alberto Apartment – image 2"
+        "src": "/images/projects/alberto-apartment/gallery-2.jpg",
+        "alt": "A kitchen with grey and oak cabinets, a white marble island with three wooden stools, and a dining table with oak chairs under pendant lights and a timber ceiling."
       },
       {
-        "src": "/images/projects/alberto-apartment/gallery-3.svg",
-        "alt": "Alberto Apartment – image 3"
+        "src": "/images/projects/alberto-apartment/gallery-3.jpg",
+        "alt": "A bedroom with a timber-panelled wall between brick columns, a bed with grey and cream linen, and a sliding glass door with sheer curtains onto a planted balcony."
       },
       {
-        "src": "/images/projects/alberto-apartment/gallery-4.svg",
-        "alt": "Alberto Apartment – image 4"
+        "src": "/images/projects/alberto-apartment/gallery-4.jpg",
+        "alt": "A home office with a long oak desk against an exposed brick wall with open shelves, a dark armchair by tall windows onto a planted balcony, and a timber ceiling."
       },
       {
-        "src": "/images/projects/alberto-apartment/gallery-5.svg",
-        "alt": "Alberto Apartment – image 5"
+        "src": "/images/projects/alberto-apartment/gallery-5.jpg",
+        "alt": "A bathroom with a freestanding white tub beside a glass door onto a balcony, a dark stone walk-in shower, a double oak vanity and backlit round mirrors on an exposed brick wall."
       }
     ],
     "architecture": "Studio Alder & Pine",
