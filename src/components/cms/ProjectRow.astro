@@ -124,31 +124,44 @@ const facts = [
     font-size: var(--font-size-body-large);
   }
 
-  /* Tablet and below: one column — image (5:4, like the hero image on tablet) with its
-     caption, name, facts (2 × 2) with a dashed line under them, "View project" */
+  /* Tablet and below: one column — media block, name, facts (2 × 2) with a dashed line
+     under them, "View project".
+     The 5:4 ratio is on the whole media block (image + caption bar): the caption keeps its
+     natural height and the image fills the rest, so a longer caption makes the image
+     shorter, never the block taller. */
   @media (max-width: 991px) {
     .project-row_component {
       grid-template-columns: minmax(0, 1fr);
     }
-    .project-row_image-wrapper {
+    .project-row_media {
+      display: flex;
+      flex-direction: column;
       aspect-ratio: 5 / 4;
+    }
+    .project-row_image-wrapper {
+      flex: 1;
+      min-height: 0;
+      aspect-ratio: auto;
+    }
+    .project-row_caption {
+      flex: none;
     }
     .project-row_facts {
       margin: var(--spacing-large) 0;
       border-bottom: var(--border-width-hairline) dashed var(--border-primary);
     }
   }
-  /* Mobile portrait: square image, facts in one column × 4 rows; the caption stacks
-     (name above the one-liner) so a long name can't push the text out of the bar */
+  /* Mobile portrait: square media block, facts in one column × 4 rows. The caption bar
+     shows only the one-liner, full width (the name is the title right below). */
   @media (max-width: 479px) {
-    .project-row_image-wrapper {
+    .project-row_media {
       aspect-ratio: 1 / 1;
     }
-    .project-row_caption {
-      flex-direction: column;
-      gap: var(--spacing-xxsmall);
+    .project-row_caption-name {
+      display: none;
     }
     .project-row_caption-text {
+      flex: 1;
       text-align: left;
     }
     .project-row_facts {
