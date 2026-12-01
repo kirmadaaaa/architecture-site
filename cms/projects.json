@@ -160,12 +160,12 @@
     "featured": true,
     "order": 4,
     "hero_image": {
-      "src": "/images/projects/terrace-house/hero.svg",
-      "alt": "Terrace House – hero"
+      "src": "/images/projects/terrace-house/hero.jpg",
+      "alt": "A white Mediterranean house with stacked terraces behind white balustrades, terracotta roof edges, a canvas awning and potted plants, under a pale sky."
     },
     "cover_image": {
-      "src": "/images/projects/terrace-house/cover.svg",
-      "alt": "Terrace House – cover"
+      "src": "/images/projects/terrace-house/cover.jpg",
+      "alt": "A white concrete house seen from above, with a planted roof terrace under a steel pergola, a timber table and black railings, among trees and city rooftops."
     },
     "floor_plan": {
       "src": "/images/projects/terrace-house/floor-plan.svg",
@@ -180,24 +180,20 @@
     "description": "<p>On a tight plot with a steep fall to the river, the house is organised as a stack of floors that each open onto their own terrace.</p><p>Planting on every level cools the house in summer and softens the view from the street above.</p>",
     "gallery": [
       {
-        "src": "/images/projects/terrace-house/gallery-1.svg",
-        "alt": "Terrace House – image 1"
+        "src": "/images/projects/terrace-house/gallery-1.jpg",
+        "alt": "A covered timber balcony with a red armchair and potted plants, bamboo blinds overhead and a view of green hills and rooftops, framed by a glass door."
       },
       {
-        "src": "/images/projects/terrace-house/gallery-2.svg",
-        "alt": "Terrace House – image 2"
+        "src": "/images/projects/terrace-house/gallery-2.jpg",
+        "alt": "A view down into a whitewashed courtyard with a dark wooden bench, potted plants and a timber stair balustrade."
       },
       {
-        "src": "/images/projects/terrace-house/gallery-3.svg",
-        "alt": "Terrace House – image 3"
+        "src": "/images/projects/terrace-house/gallery-3.jpg",
+        "alt": "A long ground-floor room with weathered blue plaster walls, a patterned tile floor, a green leather sofa and tables leading to a glazed wall and door onto a planted courtyard."
       },
       {
-        "src": "/images/projects/terrace-house/gallery-4.svg",
-        "alt": "Terrace House – image 4"
-      },
-      {
-        "src": "/images/projects/terrace-house/gallery-5.svg",
-        "alt": "Terrace House – image 5"
+        "src": "/images/projects/terrace-house/gallery-4.jpg",
+        "alt": "A dining room seen from the stairs, with mixed wooden chairs around tables and an arched glass door onto a small balcony."
       }
     ],
     "architecture": "Atelier Costa Menezes",
