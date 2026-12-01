@@ -254,12 +254,12 @@
     "featured": false,
     "order": 6,
     "hero_image": {
-      "src": "/images/projects/stone-house/hero.svg",
-      "alt": "Stone House – hero"
+      "src": "/images/projects/stone-house/hero.jpg",
+      "alt": "A long stone farmhouse built of rounded river stones, with a corrugated metal roof, a small dormer window and a covered veranda, set in a garden below wooded hills at dusk."
     },
     "cover_image": {
-      "src": "/images/projects/stone-house/cover.svg",
-      "alt": "Stone House – cover"
+      "src": "/images/projects/stone-house/cover.jpg",
+      "alt": "A street of old stone houses with tiled roofs, bright blue wooden shutters and an arched blue front door."
     },
     "floor_plan": {
       "src": "/images/projects/stone-house/floor-plan.svg",
@@ -274,20 +274,20 @@
     "description": "<p>When the team arrived, half of the farmhouse had collapsed. Every fallen stone was catalogued and reused, so the rebuilt walls match the original in colour and texture.</p><p>Inside, lime plaster and terracotta floors keep the rooms cool, and a new oak staircase is the only obviously modern element.</p>",
     "gallery": [
       {
-        "src": "/images/projects/stone-house/gallery-1.svg",
-        "alt": "Stone House – image 1"
+        "src": "/images/projects/stone-house/gallery-1.jpg",
+        "alt": "A two-storey stone house with a tiled roof, timber windows and a panelled wooden front door, with ivy, palms and potted cacti along its base under a clear sky."
       },
       {
-        "src": "/images/projects/stone-house/gallery-2.svg",
-        "alt": "Stone House – image 2"
+        "src": "/images/projects/stone-house/gallery-2.jpg",
+        "alt": "A stone house wall with turquoise shutters, a small iron balcony and a turquoise timber bay window above, beside pink bougainvillea on a cobbled lane."
       },
       {
-        "src": "/images/projects/stone-house/gallery-3.svg",
-        "alt": "Stone House – image 3"
+        "src": "/images/projects/stone-house/gallery-3.jpg",
+        "alt": "A stone house on a rocky shoreline above dark blue water, framed by green shrubs and a blue sky."
       },
       {
-        "src": "/images/projects/stone-house/gallery-4.svg",
-        "alt": "Stone House – image 4"
+        "src": "/images/projects/stone-house/gallery-4.jpg",
+        "alt": "A room with rough stone walls, built-in timber benches with woven cushions around a low table, and a deep-set window onto a garden."
       }
     ],
     "architecture": "Studio Alder & Pine",
