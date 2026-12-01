@@ -65,17 +65,27 @@ const facts = [
     padding-bottom: var(--spacing-large);
   }
 
-  /* Left: image (component-specific 7:5 frame) with the caption bar under it */
-  .project-row_image-wrapper {
+  /* Left: the media block (image + caption bar) has one aspect ratio as a whole:
+     7:5 on desktop, 5:4 on tablet, 1:1 on mobile (component-specific values).
+     The caption keeps its natural height and the image fills the rest, so a longer
+     caption makes the image shorter, never the block taller. */
+  .project-row_media {
+    display: flex;
+    flex-direction: column;
     aspect-ratio: 7 / 5;
+  }
+  .project-row_image-wrapper {
+    flex: 1;
+    min-height: 0;
     overflow: hidden;
   }
   .project-row_caption {
+    flex: none;
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: var(--spacing-medium);
-    padding: var(--spacing-medium);
+    padding: var(--spacing-xsmall) var(--spacing-small);
   }
   /* The name stays on one line; the one-liner wraps beside it */
   .project-row_caption-name {
@@ -124,27 +134,14 @@ const facts = [
     font-size: var(--font-size-body-large);
   }
 
-  /* Tablet and below: one column — media block, name, facts (2 × 2) with a dashed line
-     under them, "View project".
-     The 5:4 ratio is on the whole media block (image + caption bar): the caption keeps its
-     natural height and the image fills the rest, so a longer caption makes the image
-     shorter, never the block taller. */
+  /* Tablet and below: one column — media block (5:4), name, facts (2 × 2) with a dashed
+     line under them, "View project" */
   @media (max-width: 991px) {
     .project-row_component {
       grid-template-columns: minmax(0, 1fr);
     }
     .project-row_media {
-      display: flex;
-      flex-direction: column;
       aspect-ratio: 5 / 4;
-    }
-    .project-row_image-wrapper {
-      flex: 1;
-      min-height: 0;
-      aspect-ratio: auto;
-    }
-    .project-row_caption {
-      flex: none;
     }
     .project-row_facts {
       margin: var(--spacing-large) 0;
