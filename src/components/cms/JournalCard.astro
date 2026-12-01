@@ -14,7 +14,7 @@ const meta = [category, formatDate(date)].filter(Boolean).join(" · ");
 
 <a href={`/journal/${slug}`} class="journal_card">
   <div class="journal_card-image-wrapper">
-    <CmsImage image={cover_image} />
+    <CmsImage image={cover_image} sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw" />
   </div>
   {meta && <div class="text-size-caption text-style-allcaps text-color-muted">{meta}</div>}
   <h3 class="heading-style-h5">{name}</h3>

@@ -55,7 +55,7 @@ const credits = [
     <div class="padding-global">
       <div class="container-large">
         <div class="project-hero_image-wrapper margin-top margin-xlarge">
-          <CmsImage image={p.hero_image} eager />
+          <CmsImage image={p.hero_image} sizes="(min-width: 1680px) 1600px, 100vw" priority />
         </div>
       </div>
     </div>
@@ -102,7 +102,7 @@ const credits = [
           <div class="project-gallery_list">
             {p.gallery.map((image) => (
               <div class="project-gallery_item">
-                <CmsImage image={image} />
+                <CmsImage image={image} sizes="(min-width: 768px) 50vw, 100vw" />
               </div>
             ))}
           </div>
@@ -119,7 +119,7 @@ const credits = [
           <div class="padding-section-medium">
             <h2 class="heading-style-h4 margin-bottom margin-large">Floor plan</h2>
             <div class="project-plan_image-wrapper">
-              <CmsImage image={p.floor_plan} fit="contain" />
+              <CmsImage image={p.floor_plan} fit="contain" sizes="(min-width: 1680px) 1600px, 100vw" />
             </div>
           </div>
         </div>

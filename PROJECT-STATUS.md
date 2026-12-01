@@ -11,10 +11,10 @@ Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design
 ```
 cms/          CMS data (*.json), pages/global.json (shared text), schema.json, CMS-RULES.md, HOW-TO-EDIT.md
 docs/         design-tokens.md (styling source of truth)
-public/       favicon, images/projects/<slug>/, images/journal/<slug>/ (CMS images only)
+public/       favicon only
 src/
   components/ global/ (Navbar, MobileMenu, IconArrow, Footer, PageHeader, SectionHeader) · cms/ (cards, ProjectRow, CollectionList, CmsImage, CategoryFilter)
-  assets/     images/ (static images for pages, optimised by Astro; list: images.md)
+  assets/     images/ (static page images; list: images.md) · cms/<collection>/<slug>/ (CMS images, `@cms/` in the JSON)
   layouts/    BaseLayout.astro
   lib/        cms.ts (sorting, filters, date/area formats) · global.ts (reads global.json) · gsap.ts (GSAP + ScrollTrigger, registered once)
   pages/      all pages + CMS templates
@@ -52,7 +52,7 @@ CLAUDE.md · PROJECT-STATUS.md
 - Font: Fontsource Bricolage Grotesque; the Outline font is replaced by `.text-style-outline`.
 - CMS JSON is loaded with Astro's `file()` loader; slug = item ID. Projects sort by `order`, journal newest first, categories as listed.
 - Work page lives at `/projects` (nav label "Work"); `/work` returns 404 (site not live, so no redirect).
-- All CMS images follow one rule, no exceptions: `public/images/<collection>/<slug>/` (journal cover = `cover.svg`).
+- All CMS images follow one rule: `src/assets/cms/<collection>/<slug>/`, `src` = `@cms/<collection>/<slug>/<file>`, max 2400px long edge. Rendered by `CmsImage` with astro:assets (WebP, widths 480–2400, `sizes` per usage).
 - Static page text stays in page code. Moving it out needs the owner's OK and goes to `cms/pages/<page>.json` (shared text: `cms/pages/global.json`). No `cms/site.json`.
 - Studio name: Hartwell & Kessler. Navbar: no side padding (logo carries `--padding-global` left, `--spacing-medium` right), menu flush right; items 11rem wide × min 5rem tall, uppercase; Contact is marked `"accent": true` in global.json and has no border against the screen edge.
 - Token rule: colors, type, spacing, borders, radius, motion always use tokens; sizes used by one component only (e.g. nav item width) are set on its class. Ask when unsure.

@@ -40,7 +40,7 @@ const meta = [j.category, formatDate(j.date)].filter(Boolean).join(" · ");
         <div class="padding-global">
           <div class="container-large">
             <div class="journal-cover_image-wrapper margin-top margin-xlarge">
-              <CmsImage image={j.cover_image} eager />
+              <CmsImage image={j.cover_image} sizes="(min-width: 1680px) 1600px, 100vw" priority />
             </div>
           </div>
         </div>

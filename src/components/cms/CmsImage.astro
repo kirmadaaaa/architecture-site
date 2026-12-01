@@ -1,22 +1,37 @@
 ---
-// COMPONENT: CmsImage — renders a CMS image field { src, alt }.
+// COMPONENT: CmsImage — renders a CMS image field { src, alt } with Astro's <Image>.
+// The file lives in src/assets/cms/<collection>/<slug>/ (src in the JSON starts with @cms/).
+// Astro makes several widths (480 → 2400, never larger than the original) in WebP; the
+// browser picks the smallest one that fills the space, using `sizes`.
 // Always outputs the alt text. If the field is empty, shows a grey placeholder.
 // Size it with a wrapper (e.g. an aspect-ratio wrapper class) around it.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
 interface Props {
-  image?: { src: string; alt: string };
+  image?: { src: ImageMetadata; alt: string };
   fit?: "cover" | "contain"; // cover = crop to fill, contain = show whole image (floor plans)
-  eager?: boolean; // true for above-the-fold images (hero)
+  sizes?: string; // how wide the image shows, e.g. "(min-width: 768px) 50vw, 100vw"
+  eager?: boolean; // true for above-the-fold images
+  priority?: boolean; // true for the page's main (LCP) image: fetchpriority="high"
 }
-const { image, fit = "cover", eager = false } = Astro.props;
+const { image, fit = "cover", sizes = "100vw", eager = false, priority = false } = Astro.props;
+
+const WIDTHS = [480, 800, 1200, 1600, 2400];
+const isSvg = image?.src.format === "svg"; // placeholders: passed through as they are
+const widths = image && !isSvg ? [...WIDTHS.filter((w) => w < image.src.width), Math.min(image.src.width, 2400)] : undefined;
 ---
 
 {
   image ? (
-    <img
+    <Image
       src={image.src}
       alt={image.alt}
+      widths={widths}
+      sizes={isSvg ? undefined : sizes}
       class={fit === "contain" ? "image-contain" : "image-cover"}
-      loading={eager ? "eager" : "lazy"}
+      loading={eager || priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : undefined}
       decoding="async"
     />
   ) : (

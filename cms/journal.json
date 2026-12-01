@@ -3,7 +3,7 @@
     "name": "Room After Sunset",
     "slug": "room-after-sunset",
     "cover_image": {
-      "src": "/images/journal/room-after-sunset/cover.svg",
+      "src": "@cms/journal/room-after-sunset/cover.svg",
       "alt": "Room After Sunset"
     },
     "category": "Light",
@@ -15,7 +15,7 @@
     "name": "The Stone That Was Already There",
     "slug": "the-stone-that-was-already-there",
     "cover_image": {
-      "src": "/images/journal/the-stone-that-was-already-there/cover.svg",
+      "src": "@cms/journal/the-stone-that-was-already-there/cover.svg",
       "alt": "The Stone That Was Already There"
     },
     "category": "Materials",
@@ -27,7 +27,7 @@
     "name": "Every House Is Built Twice",
     "slug": "every-house-is-built-twice",
     "cover_image": {
-      "src": "/images/journal/every-house-is-built-twice/cover.svg",
+      "src": "@cms/journal/every-house-is-built-twice/cover.svg",
       "alt": "Every House Is Built Twice"
     },
     "category": "Process",

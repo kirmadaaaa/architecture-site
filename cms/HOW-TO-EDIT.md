@@ -4,9 +4,11 @@ All projects, journal entries and categories live in three files in this `cms/` 
 
 | Collection | File | Images go in |
 |---|---|---|
-| Projects | `cms/projects.json` | `public/images/projects/<slug>/` |
-| Journal | `cms/journal.json` | `public/images/journal/<slug>/` |
+| Projects | `cms/projects.json` | `src/assets/cms/projects/<slug>/` |
+| Journal | `cms/journal.json` | `src/assets/cms/journal/<slug>/` |
 | Categories | `cms/categories.json` | (no images) |
+
+**Image size:** photos can be large, but keep them at most 2400px on their longest side (JPG). The site makes the smaller sizes and the fast WebP versions by itself, like Webflow does.
 
 `cms/schema.json` lists every field, its type and any help text. Check it when you're unsure what a field expects.
 
@@ -26,7 +28,7 @@ All projects, journal entries and categories live in three files in this `cms/` 
 ## Add a project
 
 1. **Pick a slug.** Lowercase, words joined with hyphens, unique: `lake-house`. It becomes the page URL: `/projects/lake-house`.
-2. **Add the images** in a new folder `public/images/projects/lake-house/`. Suggested names:
+2. **Add the images** in a new folder `src/assets/cms/projects/lake-house/`. Suggested names:
    `hero.jpg`, `cover.jpg`, `floor-plan.jpg`, `gallery-1.jpg`, `gallery-2.jpg` …
 3. **Copy an existing project** in `cms/projects.json` (from its `{` to its matching `}`), paste it where you want it, and put a comma between it and its neighbour.
 4. **Change every field** in the copy:
@@ -37,7 +39,7 @@ All projects, journal entries and categories live in three files in this `cms/` 
 | `slug` | The slug from step 1 |
 | `featured` | `true` to show it on the home page, otherwise `false` |
 | `order` | Position on the Work page: `1` shows first. Renumber the others if needed. |
-| `hero_image`, `cover_image`, `floor_plan` | `{ "src": "/images/projects/lake-house/hero.jpg", "alt": "Describe the image" }`. `src` starts at `/images/`, without `public`. |
+| `hero_image`, `cover_image`, `floor_plan` | `{ "src": "@cms/projects/lake-house/hero.jpg", "alt": "Describe the image" }`. `src` starts with `@cms/`, which is short for `src/assets/cms/`. A wrong path stops the site with an error naming the image. |
 | `summary` | One or two sentences (used for search engines and listings) |
 | `one_liner` | One short sentence shown under the title |
 | `location` | e.g. `"Lake Como, Italy"` |
@@ -57,21 +59,21 @@ Change the field in `cms/projects.json` and save. To **reorder** projects, chang
 
 ## Remove a project
 
-Delete its whole `{ … }` block from `cms/projects.json` (and the comma before or after it), then delete its folder in `public/images/projects/`.
+Delete its whole `{ … }` block from `cms/projects.json` (and the comma before or after it), then delete its folder in `src/assets/cms/projects/`.
 
 ---
 
 ## Add a journal entry
 
 1. Pick a slug, e.g. `building-with-clay`.
-2. Put the cover image in a new folder `public/images/journal/building-with-clay/`, named `cover.jpg`.
+2. Put the cover image in a new folder `src/assets/cms/journal/building-with-clay/`, named `cover.jpg`.
 3. Copy an existing entry in `cms/journal.json` and change:
 
 | Field | What to enter |
 |---|---|
 | `name` | Title |
 | `slug` | The slug |
-| `cover_image` | `{ "src": "/images/journal/building-with-clay/cover.jpg", "alt": "Describe the image" }` |
+| `cover_image` | `{ "src": "@cms/journal/building-with-clay/cover.jpg", "alt": "Describe the image" }` |
 | `category` | Exactly one of `"Process"`, `"Materials"`, `"Light"`, `"Essay"`. This is a fixed option list, not linked to the project categories. |
 | `date` | `"2026-11-30T09:00:00Z"` (year-month-day, then the time). Shown as "30 November 2026". |
 | `summary` | One or two sentences, shown on cards and under the title |
@@ -135,7 +137,7 @@ Images used directly on pages (home hero, studio, services, about) are not CMS i
 4. Claude then moves the images into `src/assets/images/`, empties the inbox and updates `images.md`.
 5. To use one, ask for it by name or description, e.g. "use the living room photo in the studio hero".
 
-Don't put these images in `public/images/`. That folder is only for CMS items, and images there aren't optimised.
+Don't put these images in `src/assets/cms/` either. That folder is only for CMS items (projects and journal).
 
 ---
 
@@ -157,7 +159,7 @@ Don't put these images in `public/images/`. That folder is only for CMS items, a
 Saving updates your local preview only. To put the changes online, commit and push in the VS Code terminal:
 
 ```
-git add cms public/images
+git add cms src/assets
 git commit -m "Add Lake House project"
 git push
 ```

@@ -5,15 +5,15 @@
     "featured": true,
     "order": 1,
     "hero_image": {
-      "src": "/images/projects/mountain-house/hero.jpg",
+      "src": "@cms/projects/mountain-house/hero.jpg",
       "alt": "A two-storey mountain house at dusk with glowing floor-to-ceiling windows, a stone chimney wall and dark timber cladding under a snow-covered flat roof, set among snowy pines."
     },
     "cover_image": {
-      "src": "/images/projects/mountain-house/cover.jpg",
+      "src": "@cms/projects/mountain-house/cover.jpg",
       "alt": "A two-storey mountain house at dusk with glowing floor-to-ceiling windows, a stone chimney wall and dark timber cladding under a snow-covered flat roof, set among snowy pines."
     },
     "floor_plan": {
-      "src": "/images/projects/mountain-house/floor-plan.jpg",
+      "src": "@cms/projects/mountain-house/floor-plan.jpg",
       "alt": "Hand-drawn floor plan of the main and upper levels, showing two great rooms around a central stone fireplace, the kitchen and dining area, guest and master suites, a mudroom and an outdoor terrace with a fire pit."
     },
     "summary": "A family home set into a steep alpine hillside, built from local larch and quarried stone.",
@@ -25,23 +25,23 @@
     "description": "<p>The house steps down the hillside in three stone-based volumes, each topped by a low timber roof that reads as a continuation of the surrounding slope. Rooms are arranged so that every living space looks out across the valley.</p><p>Larch cladding was sourced within thirty kilometres of the site. Inside, thick stone walls hold heat from the wood stove through the night, keeping energy use low through long winters.</p>",
     "gallery": [
       {
-        "src": "/images/projects/mountain-house/gallery-1.jpg",
+        "src": "@cms/projects/mountain-house/gallery-1.jpg",
         "alt": "An aerial view at sunset of the house among snow-covered pines and aspens, with a frozen creek winding through the valley towards snowy peaks."
       },
       {
-        "src": "/images/projects/mountain-house/gallery-2.jpg",
+        "src": "@cms/projects/mountain-house/gallery-2.jpg",
         "alt": "A double-height living room with a tall stone fireplace, a grey sectional sofa and sheepskin armchairs on a wool rug, a gallery landing above and the kitchen beyond."
       },
       {
-        "src": "/images/projects/mountain-house/gallery-3.jpg",
+        "src": "@cms/projects/mountain-house/gallery-3.jpg",
         "alt": "A kitchen with a dark marble waterfall island and four wooden stools, walnut cabinets, a timber-beamed ceiling and sliding glass doors onto a snowy terrace."
       },
       {
-        "src": "/images/projects/mountain-house/gallery-4.jpg",
+        "src": "@cms/projects/mountain-house/gallery-4.jpg",
         "alt": "A bathroom with a freestanding white tub beside a full-height window onto snowy pines, a double vanity with backlit round mirrors and a glass walk-in shower."
       },
       {
-        "src": "/images/projects/mountain-house/gallery-5.jpg",
+        "src": "@cms/projects/mountain-house/gallery-5.jpg",
         "alt": "A mudroom with a stone wall and window, a timber bench with ski boots and skis, and built-in walnut lockers with coat hooks and wicker baskets."
       }
     ],
@@ -58,15 +58,15 @@
     "featured": true,
     "order": 2,
     "hero_image": {
-      "src": "/images/projects/alberto-apartment/hero.jpg",
+      "src": "@cms/projects/alberto-apartment/hero.jpg",
       "alt": "A six-storey brick apartment building at dusk with tall lit windows, timber-lined balconies with planters and a glass entrance marked Alberto, on a tree-lined street with parked cars and people walking."
     },
     "cover_image": {
-      "src": "/images/projects/alberto-apartment/cover.jpg",
+      "src": "@cms/projects/alberto-apartment/cover.jpg",
       "alt": "A wide street view at dusk of the brick apartment building with stacked timber balconies and planted terraces, its lit entrance and the tree-lined pavement in front."
     },
     "floor_plan": {
-      "src": "/images/projects/alberto-apartment/floor-plan.jpg",
+      "src": "@cms/projects/alberto-apartment/floor-plan.jpg",
       "alt": "Floor plan of a two-bedroom apartment: a master bedroom with en-suite bathroom and walk-in closet, a second bedroom, a guest bathroom, and an open living area and kitchen opening onto a long planted balcony."
     },
     "summary": "A full interior redesign of a 1930s apartment, replacing a maze of small rooms with calm, connected space.",
@@ -78,23 +78,23 @@
     "description": "<p>The original plan was a sequence of dark corridors and closed rooms. By removing two non-structural walls, the kitchen, dining and living areas now share one bright space with views to the courtyard.</p><p>A continuous oak wall hides storage, a desk and a folding bed, so the apartment adapts easily between daily life and guests.</p>",
     "gallery": [
       {
-        "src": "/images/projects/alberto-apartment/gallery-1.jpg",
+        "src": "@cms/projects/alberto-apartment/gallery-1.jpg",
         "alt": "A living room with a grey corner sofa in front of an exposed brick wall, floor-to-ceiling windows on the left, oak shelving, a timber ceiling with track lights and the dining table beyond."
       },
       {
-        "src": "/images/projects/alberto-apartment/gallery-2.jpg",
+        "src": "@cms/projects/alberto-apartment/gallery-2.jpg",
         "alt": "A kitchen with grey and oak cabinets, a white marble island with three wooden stools, and a dining table with oak chairs under pendant lights and a timber ceiling."
       },
       {
-        "src": "/images/projects/alberto-apartment/gallery-3.jpg",
+        "src": "@cms/projects/alberto-apartment/gallery-3.jpg",
         "alt": "A bedroom with a timber-panelled wall between brick columns, a bed with grey and cream linen, and a sliding glass door with sheer curtains onto a planted balcony."
       },
       {
-        "src": "/images/projects/alberto-apartment/gallery-4.jpg",
+        "src": "@cms/projects/alberto-apartment/gallery-4.jpg",
         "alt": "A home office with a long oak desk against an exposed brick wall with open shelves, a dark armchair by tall windows onto a planted balcony, and a timber ceiling."
       },
       {
-        "src": "/images/projects/alberto-apartment/gallery-5.jpg",
+        "src": "@cms/projects/alberto-apartment/gallery-5.jpg",
         "alt": "A bathroom with a freestanding white tub beside a glass door onto a balcony, a dark stone walk-in shower, a double oak vanity and backlit round mirrors on an exposed brick wall."
       }
     ],
@@ -111,15 +111,15 @@
     "featured": false,
     "order": 3,
     "hero_image": {
-      "src": "/images/projects/brick-house/hero.jpg",
+      "src": "@cms/projects/brick-house/hero.jpg",
       "alt": "A red-brick end-of-terrace house with a slate roof, brick chimneys and small dark windows, lit by low evening sun against a blue sky."
     },
     "cover_image": {
-      "src": "/images/projects/brick-house/cover.jpg",
+      "src": "@cms/projects/brick-house/cover.jpg",
       "alt": "A row of tall red-brick townhouses with arched windows, small balconies and white dormers under a blue sky with white clouds."
     },
     "floor_plan": {
-      "src": "/images/projects/brick-house/floor-plan.svg",
+      "src": "@cms/projects/brick-house/floor-plan.svg",
       "alt": "Brick House – floor plan"
     },
     "summary": "A careful renovation that keeps the original brick structure and adds light, a courtyard and a new roof.",
@@ -131,23 +131,23 @@
     "description": "<p>The existing brick walls were sound, so the design keeps them. A cut through the middle of the plan creates a small courtyard that brings daylight into the deepest rooms.</p><p>New openings are framed in steel and set flush with the brick, so old and new can be told apart without competing.</p>",
     "gallery": [
       {
-        "src": "/images/projects/brick-house/gallery-1.jpg",
+        "src": "@cms/projects/brick-house/gallery-1.jpg",
         "alt": "A brick wall with a deep white concrete window screen of square openings, sharp tree shadows across it and a tiled roof overhang above."
       },
       {
-        "src": "/images/projects/brick-house/gallery-2.jpg",
+        "src": "@cms/projects/brick-house/gallery-2.jpg",
         "alt": "A hallway between exposed red-brick walls with a blue door frame and timber flooring, leading to an open kitchen and living area under a white timber ceiling."
       },
       {
-        "src": "/images/projects/brick-house/gallery-3.jpg",
+        "src": "@cms/projects/brick-house/gallery-3.jpg",
         "alt": "A kitchen and dining room against an exposed brick wall, with a tiled counter and rattan stools, open shelving, copper pendant lamps and a wooden dining table."
       },
       {
-        "src": "/images/projects/brick-house/gallery-4.jpg",
+        "src": "@cms/projects/brick-house/gallery-4.jpg",
         "alt": "A living room with an exposed brick wall, a daybed with a red throw and cushions, wood-and-blind shelving units and a desk by a tall window."
       },
       {
-        "src": "/images/projects/brick-house/gallery-5.jpg",
+        "src": "@cms/projects/brick-house/gallery-5.jpg",
         "alt": "A sitting area under a brick arch, with a tan leather sofa, a glass coffee table, a fiddle-leaf fig and tall windows onto trees."
       }
     ],
@@ -164,15 +164,15 @@
     "featured": true,
     "order": 4,
     "hero_image": {
-      "src": "/images/projects/terrace-house/hero.jpg",
+      "src": "@cms/projects/terrace-house/hero.jpg",
       "alt": "A white Mediterranean house with stacked terraces behind white balustrades, terracotta roof edges, a canvas awning and potted plants, under a pale sky."
     },
     "cover_image": {
-      "src": "/images/projects/terrace-house/cover.jpg",
+      "src": "@cms/projects/terrace-house/cover.jpg",
       "alt": "A white concrete house seen from above, with a planted roof terrace under a steel pergola, a timber table and black railings, among trees and city rooftops."
     },
     "floor_plan": {
-      "src": "/images/projects/terrace-house/floor-plan.svg",
+      "src": "@cms/projects/terrace-house/floor-plan.svg",
       "alt": "Terrace House – floor plan"
     },
     "summary": "A narrow urban house that gains space by turning its roof and setbacks into planted terraces.",
@@ -184,19 +184,19 @@
     "description": "<p>On a tight plot with a steep fall to the river, the house is organised as a stack of floors that each open onto their own terrace.</p><p>Planting on every level cools the house in summer and softens the view from the street above.</p>",
     "gallery": [
       {
-        "src": "/images/projects/terrace-house/gallery-1.jpg",
+        "src": "@cms/projects/terrace-house/gallery-1.jpg",
         "alt": "A covered timber balcony with a red armchair and potted plants, bamboo blinds overhead and a view of green hills and rooftops, framed by a glass door."
       },
       {
-        "src": "/images/projects/terrace-house/gallery-2.jpg",
+        "src": "@cms/projects/terrace-house/gallery-2.jpg",
         "alt": "A view down into a whitewashed courtyard with a dark wooden bench, potted plants and a timber stair balustrade."
       },
       {
-        "src": "/images/projects/terrace-house/gallery-3.jpg",
+        "src": "@cms/projects/terrace-house/gallery-3.jpg",
         "alt": "A long ground-floor room with weathered blue plaster walls, a patterned tile floor, a green leather sofa and tables leading to a glazed wall and door onto a planted courtyard."
       },
       {
-        "src": "/images/projects/terrace-house/gallery-4.jpg",
+        "src": "@cms/projects/terrace-house/gallery-4.jpg",
         "alt": "A dining room seen from the stairs, with mixed wooden chairs around tables and an arched glass door onto a small balcony."
       }
     ],
@@ -213,15 +213,15 @@
     "featured": false,
     "order": 5,
     "hero_image": {
-      "src": "/images/projects/pavilion-house/hero.jpg",
+      "src": "@cms/projects/pavilion-house/hero.jpg",
       "alt": "A single-storey garden pavilion with floor-to-ceiling glass walls in red-brown timber frames under a grey tiled roof, set on a concrete plinth in a lawn shaded by trees."
     },
     "cover_image": {
-      "src": "/images/projects/pavilion-house/cover.jpg",
+      "src": "@cms/projects/pavilion-house/cover.jpg",
       "alt": "A timber pavilion with a grey tiled roof and full-height glazing in red-brown frames over paper screens, beside a lawn and tall trees."
     },
     "floor_plan": {
-      "src": "/images/projects/pavilion-house/floor-plan.svg",
+      "src": "@cms/projects/pavilion-house/floor-plan.svg",
       "alt": "Pavilion House – floor plan"
     },
     "summary": "A house in the pines, divided into small pavilions to keep every room close to the outdoors.",
@@ -233,15 +233,15 @@
     "description": "<p>Instead of one large volume, the house is split into five pavilions for sleeping, living, cooking, working and guests, linked by covered walkways under the pines.</p><p>Construction is currently on site. Completed photography will be added once the project is finished.</p>",
     "gallery": [
       {
-        "src": "/images/projects/pavilion-house/gallery-1.jpg",
+        "src": "@cms/projects/pavilion-house/gallery-1.jpg",
         "alt": "A shaded covered walkway with dark timber columns and carved lattice panels, a terracotta tile floor and a view out to bamboo and trees."
       },
       {
-        "src": "/images/projects/pavilion-house/gallery-2.jpg",
+        "src": "@cms/projects/pavilion-house/gallery-2.jpg",
         "alt": "A courtyard with a long covered walkway of red and green timber columns and decorative window openings in white walls, around a rock garden and still pond."
       },
       {
-        "src": "/images/projects/pavilion-house/gallery-3.jpg",
+        "src": "@cms/projects/pavilion-house/gallery-3.jpg",
         "alt": "A light-filled open-plan room with a white timber ceiling and beams, a dining table and sofa on checked rugs, a wood stove and glass walls onto a snowy garden."
       }
     ],
@@ -258,15 +258,15 @@
     "featured": false,
     "order": 6,
     "hero_image": {
-      "src": "/images/projects/stone-house/hero.jpg",
+      "src": "@cms/projects/stone-house/hero.jpg",
       "alt": "A long stone farmhouse built of rounded river stones, with a corrugated metal roof, a small dormer window and a covered veranda, set in a garden below wooded hills at dusk."
     },
     "cover_image": {
-      "src": "/images/projects/stone-house/cover.jpg",
+      "src": "@cms/projects/stone-house/cover.jpg",
       "alt": "A street of old stone houses with tiled roofs, bright blue wooden shutters and an arched blue front door."
     },
     "floor_plan": {
-      "src": "/images/projects/stone-house/floor-plan.svg",
+      "src": "@cms/projects/stone-house/floor-plan.svg",
       "alt": "Stone House – floor plan"
     },
     "summary": "The renovation of a derelict hillside farmhouse, rebuilt with salvaged stone and lime plaster.",
@@ -278,19 +278,19 @@
     "description": "<p>When the team arrived, half of the farmhouse had collapsed. Every fallen stone was catalogued and reused, so the rebuilt walls match the original in colour and texture.</p><p>Inside, lime plaster and terracotta floors keep the rooms cool, and a new oak staircase is the only obviously modern element.</p>",
     "gallery": [
       {
-        "src": "/images/projects/stone-house/gallery-1.jpg",
+        "src": "@cms/projects/stone-house/gallery-1.jpg",
         "alt": "A two-storey stone house with a tiled roof, timber windows and a panelled wooden front door, with ivy, palms and potted cacti along its base under a clear sky."
       },
       {
-        "src": "/images/projects/stone-house/gallery-2.jpg",
+        "src": "@cms/projects/stone-house/gallery-2.jpg",
         "alt": "A stone house wall with turquoise shutters, a small iron balcony and a turquoise timber bay window above, beside pink bougainvillea on a cobbled lane."
       },
       {
-        "src": "/images/projects/stone-house/gallery-3.jpg",
+        "src": "@cms/projects/stone-house/gallery-3.jpg",
         "alt": "A stone house on a rocky shoreline above dark blue water, framed by green shrubs and a blue sky."
       },
       {
-        "src": "/images/projects/stone-house/gallery-4.jpg",
+        "src": "@cms/projects/stone-house/gallery-4.jpg",
         "alt": "A room with rough stone walls, built-in timber benches with woven cushions around a low table, and a deep-set window onto a garden."
       }
     ],

@@ -1,7 +1,7 @@
 # Static images
 
 Images used directly in pages (hero, studio, services, about). Not CMS images: those live in
-`public/images/<collection>/<slug>/` and are listed in the CMS JSON files.
+`src/assets/cms/<collection>/<slug>/` and are listed in the CMS JSON files.
 
 - File names: the first 6–8 meaningful words of the alt text in kebab-case (no "a", "the", "with", "and"…), e.g. `two-storey-house-timber-roof-glass-doors.jpg`; `-01`, `-02` added if two names would be the same. The full sentence is the alt text, in the table below.
 - New images: drop them in `assets-inbox/` (project root) and ask Claude to "process the inbox".

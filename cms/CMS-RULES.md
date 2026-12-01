@@ -19,7 +19,7 @@ Content for this site lives in `cms/*.json`, a simple file-based CMS modelled on
 - **featured: true** projects appear on the home page.
 - **status** (`Completed` / `In progress`) is shown on the project page.
 - **description** (projects) and **body** (journal) are rich text stored as HTML. Render as HTML and style with the type tokens.
-- **Images** are objects `{ "src": "/images/...", "alt": "..." }`. Always render the `alt` text. Images live in `public/images/`.
+- **Images** are objects `{ "src": "@cms/...", "alt": "..." }`. Always render the `alt` text. Images live in `src/assets/cms/<collection>/<slug>/`; `@cms/` is short for `src/assets/cms/`. Astro optimises them (responsive sizes, WebP).
 - **gallery** is an array of images. Counts vary (2–5), so the layout must work with any number.
 - **Credit fields** (`architecture`, `interiors`, `structural_engineer`, `landscape`, `photography`) are plain text. If empty, hide the row AND its label. Several projects are empty on purpose to test this.
 
@@ -34,14 +34,14 @@ Content for this site lives in `cms/*.json`, a simple file-based CMS modelled on
 ## Rules
 
 - Never edit `cms/*.json` unless asked.
-- Images in `public/images/` are SVG placeholders. Real photos will replace them at the same path.
+- Some images are still SVG placeholders (journal covers, most floor plans). Real photos replace them in the same folder; update the `src` if the extension changes (`.svg` → `.jpg`). Keep photos at most 2400px on the long edge.
 - All styling uses `design-tokens.md`; the CMS doesn't change that.
 - If the stack you've already set up handles content differently, keep the stack and adapt how the JSON is loaded. Ask before restructuring.
 
 ## Keep content separate from code
 - CMS collections (projects, journal, categories) live ONLY in cms/*.json. Never hard-code collection content in pages or components.
 - Code only reads collection content from cms/. Adding, changing, reordering or removing a project or journal entry must never require editing pages or components.
-- Adding a project or journal entry = add one entry to the JSON + its images in public/images/<collection>/<slug>/. Nothing else.
+- Adding a project or journal entry = add one entry to the JSON + its images in src/assets/cms/<collection>/<slug>/. Nothing else.
 - Keep one JSON file per collection, field names exactly as in cms/schema.json. If a field must be added or renamed, update schema.json first and tell me.
 - Keep the JSON readable: 2-space indentation, one item per entry, same field order as the schema.
 - Static page text (headings, intros, about, contact, footer) stays in the page code. Claude may suggest moving a page's text into its own file when it's worth it, but must ask before doing it.

@@ -51,7 +51,12 @@ Template pages, Variables, combo classes).
   `src/assets/images/`, the one static image folder for the whole site. Render them with Astro's
   `<Image>` / `<Picture>` (`astro:assets`): import the file, set `widths` + `sizes` for photos,
   `loading="eager"` only above the fold (lazy is the default). Never a plain `<img>` for them.
-- **CMS images** stay in `public/images/<collection>/<slug>/`; don't move or touch them.
+- **CMS images** live in `src/assets/cms/<collection>/<slug>/` (hero, cover, floor-plan,
+  gallery-N; journal: cover). In the JSON, `src` uses the `@cms/` alias, e.g.
+  `"@cms/projects/stone-house/hero.jpg"`. `content.config.ts` reads them with `image()` (a wrong
+  path stops the build) and `CmsImage` renders them with `astro:assets`: widths 480–2400, WebP,
+  a `sizes` hint per usage; the page's main image gets `priority` (eager + fetchpriority high).
+  Keep CMS photos at most 2400px on the long edge. Nothing goes in `public/images/` any more.
 - **`src/assets/images/images.md`** lists every static image: file name, alt text, short
   description, size, where it's used. Keep it updated. When the owner asks for an image by name or
   description, take it and its alt text from this list. Alt text is never empty, unless the owner
@@ -101,7 +106,7 @@ Template pages, Variables, combo classes).
 | Interactions (IX2 timelines) | `<script>` in the component, e.g. `MobileMenu.astro`. Scroll-driven ones use GSAP + ScrollTrigger from `src/lib/gsap.ts` (registered once) |
 | Shared text (studio name, nav, footer) | `cms/pages/global.json`, read by `src/lib/global.ts` |
 | CMS fields (source of truth) | `cms/schema.json` |
-| CMS items | `cms/<collection>.json` + images in `public/images/<collection>/<slug>/` |
+| CMS items | `cms/<collection>.json` + images in `src/assets/cms/<collection>/<slug>/` (`@cms/…` in the JSON) |
 | Static images (Assets panel) | `src/assets/images/` + list in `images.md`; new ones via `assets-inbox/` |
 | How the JSON is loaded | `src/content.config.ts` (mirrors schema.json) |
 | Collection List sort / filter, display formats | `src/lib/cms.ts` |
