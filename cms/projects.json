@@ -213,12 +213,12 @@
     "featured": false,
     "order": 5,
     "hero_image": {
-      "src": "/images/projects/pavilion-house/hero.svg",
-      "alt": "Pavilion House – hero"
+      "src": "/images/projects/pavilion-house/hero.jpg",
+      "alt": "A single-storey garden pavilion with floor-to-ceiling glass walls in red-brown timber frames under a grey tiled roof, set on a concrete plinth in a lawn shaded by trees."
     },
     "cover_image": {
-      "src": "/images/projects/pavilion-house/cover.svg",
-      "alt": "Pavilion House – cover"
+      "src": "/images/projects/pavilion-house/cover.jpg",
+      "alt": "A timber pavilion with a grey tiled roof and full-height glazing in red-brown frames over paper screens, beside a lawn and tall trees."
     },
     "floor_plan": {
       "src": "/images/projects/pavilion-house/floor-plan.svg",
@@ -233,12 +233,16 @@
     "description": "<p>Instead of one large volume, the house is split into five pavilions for sleeping, living, cooking, working and guests, linked by covered walkways under the pines.</p><p>Construction is currently on site. Completed photography will be added once the project is finished.</p>",
     "gallery": [
       {
-        "src": "/images/projects/pavilion-house/gallery-1.svg",
-        "alt": "Pavilion House – image 1"
+        "src": "/images/projects/pavilion-house/gallery-1.jpg",
+        "alt": "A shaded covered walkway with dark timber columns and carved lattice panels, a terracotta tile floor and a view out to bamboo and trees."
       },
       {
-        "src": "/images/projects/pavilion-house/gallery-2.svg",
-        "alt": "Pavilion House – image 2"
+        "src": "/images/projects/pavilion-house/gallery-2.jpg",
+        "alt": "A courtyard with a long covered walkway of red and green timber columns and decorative window openings in white walls, around a rock garden and still pond."
+      },
+      {
+        "src": "/images/projects/pavilion-house/gallery-3.jpg",
+        "alt": "A light-filled open-plan room with a white timber ceiling and beams, a dining table and sofa on checked rugs, a wood stove and glass walls onto a snowy garden."
       }
     ],
     "architecture": "Taller Serra",
