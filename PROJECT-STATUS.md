@@ -63,7 +63,6 @@ CLAUDE.md · PROJECT-STATUS.md
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions
-- ProjectRow on small desktops (992–~1250px): the 7:5 media block is shorter than the text column, so "View project" ends below the caption bar (~70px at 1100, ~110px at 992). Options: let the block grow to the row height there, or tighten the text column.
 - Home hero on phones (below ~420px): "Hartw" + "&" + "Kessler" don't fit, so column 1 shrinks (line no longer between w and e), "Kessler" touches the right edge, "Available worldwide" wraps beside the button. Needs a phone design.
 - Home hero image width: ~360px at 1920, ~305 at 1440, ~215 at 1100, ~185 at 992 (hidden ≤ 991). Column 1 = width of "Hartw" (line between w and e), set by `data-column-sizer`.
 - Home hero image sits 1rem from the word boxes = ~0.13em + 1rem from the letters (≈34px at 1440). Optical correction possible.

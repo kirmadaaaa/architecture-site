@@ -69,9 +69,14 @@ const facts = [
      7:5 on desktop, 5:4 on tablet, 1:1 on mobile (component-specific values).
      The caption keeps its natural height and the image fills the rest, so a longer
      caption makes the image shorter, never the block taller. */
+  /* The ratio is the minimum: if the text column beside it is taller (small desktops),
+     the block stretches to the row's height (align-self: stretch), so the caption bar's
+     bottom always lines up with "View project". The extra height goes to the image. */
   .project-row_media {
     display: flex;
     flex-direction: column;
+    align-self: stretch;
+    width: 100%; /* the width is the column's; the ratio only sets the minimum height */
     aspect-ratio: 7 / 5;
   }
   .project-row_image-wrapper {
@@ -104,7 +109,9 @@ const facts = [
     align-items: flex-start;
     padding-top: var(--spacing-large);
   }
+  /* margin-bottom = the minimum gap to the facts when the column is full (small desktops) */
   .project-row_title {
+    margin-bottom: var(--spacing-large);
     font-size: var(--font-size-project-title);
     font-weight: var(--font-weight-extra-bold);
     line-height: var(--line-height-tight);
@@ -144,7 +151,7 @@ const facts = [
       aspect-ratio: 5 / 4;
     }
     .project-row_facts {
-      margin: var(--spacing-large) 0;
+      margin: 0 0 var(--spacing-large); /* the title's margin gives the space above */
       border-bottom: var(--border-width-hairline) dashed var(--border-primary);
     }
   }
