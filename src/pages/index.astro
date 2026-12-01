@@ -632,6 +632,16 @@ const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", 
   .home-work_item + .home-work_item {
     border-top: var(--border-width-hairline) solid var(--border-primary);
   }
+  /* Tablet and below: header in one column (label row, intro, link), line below */
+  @media (max-width: 991px) {
+    .home-work_header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .home-work_header-label {
+      padding-right: 0;
+      padding-bottom: var(--spacing-xlarge);
+    }
+  }
 </style>
 
 <script>

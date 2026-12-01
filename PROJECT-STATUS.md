@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 1 Dec 2026 — home "Selected work" built (desktop; tablet/mobile to do): ProjectRow component (featured projects from the CMS), shared classes text-link + heading-style-section, token --font-size-project-title._
+_Last updated: 1 Dec 2026 — home "Selected work": tablet (one column, image 5:4) and mobile (square image, facts 1 × 4, stacked caption) layouts._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -30,7 +30,7 @@ CLAUDE.md · PROJECT-STATUS.md
 | Page | URL | State |
 |---|---|---|
 | Navbar (component, every page) | — | Done: desktop, real links, mobile menu + animation, sticky on the home page (slides up once "Hartwell" reaches it, back down above that point). Not yet: active page |
-| Home | `/` | Hero built (desktop + tablet; phones to refine). Studio section built (desktop, tablet, mobile). Selected work built (desktop; tablet/mobile to do). Latest journal: structure only |
+| Home | `/` | Hero built (desktop + tablet; phones to refine). Studio section built (desktop, tablet, mobile). Selected work built (desktop, tablet, mobile). Latest journal: structure only |
 | Work | `/projects` | Done (intro text placeholder) |
 | Projects template | `/projects/[slug]` | Done |
 | Categories template | `/categories/[slug]` | Done |
