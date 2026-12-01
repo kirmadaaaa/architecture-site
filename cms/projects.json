@@ -111,12 +111,12 @@
     "featured": false,
     "order": 3,
     "hero_image": {
-      "src": "/images/projects/brick-house/hero.svg",
-      "alt": "Brick House – hero"
+      "src": "/images/projects/brick-house/hero.jpg",
+      "alt": "A red-brick end-of-terrace house with a slate roof, brick chimneys and small dark windows, lit by low evening sun against a blue sky."
     },
     "cover_image": {
-      "src": "/images/projects/brick-house/cover.svg",
-      "alt": "Brick House – cover"
+      "src": "/images/projects/brick-house/cover.jpg",
+      "alt": "A row of tall red-brick townhouses with arched windows, small balconies and white dormers under a blue sky with white clouds."
     },
     "floor_plan": {
       "src": "/images/projects/brick-house/floor-plan.svg",
@@ -131,20 +131,24 @@
     "description": "<p>The existing brick walls were sound, so the design keeps them. A cut through the middle of the plan creates a small courtyard that brings daylight into the deepest rooms.</p><p>New openings are framed in steel and set flush with the brick, so old and new can be told apart without competing.</p>",
     "gallery": [
       {
-        "src": "/images/projects/brick-house/gallery-1.svg",
-        "alt": "Brick House – image 1"
+        "src": "/images/projects/brick-house/gallery-1.jpg",
+        "alt": "A brick wall with a deep white concrete window screen of square openings, sharp tree shadows across it and a tiled roof overhang above."
       },
       {
-        "src": "/images/projects/brick-house/gallery-2.svg",
-        "alt": "Brick House – image 2"
+        "src": "/images/projects/brick-house/gallery-2.jpg",
+        "alt": "A hallway between exposed red-brick walls with a blue door frame and timber flooring, leading to an open kitchen and living area under a white timber ceiling."
       },
       {
-        "src": "/images/projects/brick-house/gallery-3.svg",
-        "alt": "Brick House – image 3"
+        "src": "/images/projects/brick-house/gallery-3.jpg",
+        "alt": "A kitchen and dining room against an exposed brick wall, with a tiled counter and rattan stools, open shelving, copper pendant lamps and a wooden dining table."
       },
       {
-        "src": "/images/projects/brick-house/gallery-4.svg",
-        "alt": "Brick House – image 4"
+        "src": "/images/projects/brick-house/gallery-4.jpg",
+        "alt": "A living room with an exposed brick wall, a daybed with a red throw and cushions, wood-and-blind shelving units and a desk by a tall window."
+      },
+      {
+        "src": "/images/projects/brick-house/gallery-5.jpg",
+        "alt": "A sitting area under a brick arch, with a tan leather sofa, a glass coffee table, a fiddle-leaf fig and tall windows onto trees."
       }
     ],
     "architecture": "Verhaegen Architecten",
