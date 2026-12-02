@@ -448,11 +448,13 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     }
   }
   /* Image strips (created by the intro script, removed when they've landed): 10 columns over
-     the image, each holding one strip with its slice of the image. Same technique as the
-     mobile menu strips: the column clips its strip on the top, right and bottom; on the left
-     it's opened by the overhang, and each strip is that much wider to the left, so strips
-     overlap their neighbour and no gap shows mid-slide. Hidden = one overhang past the
-     column's right edge (never parked exactly on the edge). Overhang is component-specific. */
+     the image, each holding one strip with its slice of the image. The strip holds the
+     whole image (shifted so its slice lines up) and shows only its own slice (overflow:
+     hidden). The column hides everything outside it (overflow: hidden); its strip starts one
+     strip-width to the right (translateX(100%), hidden) and slides in to 0.
+     Overhang: each column reaches this far left over its left neighbour (and paints above it),
+     so while a strip finishes its slide, the thin gap at its left edge shows the neighbour's
+     strip underneath instead of the page (no thin lines). Component-specific value. */
   .home-hero_strips {
     --home-hero-strip-overhang: 0.5rem;
     position: absolute;
@@ -462,15 +464,13 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     position: absolute;
     top: 0;
     bottom: 0;
-    clip-path: inset(0 0 0 calc(-1 * var(--home-hero-strip-overhang)));
+    overflow: hidden;
   }
   .home-hero_strip {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(-1 * var(--home-hero-strip-overhang));
-    right: 0;
-    transform: translateX(calc(100% + var(--home-hero-strip-overhang)));
+    inset: 0;
+    overflow: hidden;
+    transform: translateX(100%);
   }
   .home-hero_strip-image {
     position: absolute;
@@ -732,16 +732,17 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
 
   // ---- Timing (ms) ----
   // A1 · Name drop: each letter falls from one line above into place
-  const LETTER_DURATION = 300;
-  const LETTER_STAGGER = 40;
-  const AMPERSAND_START = 200; // "&" drops with Hartwell's "e"
-  const KESSLER_START = 240; // Kessler continues right after the "&"
+  const LETTER_DURATION = 500;
+  const LETTER_STAGGER = 60;
+  const AMPERSAND_WITH_LETTER = 5; // "&" drops with Hartwell's 6th letter, the "e"
+  const AMPERSAND_START = AMPERSAND_WITH_LETTER * LETTER_STAGGER; // 300
+  const KESSLER_START = AMPERSAND_START + LETTER_STAGGER; // 360: right after the "&", same pace
   // A2 · Subtext rise
   const SUBTEXT_START = 200;
   const SUBTEXT_DURATION = 400;
   const SUBTEXT_RISE_REM = 1;
   // A3 · Image strips, rightmost first; gap before each next strip
-  const STRIPS_START = 200;
+  const STRIPS_START = AMPERSAND_START; // starts with the "&"
   const STRIP_COUNT = 10;
   const STRIP_DURATION = 400;
   const STRIP_GAPS = [50, 50, 50, 50, 70, 70, 70, 90, 90]; // → starts 0, 50 … 500, 590
@@ -817,7 +818,11 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     for (let i = 0; i < STRIP_COUNT; i++) {
       const column = document.createElement("div");
       column.className = "home-hero_strip-column";
-      Object.assign(column.style, { left: `${(i * 100) / STRIP_COUNT}%`, width: `${100 / STRIP_COUNT}%` });
+      // Column = its tenth of the image plus the overhang to the left (see the CSS)
+      Object.assign(column.style, {
+        left: `calc(${(i * 100) / STRIP_COUNT}% - var(--home-hero-strip-overhang))`,
+        width: `calc(${100 / STRIP_COUNT}% + var(--home-hero-strip-overhang))`,
+      });
       const strip = document.createElement("div");
       strip.className = "home-hero_strip";
       const slice = document.createElement("img");
@@ -831,7 +836,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
       slices.push(slice);
     }
     figure.append(layer);
-    const overhang = -strips[0].offsetLeft; // the strip starts one overhang left of its column
+    const overhang = strips[0].offsetWidth - W / STRIP_COUNT; // in px
     slices.forEach((slice, i) =>
       Object.assign(slice.style, { width: `${W}px`, height: `${H}px`, left: `${overhang - (i * W) / STRIP_COUNT}px` }),
     );
@@ -859,6 +864,8 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     const above = { y: 0, yPercent: -100 }; // y: 0 = ignore the CSS start transform, use yPercent only
 
     const tl = gsap.timeline({ onComplete: finish });
+    // Dev only (not in the built site): lets scripts/visual-check pause and step the intro
+    if (import.meta.env.DEV) (window as Window & { heroIntroTimeline?: gsap.core.Timeline }).heroIntroTimeline = tl;
     tl.addLabel("A1", 0)
       .addLabel("A2", s(SUBTEXT_START))
       .addLabel("A3", s(STRIPS_START))
@@ -884,7 +891,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     [...strips].reverse().forEach((strip, k) =>
       tl.fromTo(
         strip,
-        { xPercent: 100, x: overhang },
+        { xPercent: 100, x: 0 },
         { xPercent: 0, x: 0, duration: s(STRIP_DURATION), ease: easeOut },
         `A3+=${s(stripStarts[k])}`,
       ),
