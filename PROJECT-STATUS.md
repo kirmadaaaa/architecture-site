@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 2 Dec 2026 — home hero tablet/mobile layout; hero page-load intro (desktop); navbar hide/show on scroll; audit checked up to commit de1d2ca._
+_Last updated: 2 Dec 2026 — hero page-load intro on tablet/mobile (name drop + "&" hand-off); hero top/bottom padding = --spacing-xxlarge; new static images (hero: forest house); audit checked up to commit de1d2ca._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GSAP + ScrollTrigger for scroll effects · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -29,7 +29,7 @@ assets-inbox/ drop folder for new images (git-ignored)
 | Page | URL | State |
 |---|---|---|
 | Navbar (every page) | — | Done: desktop links, mobile menu + animation, sticky on every page (hides after scrolling down `--spacing-xxlarge`, shows after scrolling up the same). Not yet: active page |
-| Home | `/` | Hero (all sizes; tablet/mobile: line through the "r") with a page-load intro on desktop (≥ 992px); on tablet/mobile the image's strip reveal plays on scroll (60% of the image in view), Studio and Selected work (all sizes) built to the template. Journal section: structure only |
+| Home | `/` | Hero (all sizes; tablet/mobile: line through the "r") with a page-load intro: desktop A1–A6; tablet/mobile A1 (600ms letters, 50ms apart) + "&" hand-off + button only, subtext and caption visible from the start, the image's strip reveal plays on scroll (70% of the image in view; waits for the intro if already in view; strips overlap by a 0.5rem overhang like the mobile menu), Studio and Selected work (all sizes) built to the template. Journal section: structure only |
 | Work, Projects template, Categories template | `/projects`, `/projects/[slug]`, `/categories/[slug]` | Structure done, not styled to the template |
 | Journal, Journal template | `/journal`, `/journal/[slug]` | Structure done, not styled to the template |
 | Studio, Services, Contact, Changelog, Licenses, Privacy Policy, Instructions | | Placeholder |

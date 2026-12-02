@@ -149,7 +149,7 @@
 /* ========== Tablet ========== */
 @media (max-width: 991px) {
   :root {
-    --font-size-hero: clamp(2.75rem, 11vw + 0.2rem, 10.5rem); /* 1.5rem larger than base */
+    --font-size-hero: clamp(2.75rem, 11vw + 1.2rem, 10.5rem); /* 2.5rem larger than base */
     --font-size-display: 7rem;
     --font-size-h1: 4.25rem;
     --font-size-h2: 3.25rem;
