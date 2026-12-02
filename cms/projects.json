@@ -119,8 +119,8 @@
       "alt": "A row of tall red-brick townhouses with arched windows, small balconies and white dormers under a blue sky with white clouds."
     },
     "floor_plan": {
-      "src": "@cms/projects/brick-house/floor-plan.svg",
-      "alt": "Brick House – floor plan"
+      "src": "@cms/projects/brick-house/floor-plan.jpg",
+      "alt": "Floor plans of the ground and upper floors: an entry, sunken living room, dining area, kitchen and powder room opening onto a rear deck; above, a master bedroom with en-suite and Juliet balcony, two bedrooms, a bridge landing and a study."
     },
     "summary": "A careful renovation that keeps the original brick structure and adds light, a courtyard and a new roof.",
     "one_liner": "A tired 1950s brick house, opened up and given a courtyard.",
@@ -165,15 +165,15 @@
     "order": 4,
     "hero_image": {
       "src": "@cms/projects/terrace-house/hero.jpg",
-      "alt": "A white Mediterranean house with stacked terraces behind white balustrades, terracotta roof edges, a canvas awning and potted plants, under a pale sky."
+      "alt": "A four-storey brick terrace at dusk with tall lit windows, timber-lined balconies with planters and a glass entrance, on a tree-lined street with parked cars and people walking."
     },
     "cover_image": {
       "src": "@cms/projects/terrace-house/cover.jpg",
-      "alt": "A white concrete house seen from above, with a planted roof terrace under a steel pergola, a timber table and black railings, among trees and city rooftops."
+      "alt": "A white Mediterranean house with stacked terraces behind white balustrades, terracotta roof edges, a canvas awning and potted plants, under a pale sky."
     },
     "floor_plan": {
-      "src": "@cms/projects/terrace-house/floor-plan.svg",
-      "alt": "Terrace House – floor plan"
+      "src": "@cms/projects/terrace-house/floor-plan.jpg",
+      "alt": "Floor plan of a multi-level unit: a living area, kitchen and bedroom on one level, a master bedroom with en-suite above, and a balcony and planted courtyard along one side."
     },
     "summary": "A narrow urban house that gains space by turning its roof and setbacks into planted terraces.",
     "one_liner": "Four terraces stacked down a hillside, each one a different room outdoors.",
@@ -221,8 +221,8 @@
       "alt": "A timber pavilion with a grey tiled roof and full-height glazing in red-brown frames over paper screens, beside a lawn and tall trees."
     },
     "floor_plan": {
-      "src": "@cms/projects/pavilion-house/floor-plan.svg",
-      "alt": "Pavilion House – floor plan"
+      "src": "@cms/projects/pavilion-house/floor-plan.jpg",
+      "alt": "Floor plan of a single-storey house: a living, dining and kitchen pavilion and a bedroom wing with master suite, private terrace and guest rooms, linked by a glazed gallery walkway around a planted central courtyard."
     },
     "summary": "A house in the pines, divided into small pavilions to keep every room close to the outdoors.",
     "one_liner": "A single-storey house made of light pavilions connected by shaded walkways.",
@@ -266,8 +266,8 @@
       "alt": "A street of old stone houses with tiled roofs, bright blue wooden shutters and an arched blue front door."
     },
     "floor_plan": {
-      "src": "@cms/projects/stone-house/floor-plan.svg",
-      "alt": "Stone House – floor plan"
+      "src": "@cms/projects/stone-house/floor-plan.jpg",
+      "alt": "Floor plans of the ground and upper floors: a loggia, living and dining areas around a central stone hearth and a foyer below; bedrooms with en-suites, a bridge overlook and a curved stair above."
     },
     "summary": "The renovation of a derelict hillside farmhouse, rebuilt with salvaged stone and lime plaster.",
     "one_liner": "A ruined farmhouse brought back to life using its own fallen stone.",
