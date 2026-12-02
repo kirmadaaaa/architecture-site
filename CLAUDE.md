@@ -34,8 +34,8 @@ Template pages, Variables, combo classes).
 - Component CSS lives in the component file as `<style is:global>` so classes stay
   global like in Webflow (no Astro scoped styles).
 - Interactions/animations only when the owner asks for them (so far: navbar and button/link
-  hovers incl. the 10px arrow slide, mobile menu, sticky navbar that slides away past the home
-  hero, Studio statement scroll reveal, Studio ticker). Use the motion tokens. Movement and
+  hovers incl. the 10px arrow slide, mobile menu, sticky navbar that hides on scroll down and shows on
+  scroll up, Studio statement scroll reveal, Studio ticker). Use the motion tokens. Movement and
   reveals animate only `transform` and `opacity`; hover/focus colour changes may transition
   colour (`--duration-fast` + `--ease-standard`). Respect `prefers-reduced-motion`. Never leave a
   transform on the navbar at rest: it would break the mobile menu's fixed panel inside it.

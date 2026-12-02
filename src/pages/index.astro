@@ -47,13 +47,11 @@ const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", 
               <div class="home-hero_line is-row-3" aria-hidden="true"></div>
               <div class="home-hero_line is-column-2" aria-hidden="true"></div>
 
-              {/* data-navbar-stop (custom attribute): the sticky navbar is pushed up by this
-                  text when they meet (see Navbar.astro). */}
               {/* One h1 = "Hartwell & Kessler". It spans rows 1–2 and uses subgrid, so its
                   three words sit in the hero's own grid cells (see the CSS). */}
               <h1 class="home-hero_heading">
                 {/* {" "} = real spaces in the HTML, so the text reads "Hartwell & Kessler" everywhere */}
-                <span class="home-hero_word is-hartwell" data-navbar-stop>Hartwell</span>{" "}
+                <span class="home-hero_word is-hartwell">Hartwell</span>{" "}
                 <span class="home-hero_word is-ampersand">&amp;</span>{" "}
                 <span class="home-hero_word is-kessler">Kessler</span>
               </h1>

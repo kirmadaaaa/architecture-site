@@ -28,7 +28,7 @@ assets-inbox/ drop folder for new images (git-ignored)
 
 | Page | URL | State |
 |---|---|---|
-| Navbar (every page) | — | Done: desktop links, mobile menu + animation, sticky on home (slides away past "Hartwell"). Not yet: active page |
+| Navbar (every page) | — | Done: desktop links, mobile menu + animation, sticky on every page (hides after scrolling down `--spacing-xxlarge`, shows after scrolling up the same). Not yet: active page |
 | Home | `/` | Hero (desktop + tablet; phones to refine), Studio and Selected work (all sizes) built to the template. Journal section: structure only |
 | Work, Projects template, Categories template | `/projects`, `/projects/[slug]`, `/categories/[slug]` | Structure done, not styled to the template |
 | Journal, Journal template | `/journal`, `/journal/[slug]` | Structure done, not styled to the template |

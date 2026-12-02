@@ -6,10 +6,9 @@
 // Below 992px the desktop links are hidden (display: none) and MobileMenu takes over.
 // Both read the same link list, so links are defined once, in global.json.
 //
-// Sticky (only on pages with a data-navbar-stop element, e.g. the home hero's "Hartwell"):
-// the navbar stays at the top of the screen, above the page. When the top of that text
-// reaches its bottom edge, the navbar slides up out of view; scrolling back above that
-// point slides it back down. Pages without the attribute keep a normal, non-sticky navbar.
+// Sticky on every page (position: sticky, above the page). It slides up out of view after
+// scrolling down a distance D (= --spacing-xxlarge) and slides back after scrolling up D;
+// within D of the top it is always shown. Details in the <script> below.
 //
 // Not built yet (later steps): active-page state.
 import { globalText } from "../../lib/global";
@@ -43,102 +42,107 @@ const { site, navigation } = globalText;
 </nav>
 
 <script>
-  // Sticky navbar that hides once the page scrolls past a trigger element
-  // (custom attribute data-navbar-stop, e.g. the home hero's "Hartwell").
-  //   - Trigger point: the top of that text's letters reaches the navbar's bottom edge.
-  //   - Past it (scrolling down): the navbar slides up out of view (translateY(-100%)).
-  //   - Back above it (scrolling up): it slides back down.
-  // Time-based, not linked to scroll position: --duration-medium + --ease-out-strong.
-  // The point is detected with an IntersectionObserver, not a scroll-event loop.
+  // Hide on scroll down, show on scroll up (every page). D = --spacing-xxlarge (the home
+  // hero's top padding), read from the CSS so it follows the breakpoints:
+  //   - scrolling down D in total (from where the downward scroll started) hides the navbar
+  //   - scrolling up D in total (from where the upward scroll started) shows it
+  //   - within D of the top of the page it is always shown; on load it starts shown
+  // Time-based slide: hide = --duration-medium + --ease-in-standard (leaving),
+  // show = --duration-medium + --ease-out-strong (arriving). Instant with reduced motion.
   const nav = document.querySelector<HTMLElement>(".navbar_component")!;
-  const stop = document.querySelector<HTMLElement>("[data-navbar-stop]");
+  const root = document.documentElement;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const css = getComputedStyle(root);
+  const DURATION = parseFloat(css.getPropertyValue("--duration-medium")) || 300;
+  const EASE_SHOW = css.getPropertyValue("--ease-out-strong").trim() || "ease-out";
+  const EASE_HIDE = css.getPropertyValue("--ease-in-standard").trim() || "ease-in";
 
-  if (stop) {
-    nav.classList.add("is-sticky");
+  // D in px: the token is in rem (and changes per breakpoint), so it's re-read on resize
+  let distance = 96;
+  const readDistance = () => {
+    const value = getComputedStyle(root).getPropertyValue("--spacing-xxlarge").trim();
+    const remPx = parseFloat(getComputedStyle(root).fontSize) || 16;
+    distance = (parseFloat(value) || 6) * (value.endsWith("rem") ? remPx : 1);
+  };
 
-    const rootStyle = getComputedStyle(document.documentElement);
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    const DURATION = parseFloat(rootStyle.getPropertyValue("--duration-medium")) || 300;
-    const EASE = rootStyle.getPropertyValue("--ease-out-strong").trim() || "ease-out";
+  // ---- Slide up / down ----
+  let shown = true;
+  let slide: Animation | null = null;
+  const menuOpen = () => document.querySelector(".navbar_link.is-menu")?.getAttribute("aria-expanded") === "true";
+  const setShown = (next: boolean) => {
+    if (next === shown || (!next && menuOpen())) return; // never hide while the mobile menu is open
+    shown = next;
+    // Start from wherever the navbar is now, so reversing mid-slide doesn't jump
+    const current = getComputedStyle(nav).transform;
+    slide?.cancel();
+    const anim = nav.animate(
+      [{ transform: current === "none" ? "translateY(0)" : current }, { transform: next ? "translateY(0)" : "translateY(-100%)" }],
+      { duration: reducedMotion.matches ? 0 : DURATION, easing: next ? EASE_SHOW : EASE_HIDE, fill: "forwards" },
+    );
+    slide = anim;
+    // Once back in place, remove the transform entirely: any transform on the navbar would
+    // make the mobile menu panel (position: fixed, inside it) position itself against the
+    // navbar instead of the screen.
+    anim.finished
+      .then(() => {
+        if (shown && slide === anim) {
+          anim.cancel();
+          slide = null;
+        }
+      })
+      .catch(() => {});
+  };
+  // Keyboard users tabbing into a hidden navbar bring it back
+  nav.addEventListener("focusin", () => setShown(true));
 
-    // ---- Slide up / down ----
-    let shown = true;
-    let slide: Animation | null = null;
-    const setShown = (next: boolean) => {
-      if (next === shown) return;
-      shown = next;
-      // Start from wherever the navbar is now, so reversing mid-slide doesn't jump
-      const current = getComputedStyle(nav).transform;
-      slide?.cancel();
-      const anim = nav.animate(
-        [{ transform: current === "none" ? "translateY(0)" : current }, { transform: next ? "translateY(0)" : "translateY(-100%)" }],
-        { duration: reducedMotion.matches ? 0 : DURATION, easing: EASE, fill: "forwards" },
-      );
-      slide = anim;
-      // Once back in place, remove the transform entirely: any transform on the navbar
-      // would make the mobile menu panel (position: fixed, inside it) position itself
-      // against the navbar instead of the screen.
-      anim.finished
-        .then(() => {
-          if (shown && slide === anim) {
-            anim.cancel();
-            slide = null;
-          }
-        })
-        .catch(() => {});
-    };
-    // Keyboard users tabbing into a hidden navbar bring it back
-    nav.addEventListener("focusin", () => setShown(true));
+  // ---- Scroll tracking ----
+  // Scroll position clamped to the page, so iOS overscroll bounce (negative values, or past the
+  // bottom) doesn't count as a change of direction.
+  const scrollPos = () => Math.min(Math.max(window.scrollY, 0), Math.max(root.scrollHeight - window.innerHeight, 0));
+  let lastY = scrollPos();
+  let anchorY = lastY; // where the current scroll direction started
+  let direction = 0; // 1 = down, -1 = up
+  let ticking = false;
 
-    // ---- Trigger point ----
-    // Distance from the element's box top to the top of its letters (tallest glyph + half
-    // the text stroke). Large type with tight line-height has space above the letters.
-    const inkOffset = () => {
-      const cs = getComputedStyle(stop);
-      const ctx = document.createElement("canvas").getContext("2d")!;
-      ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-      const m = ctx.measureText(stop.textContent ?? "");
-      const halfLeading = (parseFloat(cs.lineHeight) - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2;
-      const stroke = parseFloat(cs.getPropertyValue("-webkit-text-stroke-width")) || 0;
-      return halfLeading + m.fontBoundingBoxAscent - m.actualBoundingBoxAscent - stroke / 2;
-    };
-    // The observer's top edge (rootMargin) is moved down to where the element's box top is
-    // when its letters touch the navbar's bottom edge: navbar height − ink offset.
-    // threshold 1: it reports when the element stops (or starts) being fully below that line.
-    let observer: IntersectionObserver | null = null;
-    const observe = () => {
-      observer?.disconnect();
-      const line = Math.round(nav.offsetHeight - inkOffset());
-      observer = new IntersectionObserver(
-        ([entry]) => setShown(entry.boundingClientRect.top >= entry.rootBounds!.top),
-        { rootMargin: `${-line}px 0px 0px 0px`, threshold: 1 },
-      );
-      observer.observe(stop);
-    };
-    observe();
-    document.fonts.ready.then(observe); // the letters' size is final only once the font loads
-    let resizeTimer = 0;
-    addEventListener("resize", () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(observe, 150);
-    });
-  }
+  const update = () => {
+    ticking = false;
+    const y = scrollPos();
+    if (y === lastY) return;
+    const dir = y > lastY ? 1 : -1;
+    if (dir !== direction) {
+      direction = dir;
+      anchorY = lastY;
+    }
+    lastY = y;
+    if (y < distance) setShown(true);
+    else if (direction === 1 && y - anchorY >= distance) setShown(false);
+    else if (direction === -1 && anchorY - y >= distance) setShown(true);
+  };
+
+  readDistance();
+  addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true },
+  );
+  addEventListener("resize", readDistance, { passive: true });
 </script>
 
 <style is:global>
-  /* position + z-index keep the navbar (and the open mobile menu inside it) above page content */
+  /* Sticky on every page; z-index keeps it (and the open mobile menu inside it) above the page.
+     Works because no ancestor has overflow: hidden (.page-wrapper uses overflow: clip). */
   .navbar_component {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 10;
     background-color: var(--background-primary);
     border-bottom: var(--border-width-hairline) solid var(--border-primary);
   }
-  /* Added by the script when the page has a data-navbar-stop element */
-  .navbar_component.is-sticky {
-    position: sticky;
-    top: 0;
-  }
-
   .navbar_container {
     display: flex;
     justify-content: space-between;
