@@ -6,7 +6,7 @@ import IconArrow from "../components/global/IconArrow.astro";
 import SectionHeader from "../components/global/SectionHeader.astro";
 import { Image } from "astro:assets";
 // Static images: src/assets/images/ (list + alt texts: src/assets/images/images.md)
-import heroImage from "../assets/images/two-storey-house-timber-roof-glass-doors.jpg";
+import heroImage from "../assets/images/two-storey-house-pine-forest-cedar-cantilever-glass.jpg";
 import ProjectRow from "../components/cms/ProjectRow.astro";
 import JournalCard from "../components/cms/JournalCard.astro";
 import { getFeaturedProjects, getJournal } from "../lib/cms";
@@ -78,7 +78,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
               <figure class="home-hero_figure">
                 <Image
                   src={heroImage}
-                  alt="A two-storey house with deep timber roof overhangs, floor-to-ceiling glass doors opening onto a lawn, and a stone-clad wall beside a path of stepping stones."
+                  alt="A two-storey modern house in a pine forest at golden hour, with a cedar-clad upper volume cantilevered over a glass-walled living room with a fireplace, opening onto a concrete terrace with a dining table and fire bowl."
                   widths={[400, 800, 1200, 1600, 2000]}
                   sizes="(min-width: 992px) 25vw, 100vw"
                   class="home-hero_image"
@@ -451,12 +451,8 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
      the image, each holding one strip with its slice of the image. The strip holds the
      whole image (shifted so its slice lines up) and shows only its own slice (overflow:
      hidden). The column hides everything outside it (overflow: hidden); its strip starts one
-     strip-width to the right (translateX(100%), hidden) and slides in to 0.
-     Overhang: each column reaches this far left over its left neighbour (and paints above it),
-     so while a strip finishes its slide, the thin gap at its left edge shows the neighbour's
-     strip underneath instead of the page (no thin lines). Component-specific value. */
+     strip-width to the right (translateX(100%), hidden) and slides in to 0. */
   .home-hero_strips {
-    --home-hero-strip-overhang: 0.5rem;
     position: absolute;
     pointer-events: none;
   }
@@ -732,7 +728,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
 
   // ---- Timing (ms) ----
   // A1 · Name drop: each letter falls from one line above into place
-  const LETTER_DURATION = 900;
+  const LETTER_DURATION = 700;
   const LETTER_STAGGER = 75;
   const AMPERSAND_WITH_LETTER = 5; // "&" drops with Hartwell's 6th letter, the "e"
   const AMPERSAND_START = AMPERSAND_WITH_LETTER * LETTER_STAGGER; // 375
@@ -750,17 +746,20 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   const CAPTION_START_AT = 0.8;
   const CAPTION_DURATION = 300;
   // Hold after everything has landed, before the hand-off
-  const PAUSE_BEFORE_HANDOFF = 600;
-  // A5 · Ampersand hand-off. Small "&": moves + shrinks fully visible, then fades out
-  // (both --ease-in-standard). Big "&": drops in with a bounce.
+  const PAUSE_BEFORE_HANDOFF = 400;
+  // A5 · Ampersand hand-off. Small "&": moves + shrinks, and starts fading out just before it
+  // arrives, so its stop happens while it's already fading (both --ease-in-standard).
+  // Big "&": drops in with a bounce.
   const SMALL_AMP_DURATION = 500; // the move
   const SMALL_AMP_SCALE = 0.4;
-  const SMALL_AMP_FADE_DURATION = 200; // after the move
+  const SMALL_AMP_FADE_DURATION = 200;
+  const SMALL_AMP_FADE_OVERLAP = 100; // the fade starts this long before the move ends
   const BIG_AMP_DELAY = 100; // after the small one starts
   const BIG_AMP_DURATION = 400;
   const BIG_AMP_OVERSHOOT = 1.4; // back.out bounce
   // A6 · Button reveal. Starts when the small "&" has faded to this opacity (start time is
-  // calculated from the fade's ease, ≈ 160ms into the fade with --ease-in-standard)
+  // calculated from the fade's ease, ≈ 160ms into the fade with --ease-in-standard, i.e.
+  // ≈ 60ms after the "&" has arrived)
   const BUTTON_AT_AMP_OPACITY = 0.5;
   const BUTTON_DURATION = 300;
   // Font / image taking longer than this: skip the intro and show everything
@@ -821,11 +820,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     for (let i = 0; i < STRIP_COUNT; i++) {
       const column = document.createElement("div");
       column.className = "home-hero_strip-column";
-      // Column = its tenth of the image plus the overhang to the left (see the CSS)
-      Object.assign(column.style, {
-        left: `calc(${(i * 100) / STRIP_COUNT}% - var(--home-hero-strip-overhang))`,
-        width: `calc(${100 / STRIP_COUNT}% + var(--home-hero-strip-overhang))`,
-      });
+      Object.assign(column.style, { left: `${(i * 100) / STRIP_COUNT}%`, width: `${100 / STRIP_COUNT}%` });
       const strip = document.createElement("div");
       strip.className = "home-hero_strip";
       const slice = document.createElement("img");
@@ -839,9 +834,8 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
       slices.push(slice);
     }
     figure.append(layer);
-    const overhang = strips[0].offsetWidth - W / STRIP_COUNT; // in px
     slices.forEach((slice, i) =>
-      Object.assign(slice.style, { width: `${W}px`, height: `${H}px`, left: `${overhang - (i * W) / STRIP_COUNT}px` }),
+      Object.assign(slice.style, { width: `${W}px`, height: `${H}px`, left: `${-(i * W) / STRIP_COUNT}px` }),
     );
     await Promise.all(slices.map((slice) => slice.decode().catch(() => {}))); // same file: cached
 
@@ -873,7 +867,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
       if (fadeEase(mid) < 1 - BUTTON_AT_AMP_OPACITY) lo = mid;
       else hi = mid;
     }
-    const fadeStart = handoffStart + SMALL_AMP_DURATION;
+    const fadeStart = handoffStart + SMALL_AMP_DURATION - SMALL_AMP_FADE_OVERLAP;
     const buttonStart = fadeStart + lo * SMALL_AMP_FADE_DURATION;
     const drop = { yPercent: 0, duration: s(LETTER_DURATION), ease: easeOut };
     const above = { y: 0, yPercent: -100 }; // y: 0 = ignore the CSS start transform, use yPercent only
@@ -924,8 +918,8 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     tl.fromTo(caption, { opacity: 0 }, { opacity: 1, duration: s(CAPTION_DURATION), ease: easeOut }, "A4");
 
     // A5 · Ampersand hand-off. Small "&": shrinks while moving to just below the button
-    // (its centre ends half its new height below the button's bottom edge), fully visible;
-    // then fades out in place.
+    // (its centre ends half its new height below the button's bottom edge); its fade starts
+    // SMALL_AMP_FADE_OVERLAP before it arrives and ends after, in place.
     // Measured when A5 starts, so a scroll or resize before then doesn't matter.
     const smallRect = () => smallAmp.getBoundingClientRect();
     tl.to(
