@@ -622,9 +622,11 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     }
   }
   /* ---- Home studio ----
-     Tune here: one full ticker loop (seconds). */
+     Tune here: one full ticker loop (seconds), and the top/bottom padding shared by the stat
+     labels and the ticker (one value, so the two strips stay in sync). */
   .home-studio_component {
-    --home-studio-ticker-duration: 40s;
+    --home-studio-ticker-duration: 20s;
+    --home-studio-strip-padding: var(--spacing-small);
     display: grid;
     /* 50% | the rest | 20%, but column 3 is never narrower than the one-line link;
        when it needs more, only column 2 (the paragraph) gets narrower */
@@ -679,7 +681,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     border-top: var(--border-width-hairline) solid var(--border-primary);
   }
   .home-studio_stat-label {
-    padding: var(--spacing-medium);
+    padding: var(--home-studio-strip-padding) var(--spacing-medium);
     border-bottom: var(--border-width-hairline) dashed var(--border-primary);
   }
   .home-studio_stat-value {
@@ -715,8 +717,8 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
 
   .home-studio_ticker {
     overflow: hidden;
-    padding-top: var(--spacing-medium);
-    padding-bottom: var(--spacing-medium);
+    padding-top: var(--home-studio-strip-padding);
+    padding-bottom: var(--home-studio-strip-padding);
     border-top: var(--border-width-hairline) solid var(--border-primary);
   }
   .home-studio_ticker-track {
