@@ -48,12 +48,15 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   <header class="section_home-hero">
     <div class="padding-global">
       <div class="container-large">
-        {/* Top: --spacing-xxlarge (6rem on desktop); bottom: --padding-section-large */}
+        {/* Top and bottom: --spacing-xxlarge (6rem on desktop), same as the sections below,
+            so hero → Studio matches Studio → Selected work */}
         <div class="padding-top padding-xxlarge">
-          <div class="padding-bottom padding-section">
+          <div class="padding-bottom padding-xxlarge">
             {/* data-column-sizer: column 1 is exactly as wide as this text in the hero font,
-                so the first vertical line falls between the "w" and "e" of "Hartwell" */}
-            <div class="home-hero_component" data-column-sizer="Hartw">
+                so the first vertical line falls between the "w" and "e" of "Hartwell".
+                Tablet and mobile use data-column-sizer-tablet + half an "r" (see the CSS), so
+                the line runs through the middle of the "r". */}
+            <div class="home-hero_component" data-column-sizer="Hartw" data-column-sizer-tablet="Ha">
               {/* Grid lines, drawn as borders on three decorative boxes placed in the grid */}
               <div class="home-hero_line is-row-2" aria-hidden="true"></div>
               <div class="home-hero_line is-row-3" aria-hidden="true"></div>
@@ -76,6 +79,9 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
               {/* Image beside the name: column 4, rows 1–2. Comes after the lines in the HTML,
                   so it paints above them. */}
               <figure class="home-hero_figure">
+                {/* Wrapper = the image box (tablet/mobile: background colour + shadow while the
+                    image is hidden, ready for the scroll effect) */}
+                <div class="home-hero_image-wrapper">
                 <Image
                   src={heroImage}
                   alt="A two-storey modern house in a pine forest at golden hour, with a cedar-clad upper volume cantilevered over a glass-walled living room with a fireplace, opening onto a concrete terrace with a dining table and fire bowl."
@@ -84,7 +90,8 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
                   class="home-hero_image"
                   loading="eager"
                 />
-                <figcaption class="home-hero_caption">Project name, Location</figcaption>
+                </div>
+                <figcaption class="home-hero_caption">Project 05 — Villa Solis, 2024</figcaption>
               </figure>
 
               {/* "Start a project": the cell sits in row 3, "&" column; the wrapper is centred in
@@ -384,6 +391,12 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     background-color: var(--background-primary);
   }
   /* Fills the space; a two-line caption makes the image shorter, never the figure taller */
+  .home-hero_image-wrapper {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
   .home-hero_image {
     flex: 1;
     min-height: 0;
@@ -476,10 +489,33 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   }
 
   /* ---- Tablet and below (≤ 991px, the MENU-button view) ----
-     The grid and its lines stay exactly as on desktop (column 1 keeps its "Hartw" width).
-     Below the grid: the subtext, then the image (full width, height = 4/5 of the width).
+     The grid and its lines stay as on desktop, except:
+     - column 1 ends in the middle of Hartwell's "r": the ruler measures "Ha" plus half an "r"
+       (--home-hero-r-half = half the r's width in the hero font, component-specific)
+     - smaller spacing around the "&" and before "Kessler" (--spacing-small; phones: below)
+     - "Available worldwide" stays on one line
+     Below the grid: the subtext (left-aligned), then the image box (full width, height = 4/5
+     of the width). The image starts hidden: the box shows the background colour with a soft
+     shadow, ready for a scroll effect (none with reduced motion: the image just shows).
      The desktop figure styles (grid placement, negative margins, contain) are overridden. */
   @media (max-width: 991px) {
+    .home-hero_component {
+      --home-hero-r-half: 0.193em;
+    }
+    .home-hero_component::before {
+      content: attr(data-column-sizer-tablet);
+      padding-right: var(--home-hero-r-half);
+    }
+    .home-hero_word.is-ampersand {
+      padding-left: var(--spacing-small);
+      padding-right: var(--spacing-small);
+    }
+    .home-hero_word.is-kessler {
+      padding-left: var(--spacing-small);
+    }
+    .home-hero_availability {
+      white-space: nowrap;
+    }
     .home-hero_subtext {
       grid-column: 1 / -1;
       grid-row: 4;
@@ -496,10 +532,68 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
       contain: none;
       overflow: visible;
     }
-    .home-hero_image {
+    .home-hero_image-wrapper {
       flex: none;
-      height: auto;
       aspect-ratio: 5 / 4;
+      background-color: var(--background-primary);
+      box-shadow: var(--shadow-small);
+    }
+    .home-hero_image {
+      height: 100%;
+    }
+  }
+  @media (max-width: 991px) and (prefers-reduced-motion: no-preference) {
+    .home-hero_image {
+      opacity: 0; /* start state for the scroll effect (to be built) */
+    }
+  }
+  /* Mobile landscape and below (≤ 767px): even less spacing around the "&" and "Kessler" */
+  @media (max-width: 767px) {
+    .home-hero_word.is-ampersand {
+      padding-left: var(--spacing-xxsmall);
+      padding-right: var(--spacing-xxsmall);
+    }
+    .home-hero_word.is-kessler {
+      padding-left: var(--spacing-xxsmall);
+    }
+  }
+  /* Mobile portrait (≤ 479px): row 3 becomes two rows, "Start a project" above "Available
+     worldwide", both centred on the screen; the rows grow to fit them. The line under row 3
+     moves below both; the column-2 lines stop at row 2 (they would cut through the centred
+     text). Subtext and image move down one row. */
+  @media (max-width: 479px) {
+    .home-hero_component {
+      grid-template-rows: auto auto auto auto;
+    }
+    .home-hero_line.is-row-3 {
+      grid-row: 3 / 5;
+    }
+    .home-hero_line.is-column-2 {
+      grid-row: 2;
+    }
+    .home-hero_button-cell {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: center;
+      padding-top: var(--spacing-medium);
+    }
+    .home-hero_button-wrapper {
+      position: static;
+      transform: none;
+    }
+    .home-hero_availability {
+      grid-column: 1 / -1;
+      grid-row: 4;
+      justify-self: center;
+      padding-top: var(--spacing-small);
+      padding-bottom: var(--spacing-medium);
+      text-align: center;
+    }
+    .home-hero_subtext {
+      grid-row: 5;
+    }
+    .home-hero_figure {
+      grid-row: 6;
     }
   }
   /* ---- Home studio ----

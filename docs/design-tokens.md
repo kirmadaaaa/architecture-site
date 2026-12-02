@@ -37,7 +37,7 @@ Overrides cascade downward: a mode that doesn't change a value inherits it from 
 
 | Collection | Holds | Modes |
 |---|---|---|
-| Base | Primitives: palette, font family, weight, line height, letter spacing, border width, radius, motion | none |
+| Base | Primitives: palette, font family, weight, line height, letter spacing, border width, radius, shadow, motion | none |
 | Theme | Semantic colors | Base, Inverse |
 | Typography | Font sizes, optical adjustments | Base, Tablet, Mobile landscape, Mobile portrait |
 | Layout | Spacing scale, page and section padding | Base, Tablet, Mobile landscape, Mobile portrait |
@@ -105,6 +105,13 @@ Bricolage Grotesque only supports 200–800, so 100 and 900 are removed.
 | Border width › hairline | `--border-width-hairline` | 1px |
 | Border width › thick | `--border-width-thick` | 2px |
 | Radius › none | `--radius-none` | 0px |
+
+### Shadow
+| Variable | CSS | Value |
+|---|---|---|
+| small | `--shadow-small` | 0 0.25rem 1.5rem rgba(20, 20, 20, 0.08) (ink-900 at 8%) |
+
+Shadows are rare in this design: use `--shadow-small` only where a design asks for one (so far: the home hero image box on tablet and mobile).
 
 ### Motion
 | Variable | CSS | Value |
@@ -314,6 +321,9 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
   --border-width-hairline: 1px;
   --border-width-thick: 2px;
   --radius-none: 0px;
+
+  /* Shadow (ink-900 at 8%) */
+  --shadow-small: 0 0.25rem 1.5rem rgba(20, 20, 20, 0.08);
 
   /* Motion */
   --duration-fast: 150ms;

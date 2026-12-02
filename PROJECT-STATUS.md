@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 2 Dec 2026 — home hero page-load intro (desktop); navbar hide/show on scroll; audit checked up to commit de1d2ca._
+_Last updated: 2 Dec 2026 — home hero tablet/mobile layout; hero page-load intro (desktop); navbar hide/show on scroll; audit checked up to commit de1d2ca._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GSAP + ScrollTrigger for scroll effects · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -29,7 +29,7 @@ assets-inbox/ drop folder for new images (git-ignored)
 | Page | URL | State |
 |---|---|---|
 | Navbar (every page) | — | Done: desktop links, mobile menu + animation, sticky on every page (hides after scrolling down `--spacing-xxlarge`, shows after scrolling up the same). Not yet: active page |
-| Home | `/` | Hero (desktop + tablet; phones to refine) with a page-load intro on desktop (≥ 992px), Studio and Selected work (all sizes) built to the template. Journal section: structure only |
+| Home | `/` | Hero (all sizes; tablet/mobile: line through the "r", image box starts hidden for a scroll effect still to build) with a page-load intro on desktop (≥ 992px), Studio and Selected work (all sizes) built to the template. Journal section: structure only |
 | Work, Projects template, Categories template | `/projects`, `/projects/[slug]`, `/categories/[slug]` | Structure done, not styled to the template |
 | Journal, Journal template | `/journal`, `/journal/[slug]` | Structure done, not styled to the template |
 | Studio, Services, Contact, Changelog, Licenses, Privacy Policy, Instructions | | Placeholder |
@@ -53,7 +53,8 @@ assets-inbox/ drop folder for new images (git-ignored)
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions
-- Home hero on phones (below ~420px): "Hartw" + "&" + "Kessler" don't fit, so column 1 shrinks and "Kessler" touches the right edge. Needs a phone design.
+- Home hero 480–~620px: "Start a project" (centred under the "&") sticks out past the content's left edge (31px at 480px). Owner to decide the fix.
+- Home hero image on tablet/mobile is hidden (opacity 0) until its scroll effect is built.
 - Home hero image sits 1rem from the word boxes, ≈34px from the letters at 1440. Optical correction possible.
 - Naming to fix when each page is built to the template (rule in CLAUDE.md): most sections lack a `[name]_component`; `home_section-header` prefix; projects use `projects_card` / `work_list` / `project-*_` / `project-row_`; `section_404` vs `error-404_component`; `collection-list` / `collection-empty` look like utilities.
 - `npx astro check` isn't set up (`@astrojs/check` not installed; running it via npx runs out of memory). `.astro` files aren't type-checked.

@@ -51,6 +51,9 @@
   --border-width-thick: 2px;
   --radius-none: 0px;
 
+  /* Shadow (ink-900 at 8%) */
+  --shadow-small: 0 0.25rem 1.5rem rgba(20, 20, 20, 0.08);
+
   /* Motion */
   --duration-fast: 150ms;
   --ease-standard: ease-out;
