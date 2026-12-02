@@ -13,7 +13,7 @@ Source of truth for all styling on this site. Structured and named to Finsweet *
 - Layout media queries (grid columns, stacking, navbar → menu, show/hide) are allowed in components, but only at 991px, 767px and 479px.
 - `--max-width-text`, `--max-width-medium` and `--max-width-text-narrow` cap the width of text blocks (readable line length). They are not page containers. The page container is `--container-large`.
 - If a design needs a value that isn't here, stop and ask before inventing a new token.
-- Radius is 0 everywhere (sharp corners). Borders are a 1px hairline; `--border-width-thick` (2px) only where a design asks for it (mobile menu rows).
+- Radius is 0 everywhere (sharp corners). Borders are a 1px hairline; `--border-width-thick` (2px) only where a design asks for it (mobile menu rows, link underlines: `.text-link` and the mobile menu's email/social links).
 
 ## Naming conventions
 
@@ -116,7 +116,7 @@ Bricolage Grotesque only supports 200–800, so 100 and 900 are removed.
 | ease-in-standard | `--ease-in-standard` | cubic-bezier(0.32, 0, 0.67, 0) |
 
 Use `--duration-fast` + `--ease-standard` for simple hover/focus colour changes, e.g. `transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard)`.
-Use `--duration-medium` + `--ease-out-strong` for movement (slides, reveals, the mobile menu). Use `--ease-in-standard` for something leaving (it speeds up as it goes), e.g. the MENU word in the mobile menu button; things arriving use `--ease-out-strong`. Stagger delays belong to one component and stay on that component. Animate only `transform` and `opacity`.
+Use `--duration-medium` + `--ease-out-strong` for movement (slides, reveals, the mobile menu). Use `--ease-in-standard` for something leaving (it speeds up as it goes), e.g. the MENU word in the mobile menu button; things arriving use `--ease-out-strong`. Stagger delays belong to one component and stay on that component. Movement and reveals animate only `transform` and `opacity`; hover/focus colour changes (above) may transition colour.
 
 ---
 
@@ -173,7 +173,7 @@ Named by what they're for. Each points at a size from the scale above, so it fol
 \* Base value was hidden in the Webflow screenshot; inferred. **Verify.**
 
 Notes on the changes:
-- **hero** and **page-title** were pure `vw` values per breakpoint. They are now one fluid `clamp()` each, so they grow with user font settings and no longer jump at breakpoints; no breakpoint overrides needed.
+- **hero** and **page-title** were pure `vw` values per breakpoint. They are now fluid `clamp()` values, so they grow with user font settings. **page-title** is one value with no breakpoint overrides; **hero** has its own Tablet and Mobile landscape overrides (see below).
   - **page-title** is fitted to hit the original sizes at 375 / 480 / 768 / 992 / 1440px.
   - **hero** was changed by the owner for the home hero grid (Hartwell / & / Kessler): `clamp(2.75rem, 11vw - 1.3rem, 10.5rem)`, i.e. 44px (min) up to ~590px, ~5.5rem (88px) just above the tablet breakpoint (992px), ~138px at 1440px, 168px (max) from ~1720px up. Tablet (768–991px) is 1.5rem larger (`11vw + 0.2rem`: ~88px at 768px, ~112px at 991px); phones (≤ 767px) use `11vw - 0.5rem`: ~76px at 767px, 44px (min) below ~473px. The size steps at 991 → 992 and 768 → 767.
 - **footer-wordmark** is sized to fill the content width (viewport minus page padding on both sides). The template's `calc(14.2vw - 0.72rem)` was exactly this formula with the gutter baked in; it now reads `--padding-global` directly, so it stays correct if the gutter changes.

@@ -33,10 +33,12 @@ Template pages, Variables, combo classes).
 - Breakpoints (Webflow modes), desktop-first: 991px / 767px / 479px.
 - Component CSS lives in the component file as `<style is:global>` so classes stay
   global like in Webflow (no Astro scoped styles).
-- Interactions/animations only when the owner asks for them (so far: navbar hover, mobile menu,
-  sticky navbar that slides away past the home hero). Use the motion tokens; animate only
-  `transform` and `opacity`; respect `prefers-reduced-motion`. Never leave a transform on the
-  navbar at rest: it would break the mobile menu's fixed panel inside it.
+- Interactions/animations only when the owner asks for them (so far: navbar and button/link
+  hovers incl. the 10px arrow slide, mobile menu, sticky navbar that slides away past the home
+  hero, Studio statement scroll reveal, Studio ticker). Use the motion tokens. Movement and
+  reveals animate only `transform` and `opacity`; hover/focus colour changes may transition
+  colour (`--duration-fast` + `--ease-standard`). Respect `prefers-reduced-motion`. Never leave a
+  transform on the navbar at rest: it would break the mobile menu's fixed panel inside it.
 - Keep `PROJECT-STATUS.md` (project root) updated after every step: pages and their state,
   where content lives, decisions, open questions. Keep it to about one screen.
 - **Small changes** (a value, a property, one rule): do the simplest fix directly. No spot-checks,
@@ -56,7 +58,10 @@ Template pages, Variables, combo classes).
   `"@cms/projects/stone-house/hero.jpg"`. `content.config.ts` reads them with `image()` (a wrong
   path stops the build) and `CmsImage` renders them with `astro:assets`: widths 480–2400, WebP,
   a `sizes` hint per usage; the page's main image gets `priority` (eager + fetchpriority high).
-  Keep CMS photos at most 2400px on the long edge. Nothing goes in `public/images/` any more.
+  Nothing goes in `public/images/` any more.
+- **Image size rule (all images, static and CMS):** at most **2400px on the long edge**
+  (portraits too). Larger files are scaled down with sharp (installed with Astro); Astro makes
+  the smaller sizes.
 - **`src/assets/images/images.md`** lists every static image: file name, alt text, short
   description, size, where it's used. Keep it updated. When the owner asks for an image by name or
   description, take it and its alt text from this list. Alt text is never empty, unless the owner
@@ -71,12 +76,25 @@ Template pages, Variables, combo classes).
      `two-storey-house-timber-roof-glass-doors.jpg`. Add `-01`, `-02` if two names would be the
      same. No spaces, no camera or stock-site names (IMG_1234, DSC…, pexels-…). Keep names short:
      Windows paths are limited to 260 characters and the build adds folders and a hash.
-  4. If it's wider than 3000px, scale it down to 3000px wide (sharp, installed with Astro).
-     Astro makes the smaller sizes.
+  4. If its long edge is over 2400px, scale it down to 2400px on the long edge (image size rule).
   5. **Show the owner the table rows (name, alt, description, size) and wait for corrections**
      before finalising.
   6. Move it to `src/assets/images/`, remove it from the inbox, add it to `images.md`.
   Images dropped straight into `src/assets/images/` with raw names get the same treatment.
+- **CMS images via the inbox** (the owner says which project or journal entry they're for):
+  1. Look at each image and assign it to a slot by how it's displayed: `hero` (16:9 project-page
+     banner; also the home "Selected work" row if the project is featured), `cover` (4:3 card),
+     `floor-plan` (shown whole), `gallery-1…N` (gallery). Journal: `cover`.
+  2. Write alt text (same rule as above). File names are the slot names, not the alt text.
+  3. **Show the owner the table (slot, image, alt, size, notes on crops or mismatches) and wait
+     for "go" or corrections.** If there are more or fewer gallery images than slots, propose
+     extending or shortening the gallery (the CMS allows any number); missing slots keep their
+     placeholder.
+  4. Save as JPG (quality ~80) in `src/assets/cms/<collection>/<slug>/`, applying the image size
+     rule; delete the replaced placeholders and the processed inbox files (exact paths).
+  5. Update that item's `src` (`@cms/…`) and `alt` in the JSON, and the gallery length if agreed.
+     Nothing else in the JSON changes.
+  6. Build, check the images load on the item's page (and cards / home row), commit.
 
 ## Utility class → token map
 | Utility | Token |
@@ -129,8 +147,8 @@ Template pages, Variables, combo classes).
   | 1920 | 1, 1.25, 1.5, 2 | Full HD and 4K desktop monitors (4K = 1920 @ 2) |
 
   **Run `check:visual` only when the owner asks** (`--quick` or full matrix); it takes minutes
-  (mobile menu `--quick` ≈ 2 min, full run ≈ 15 min). By default, verify a change with a fast
-  spot check instead (a screenshot or measurement at one or two settings, seconds), and say
+  (mobile menu `--quick` ≈ 2 min, full run ≈ 15 min). By default (except small changes, see
+  Rules), verify a change with a fast spot check instead (a screenshot or measurement at one or two settings, seconds), and say
   in the report that the matrix wasn't run. Suggest a run when a change is risky: animations
   and anything involving thin lines, borders, strips or clipping (full matrix), or a layout
   change across breakpoints (`--quick`).

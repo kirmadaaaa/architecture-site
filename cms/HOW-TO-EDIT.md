@@ -8,7 +8,7 @@ All projects, journal entries and categories live in three files in this `cms/` 
 | Journal | `cms/journal.json` | `src/assets/cms/journal/<slug>/` |
 | Categories | `cms/categories.json` | (no images) |
 
-**Image size:** photos can be large, but keep them at most 2400px on their longest side (JPG). The site makes the smaller sizes and the fast WebP versions by itself, like Webflow does.
+**Image size:** keep photos at most 2400px on their longest side (JPG), portraits too. The site makes the smaller sizes and the fast WebP versions by itself, like Webflow does. If you drop images in `assets-inbox/`, Claude resizes them for you.
 
 `cms/schema.json` lists every field, its type and any help text. Check it when you're unsure what a field expects.
 
@@ -132,12 +132,23 @@ Images used directly on pages (home hero, studio, services, about) are not CMS i
 2. Ask Claude to **"process the inbox"**. For each image, Claude:
    - writes the alt text (a one-sentence description for people who can't see it),
    - names the file after the first 6–8 key words of that description (e.g. `two-storey-house-timber-roof-glass-doors.jpg`),
-   - shrinks it to 3000px wide if it's bigger (the site makes the smaller sizes itself).
+   - shrinks it to 2400px on its longest side if it's bigger (the site makes the smaller sizes itself).
 3. Claude shows you a table of the new names and alt texts. Correct anything that's wrong.
 4. Claude then moves the images into `src/assets/images/`, empties the inbox and updates `images.md`.
 5. To use one, ask for it by name or description, e.g. "use the living room photo in the studio hero".
 
-Don't put these images in `src/assets/cms/` either. That folder is only for CMS items (projects and journal).
+Don't put these images in `src/assets/cms/`. That folder is only for CMS items (projects and journal).
+
+---
+
+## CMS images through the inbox
+
+You can also drop a project's or journal entry's photos in `assets-inbox/` and tell Claude which item they're for (e.g. "Stone House images are in the inbox, process them"). Claude:
+
+1. looks at them and proposes which photo goes where (hero, cover, floor plan, gallery) with alt texts, and notes crops or mismatches;
+2. waits for your "go" or corrections;
+3. resizes them (max 2400px), saves them in `src/assets/cms/<collection>/<slug>/` under the slot names (`hero.jpg`, `cover.jpg`, `floor-plan.jpg`, `gallery-1.jpg` …), deletes the old placeholders and empties the inbox;
+4. updates that item's image paths and alt texts in the JSON (and the gallery length if you agreed), checks the pages and commits.
 
 ---
 
