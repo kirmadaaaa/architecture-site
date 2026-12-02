@@ -392,6 +392,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   }
   /* Fills the space; a two-line caption makes the image shorter, never the figure taller */
   .home-hero_image-wrapper {
+    position: relative; /* the strip layer (image reveal) is placed over the image */
     flex: 1;
     min-height: 0;
     display: flex;
@@ -456,9 +457,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     .is-hero-intro .home-hero_button-wrapper {
       opacity: 0;
     }
-    .is-hero-intro .home-hero_figure {
-      position: relative; /* the strip layer is placed over the image */
-    }
   }
   /* Image strips (created by the intro script, removed when they've landed): 10 columns over
      the image, each holding one strip with its slice of the image. The strip holds the
@@ -467,6 +465,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
      strip-width to the right (translateX(100%), hidden) and slides in to 0. */
   .home-hero_strips {
     position: absolute;
+    inset: 0;
     pointer-events: none;
   }
   .home-hero_strip-column {
@@ -542,13 +541,21 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
       height: 100%;
     }
   }
+  /* Start state for the scroll reveal (the same strip reveal as the desktop intro); the
+     script adds .is-revealed once it has played */
   @media (max-width: 991px) and (prefers-reduced-motion: no-preference) {
-    .home-hero_image {
-      opacity: 0; /* start state for the scroll effect (to be built) */
+    .home-hero_image-wrapper:not(.is-revealed) .home-hero_image {
+      opacity: 0;
     }
   }
-  /* Mobile landscape and below (≤ 767px): even less spacing around the "&" and "Kessler" */
+  /* Mobile landscape and below (≤ 767px): even less spacing around the "&" and "Kessler";
+     row 2 is 1rem shorter at the top and at the bottom (3rem / 4rem instead of 4rem / 5rem) */
   @media (max-width: 767px) {
+    .home-hero_word.is-ampersand,
+    .home-hero_word.is-kessler {
+      padding-top: calc(var(--spacing-xlarge) - var(--spacing-small));
+      padding-bottom: calc(var(--home-hero-row-2-bottom) - var(--spacing-small));
+    }
     .home-hero_word.is-ampersand {
       padding-left: var(--spacing-xxsmall);
       padding-right: var(--spacing-xxsmall);
@@ -818,7 +825,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   // only when the inline script added .is-hero-intro (it checks width + reduced motion).
   // Starts once the font has loaded and the image has decoded. The page stays scrollable.
   // Only transform and opacity are animated; the navbar is never touched.
-  import { gsap, cssEase } from "../lib/gsap";
+  import { gsap, ScrollTrigger, cssEase } from "../lib/gsap";
 
   // ---- Timing (ms) ----
   // A1 · Name drop: each letter falls from one line above into place
@@ -836,6 +843,9 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   const STRIP_COUNT = 10;
   const STRIP_DURATION = 400;
   const STRIP_GAPS = [50, 50, 50, 50, 70, 70, 70, 90, 90]; // → starts 0, 50 … 500, 590
+  // Tablet + mobile (≤ 991px): the same strip reveal plays once on scroll, when this share of
+  // the image box is in view
+  const REVEAL_AT_IMAGE_IN_VIEW = 0.6;
   // A4 · Caption fade, starts at this share of A3's duration
   const CAPTION_START_AT = 0.8;
   const CAPTION_DURATION = 300;
@@ -869,46 +879,21 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   const root = document.documentElement;
   const hero = document.querySelector<HTMLElement>(".home-hero_component");
 
-  if (hero && root.classList.contains("is-hero-intro")) runHeroIntro(hero);
+  // ---- Image strip reveal (A3), shared by the desktop intro and the tablet/mobile scroll reveal.
+  // 10 columns over the image box (overflow: hidden); each holds a strip with the full image,
+  // shifted so its slice lines up. Strips start at translateX(100%) (CSS) and slide to 0,
+  // rightmost first. When all have landed, the real image is shown and the layer removed.
+  const stripStarts = STRIP_GAPS.reduce((starts, gap) => [...starts, starts[starts.length - 1] + gap], [0]);
+  const stripsDuration = stripStarts[stripStarts.length - 1] + STRIP_DURATION; // 990
+  type StripLayer = { layer: HTMLElement; strips: HTMLElement[] };
 
-  async function runHeroIntro(hero: HTMLElement) {
-    const q = <T extends Element = HTMLElement>(sel: string) => hero.querySelector<T>(sel)!;
-    const hartwellLetters = hero.querySelectorAll(".home-hero_word.is-hartwell .home-hero_letter");
-    const kesslerLetters = hero.querySelectorAll(".home-hero_word.is-kessler .home-hero_letter");
-    const ampersand = q(".home-hero_word.is-ampersand");
-    const smallAmp = ampersand.querySelector<HTMLElement>(".home-hero_letter-mask")!;
-    const ampLetter = ampersand.querySelector<HTMLElement>(".home-hero_letter")!;
-    const subtext = q(".home-hero_subtext");
-    const figure = q(".home-hero_figure");
-    const image = q<HTMLImageElement>(".home-hero_image");
-    const caption = q(".home-hero_caption");
-    const button = q(".home-hero_button-wrapper");
-
-    let layer: HTMLElement | null = null;
-    let bigAmp: HTMLElement | null = null;
-    // Final state: clear everything the intro set, then drop the start-state class (same frame)
-    const finish = () => {
-      gsap.set([...hartwellLetters, ...kesslerLetters, ampLetter, smallAmp, subtext, image, caption, button], {
-        clearProps: "all",
-      });
-      layer?.remove();
-      bigAmp?.remove();
-      root.classList.remove("is-hero-intro");
-    };
-
-    // Wait for the font (it sets the grid's sizes) and the image
-    const ready = Promise.all([document.fonts.ready, image.decode().catch(() => {})]).then(() => true);
-    const inTime = await Promise.race([ready, new Promise<boolean>((r) => setTimeout(() => r(false), MAX_WAIT))]);
-    clearTimeout(window.heroIntroFallback);
-    if (!inTime) return finish();
-
-    // ---- Strip layer over the image: each strip holds the full image, shifted so its slice lines up
+  // Builds the layer at the image's current size
+  async function buildStrips(wrapper: HTMLElement, image: HTMLImageElement): Promise<StripLayer> {
     const W = image.offsetWidth;
     const H = image.offsetHeight;
-    layer = document.createElement("div");
+    const layer = document.createElement("div");
     layer.className = "home-hero_strips";
     layer.setAttribute("aria-hidden", "true");
-    Object.assign(layer.style, { left: `${image.offsetLeft}px`, top: `${image.offsetTop}px`, width: `${W}px`, height: `${H}px` });
     const strips: HTMLElement[] = [];
     const slices: HTMLImageElement[] = [];
     for (let i = 0; i < STRIP_COUNT; i++) {
@@ -921,17 +906,100 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
       slice.className = "home-hero_strip-image";
       slice.alt = "";
       slice.src = image.currentSrc || image.src;
+      Object.assign(slice.style, { width: `${W}px`, height: `${H}px`, left: `${-(i * W) / STRIP_COUNT}px` });
       strip.append(slice);
       column.append(strip);
       layer.append(column);
       strips.push(strip);
       slices.push(slice);
     }
-    figure.append(layer);
-    slices.forEach((slice, i) =>
-      Object.assign(slice.style, { width: `${W}px`, height: `${H}px`, left: `${-(i * W) / STRIP_COUNT}px` }),
-    );
+    wrapper.append(layer);
     await Promise.all(slices.map((slice) => slice.decode().catch(() => {}))); // same file: cached
+    return { layer, strips };
+  }
+
+  // Adds the strip slides to a timeline, starting at `at` (seconds)
+  function addStripReveal(tl: gsap.core.Timeline, { layer, strips }: StripLayer, wrapper: HTMLElement, image: HTMLImageElement, at: number) {
+    const easeOut = cssEase("--ease-out-strong");
+    [...strips].reverse().forEach((strip, k) =>
+      tl.fromTo(
+        strip,
+        { xPercent: 100, x: 0 },
+        { xPercent: 0, x: 0, duration: s(STRIP_DURATION), ease: easeOut },
+        at + s(stripStarts[k]),
+      ),
+    );
+    tl.call(
+      () => {
+        wrapper.classList.add("is-revealed");
+        gsap.set(image, { opacity: 1 });
+        layer.remove();
+      },
+      [],
+      at + s(stripsDuration),
+    );
+  }
+
+  // ---- Tablet + mobile (≤ 991px, no reduced motion): the strip reveal plays once, at the same
+  // speed as on desktop, when REVEAL_AT_IMAGE_IN_VIEW of the image box has scrolled into view.
+  // Until then the image is hidden by CSS (.home-hero_image-wrapper without .is-revealed).
+  function setUpScrollReveal(hero: HTMLElement) {
+    const wrapper = hero.querySelector<HTMLElement>(".home-hero_image-wrapper")!;
+    const image = hero.querySelector<HTMLImageElement>(".home-hero_image")!;
+    gsap.matchMedia().add("(max-width: 991px) and (prefers-reduced-motion: no-preference)", () => {
+      if (wrapper.classList.contains("is-revealed")) return;
+      const trigger = ScrollTrigger.create({
+        trigger: wrapper,
+        // that point of the image box reaches the bottom of the screen
+        start: `${REVEAL_AT_IMAGE_IN_VIEW * 100}% bottom`,
+        once: true,
+        onEnter: async () => {
+          await image.decode().catch(() => {});
+          const stripLayer = await buildStrips(wrapper, image);
+          addStripReveal(gsap.timeline(), stripLayer, wrapper, image, 0);
+        },
+      });
+      return () => trigger.kill();
+    });
+  }
+
+  if (hero && root.classList.contains("is-hero-intro")) runHeroIntro(hero);
+  if (hero) setUpScrollReveal(hero);
+
+  async function runHeroIntro(hero: HTMLElement) {
+    const q = <T extends Element = HTMLElement>(sel: string) => hero.querySelector<T>(sel)!;
+    const hartwellLetters = hero.querySelectorAll(".home-hero_word.is-hartwell .home-hero_letter");
+    const kesslerLetters = hero.querySelectorAll(".home-hero_word.is-kessler .home-hero_letter");
+    const ampersand = q(".home-hero_word.is-ampersand");
+    const smallAmp = ampersand.querySelector<HTMLElement>(".home-hero_letter-mask")!;
+    const ampLetter = ampersand.querySelector<HTMLElement>(".home-hero_letter")!;
+    const subtext = q(".home-hero_subtext");
+    const wrapper = q(".home-hero_image-wrapper");
+    const image = q<HTMLImageElement>(".home-hero_image");
+    const caption = q(".home-hero_caption");
+    const button = q(".home-hero_button-wrapper");
+
+    let stripLayer: StripLayer | null = null;
+    let bigAmp: HTMLElement | null = null;
+    // Final state: clear everything the intro set, then drop the start-state class (same frame)
+    const finish = () => {
+      gsap.set([...hartwellLetters, ...kesslerLetters, ampLetter, smallAmp, subtext, image, caption, button], {
+        clearProps: "all",
+      });
+      stripLayer?.layer.remove();
+      wrapper.classList.add("is-revealed");
+      bigAmp?.remove();
+      root.classList.remove("is-hero-intro");
+    };
+
+    // Wait for the font (it sets the grid's sizes) and the image
+    const ready = Promise.all([document.fonts.ready, image.decode().catch(() => {})]).then(() => true);
+    const inTime = await Promise.race([ready, new Promise<boolean>((r) => setTimeout(() => r(false), MAX_WAIT))]);
+    clearTimeout(window.heroIntroFallback);
+    if (!inTime) return finish();
+
+    // ---- Strip layer over the image (A3)
+    stripLayer = await buildStrips(wrapper, image);
 
     // ---- Big "&": a duplicate in the same grid cell, hidden from screen readers (the h1's
     // aria-label is the name; the letters are aria-hidden anyway). Removed at the end, when the
@@ -942,8 +1010,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     const bigAmpLetter = bigAmp.querySelector(".home-hero_letter")!;
 
     // ---- Timeline positions (ms)
-    const stripStarts = STRIP_GAPS.reduce((starts, gap) => [...starts, starts[starts.length - 1] + gap], [0]);
-    const stripsDuration = stripStarts[stripStarts.length - 1] + STRIP_DURATION; // 990
     const lettersEnd = KESSLER_START + (kesslerLetters.length - 1) * LETTER_STAGGER + LETTER_DURATION;
     const captionStart = STRIPS_START + CAPTION_START_AT * stripsDuration;
     const landed = Math.max(lettersEnd, SUBTEXT_START + SUBTEXT_DURATION, STRIPS_START + stripsDuration, captionStart + CAPTION_DURATION);
@@ -991,22 +1057,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     );
 
     // A3 · Image strips, rightmost first; when all have landed, the real image takes over
-    [...strips].reverse().forEach((strip, k) =>
-      tl.fromTo(
-        strip,
-        { xPercent: 100, x: 0 },
-        { xPercent: 0, x: 0, duration: s(STRIP_DURATION), ease: easeOut },
-        `A3+=${s(stripStarts[k])}`,
-      ),
-    );
-    tl.call(
-      () => {
-        gsap.set(image, { opacity: 1 });
-        layer?.remove();
-      },
-      [],
-      `A3+=${s(stripsDuration)}`,
-    );
+    addStripReveal(tl, stripLayer, wrapper, image, s(STRIPS_START));
 
     // A4 · Caption fade
     tl.fromTo(caption, { opacity: 0 }, { opacity: 1, duration: s(CAPTION_DURATION), ease: easeOut }, "A4");
