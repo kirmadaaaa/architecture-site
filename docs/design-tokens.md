@@ -117,6 +117,7 @@ Bricolage Grotesque only supports 200–800, so 100 and 900 are removed.
 
 Use `--duration-fast` + `--ease-standard` for simple hover/focus colour changes, e.g. `transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard)`.
 Use `--duration-medium` + `--ease-out-strong` for movement (slides, reveals, the mobile menu). Use `--ease-in-standard` for something leaving (it speeds up as it goes), e.g. the MENU word in the mobile menu button; things arriving use `--ease-out-strong`. Stagger delays belong to one component and stay on that component. Movement and reveals animate only `transform` and `opacity`; hover/focus colour changes (above) may transition colour.
+In GSAP, use the ease tokens through `cssEase("--ease-out-strong")` (`src/lib/gsap.ts`): GSAP can't read CSS `cubic-bezier()`, so the helper turns the token into a CustomEase.
 
 ---
 

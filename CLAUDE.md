@@ -35,7 +35,8 @@ Template pages, Variables, combo classes).
   global like in Webflow (no Astro scoped styles).
 - Interactions/animations only when the owner asks for them (so far: navbar and button/link
   hovers incl. the 10px arrow slide, mobile menu, sticky navbar that hides on scroll down and shows on
-  scroll up, Studio statement scroll reveal, Studio ticker). Use the motion tokens. Movement and
+  scroll up, Studio statement scroll reveal, Studio ticker, home hero page-load intro). Use the motion tokens
+  (in GSAP: `cssEase("--ease-out-strong")` from `src/lib/gsap.ts`). Movement and
   reveals animate only `transform` and `opacity`; hover/focus colour changes may transition
   colour (`--duration-fast` + `--ease-standard`). Respect `prefers-reduced-motion`. Never leave a
   transform on the navbar at rest: it would break the mobile menu's fixed panel inside it.
@@ -123,7 +124,7 @@ Template pages, Variables, combo classes).
 | Fonts | `@fontsource-variable/bricolage-grotesque` (imported in `BaseLayout.astro`) |
 | Global classes / utilities | `src/styles/client-first.css` |
 | Components | `src/components/global/`, `src/components/cms/` |
-| Interactions (IX2 timelines) | `<script>` in the component, e.g. `MobileMenu.astro`. Scroll-driven ones use GSAP + ScrollTrigger from `src/lib/gsap.ts` (registered once) |
+| Interactions (IX2 timelines) | `<script>` in the component, e.g. `MobileMenu.astro`. GSAP ones (scroll effects, the home hero intro) import from `src/lib/gsap.ts` (plugins registered once) |
 | Shared text (studio name, nav, footer) | `cms/pages/global.json`, read by `src/lib/global.ts` |
 | CMS fields (source of truth) | `cms/schema.json` |
 | CMS items | `cms/<collection>.json` + images in `src/assets/cms/<collection>/<slug>/` (`@cms/…` in the JSON) |

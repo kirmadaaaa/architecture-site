@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 2 Dec 2026 — CMS images moved to `src/assets/cms/` (responsive WebP); real photos for all six projects; audit of everything since 30 Nov (checked up to commit de1d2ca)._
+_Last updated: 2 Dec 2026 — home hero page-load intro (desktop); navbar hide/show on scroll; audit checked up to commit de1d2ca._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GSAP + ScrollTrigger for scroll effects · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -29,7 +29,7 @@ assets-inbox/ drop folder for new images (git-ignored)
 | Page | URL | State |
 |---|---|---|
 | Navbar (every page) | — | Done: desktop links, mobile menu + animation, sticky on every page (hides after scrolling down `--spacing-xxlarge`, shows after scrolling up the same). Not yet: active page |
-| Home | `/` | Hero (desktop + tablet; phones to refine), Studio and Selected work (all sizes) built to the template. Journal section: structure only |
+| Home | `/` | Hero (desktop + tablet; phones to refine) with a page-load intro on desktop (≥ 992px), Studio and Selected work (all sizes) built to the template. Journal section: structure only |
 | Work, Projects template, Categories template | `/projects`, `/projects/[slug]`, `/categories/[slug]` | Structure done, not styled to the template |
 | Journal, Journal template | `/journal`, `/journal/[slug]` | Structure done, not styled to the template |
 | Studio, Services, Contact, Changelog, Licenses, Privacy Policy, Instructions | | Placeholder |
@@ -48,7 +48,8 @@ assets-inbox/ drop folder for new images (git-ignored)
 - CMS images: `src/assets/cms/<collection>/<slug>/`, `src` = `@cms/…`, max 2400px long edge; `CmsImage` renders them with astro:assets (WebP, widths 480–2400, `sizes` per usage, page's main image high priority).
 - Static page text stays in page code; moving it out needs the owner's OK (`cms/pages/<page>.json`).
 - Shared global classes: `.button` (+ `is-secondary`, `is-small`, `is-text`, `is-icon`), `.text-link` (+ `text-link-icon`, `is-stretched`), `heading-style-section`, `text-style-eyebrow`.
-- Animation: the mobile menu uses the Web Animations API; scroll effects use GSAP + ScrollTrigger (`src/lib/gsap.ts`); the Studio ticker is a CSS animation. All respect reduced motion.
+- Animation: the mobile menu and navbar hide/show use the Web Animations API; scroll effects and the home hero intro use GSAP (`src/lib/gsap.ts`: ScrollTrigger, CustomEase, `cssEase()` for the ease tokens); the Studio ticker is a CSS animation. All respect reduced motion.
+- Home hero intro: one GSAP timeline, labels A1–A6, timing constants at the top of the script in `index.astro`. The hero's letters are split into boxes (no kerning; the "Hartw" ruler uses `font-kerning: none` to match). Start state = `html.is-hero-intro` (inline script, 4s fallback).
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions

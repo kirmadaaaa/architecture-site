@@ -28,9 +28,21 @@ const studioStats = [
 const studioStatement =
   "We design houses and their interiors as one continuous thought — from the first line drawn on site to the last handle on a cabinet door.";
 const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", "Furniture", "Landscape"];
+
+// Hero name: each word split into letters for the page-load intro (letters drop in)
+const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."Kessler"] };
 ---
 
 <BaseLayout title={globalText.site.name}>
+  {/* Hero intro start state. Runs before the hero is parsed, so the hidden elements never
+      flash. Desktop (≥ 992px) without reduced motion only. If the intro script fails, the
+      fallback timer removes the class and everything shows. */}
+  <script is:inline>
+    if (matchMedia("(min-width: 992px) and (prefers-reduced-motion: no-preference)").matches) {
+      document.documentElement.classList.add("is-hero-intro");
+      window.heroIntroFallback = setTimeout(() => document.documentElement.classList.remove("is-hero-intro"), 4000);
+    }
+  </script>
   <!-- Hero: a 4-column × 3-row grid. Row 1 "Hartwell"; row 2 subtext | & | Kessler | image;
        row 3 button (under "&") and "Available worldwide" (right). -->
   <header class="section_home-hero">
@@ -49,11 +61,15 @@ const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", 
 
               {/* One h1 = "Hartwell & Kessler". It spans rows 1–2 and uses subgrid, so its
                   three words sit in the hero's own grid cells (see the CSS). */}
-              <h1 class="home-hero_heading">
-                {/* {" "} = real spaces in the HTML, so the text reads "Hartwell & Kessler" everywhere */}
-                <span class="home-hero_word is-hartwell">Hartwell</span>{" "}
-                <span class="home-hero_word is-ampersand">&amp;</span>{" "}
-                <span class="home-hero_word is-kessler">Kessler</span>
+              {/* Each word is split into letters (a mask + a letter, no whitespace between them)
+                  for the intro, so screen readers get the name from aria-label and skip the
+                  letters. {" "} = real spaces between words. */}
+              <h1 class="home-hero_heading" aria-label="Hartwell & Kessler">
+                {Object.entries(heroWords).map(([word, letters], i) => (
+                  <>{i > 0 && " "}<span class={`home-hero_word is-${word}`} aria-hidden="true">{letters.map((letter) => (
+                    <span class="home-hero_letter-mask"><span class="home-hero_letter">{letter}</span></span>
+                  ))}</span></>
+                ))}
               </h1>
               <p class="home-hero_subtext">Architecture and interiors studio designing calm, lasting homes</p>
 
@@ -302,6 +318,14 @@ const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", 
     visibility: hidden;
     white-space: nowrap;
     margin-left: calc(-1 * var(--glyph-overhang));
+    /* The name is split into separate letter boxes, which don't kern; the ruler matches them */
+    font-kerning: none;
+  }
+  /* One box per letter (needed to move letters with transform). The mask clips its letter
+     only during the intro (below). */
+  .home-hero_letter-mask,
+  .home-hero_letter {
+    display: inline-block;
   }
   .home-hero_word.is-hartwell {
     grid-column: 1 / -1;
@@ -397,6 +421,62 @@ const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", 
     color: var(--text-primary);
     font-size: var(--font-size-body);
     text-align: right;
+  }
+
+  /* ---- Hero page-load intro (desktop only) ----
+     Start state while html has .is-hero-intro (added before the hero renders, removed when the
+     intro ends; see the inline script and the intro script). Hidden: letters (parked one line
+     above, inside their mask), subtext, image, caption, button. Visible: navbar, lines,
+     "Available worldwide".
+     Mask: clips at the top of the letter's line box (the glyphs fit inside it), open on the
+     other sides so strokes, overhangs and the "&" bounce are never cut. */
+  @media (min-width: 992px) {
+    .is-hero-intro .home-hero_letter-mask {
+      clip-path: inset(0 -0.2em -0.3em -0.2em);
+    }
+    .is-hero-intro .home-hero_letter {
+      transform: translateY(-100%);
+    }
+    .is-hero-intro .home-hero_subtext,
+    .is-hero-intro .home-hero_image,
+    .is-hero-intro .home-hero_caption,
+    .is-hero-intro .home-hero_button-wrapper {
+      opacity: 0;
+    }
+    .is-hero-intro .home-hero_figure {
+      position: relative; /* the strip layer is placed over the image */
+    }
+  }
+  /* Image strips (created by the intro script, removed when they've landed): 10 columns over
+     the image, each holding one strip with its slice of the image. Same technique as the
+     mobile menu strips: the column clips its strip on the top, right and bottom; on the left
+     it's opened by the overhang, and each strip is that much wider to the left, so strips
+     overlap their neighbour and no gap shows mid-slide. Hidden = one overhang past the
+     column's right edge (never parked exactly on the edge). Overhang is component-specific. */
+  .home-hero_strips {
+    --home-hero-strip-overhang: 0.5rem;
+    position: absolute;
+    pointer-events: none;
+  }
+  .home-hero_strip-column {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    clip-path: inset(0 0 0 calc(-1 * var(--home-hero-strip-overhang)));
+  }
+  .home-hero_strip {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(-1 * var(--home-hero-strip-overhang));
+    right: 0;
+    transform: translateX(calc(100% + var(--home-hero-strip-overhang)));
+  }
+  .home-hero_strip-image {
+    position: absolute;
+    top: 0;
+    max-width: none;
+    object-fit: cover;
   }
 
   /* ---- Tablet and below (≤ 991px, the MENU-button view) ----
@@ -643,11 +723,223 @@ const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", 
 </style>
 
 <script>
+  // ============ Hero page-load intro (desktop ≥ 992px, no reduced motion) ============
+  // One GSAP timeline, a label per animation (A1–A6). Runs on every load of the home page,
+  // only when the inline script added .is-hero-intro (it checks width + reduced motion).
+  // Starts once the font has loaded and the image has decoded. The page stays scrollable.
+  // Only transform and opacity are animated; the navbar is never touched.
+  import { gsap, cssEase } from "../lib/gsap";
+
+  // ---- Timing (ms) ----
+  // A1 · Name drop: each letter falls from one line above into place
+  const LETTER_DURATION = 300;
+  const LETTER_STAGGER = 40;
+  const AMPERSAND_START = 200; // "&" drops with Hartwell's "e"
+  const KESSLER_START = 240; // Kessler continues right after the "&"
+  // A2 · Subtext rise
+  const SUBTEXT_START = 200;
+  const SUBTEXT_DURATION = 400;
+  const SUBTEXT_RISE_REM = 1;
+  // A3 · Image strips, rightmost first; gap before each next strip
+  const STRIPS_START = 200;
+  const STRIP_COUNT = 10;
+  const STRIP_DURATION = 400;
+  const STRIP_GAPS = [50, 50, 50, 50, 70, 70, 70, 90, 90]; // → starts 0, 50 … 500, 590
+  // A4 · Caption fade, starts at this share of A3's duration
+  const CAPTION_START_AT = 0.8;
+  const CAPTION_DURATION = 300;
+  // Hold after everything has landed, before the hand-off
+  const PAUSE_BEFORE_HANDOFF = 600;
+  // A5 · Ampersand hand-off
+  const SMALL_AMP_DURATION = 500;
+  const SMALL_AMP_SCALE = 0.4;
+  const SMALL_AMP_FADE_START = 300; // into A5; fades out over the rest of its move
+  const BIG_AMP_DELAY = 100; // after the small one starts
+  const BIG_AMP_DURATION = 400;
+  const BIG_AMP_OVERSHOOT = 1.4; // back.out bounce
+  // A6 · Button reveal (starts when the small "&" starts fading out)
+  const BUTTON_DURATION = 300;
+  // Font / image taking longer than this: skip the intro and show everything
+  const MAX_WAIT = 3000;
+
+  declare global {
+    interface Window {
+      heroIntroFallback?: number;
+    }
+  }
+
+  const s = (ms: number) => ms / 1000; // GSAP counts in seconds
+  const root = document.documentElement;
+  const hero = document.querySelector<HTMLElement>(".home-hero_component");
+
+  if (hero && root.classList.contains("is-hero-intro")) runHeroIntro(hero);
+
+  async function runHeroIntro(hero: HTMLElement) {
+    const q = <T extends Element = HTMLElement>(sel: string) => hero.querySelector<T>(sel)!;
+    const hartwellLetters = hero.querySelectorAll(".home-hero_word.is-hartwell .home-hero_letter");
+    const kesslerLetters = hero.querySelectorAll(".home-hero_word.is-kessler .home-hero_letter");
+    const ampersand = q(".home-hero_word.is-ampersand");
+    const smallAmp = ampersand.querySelector<HTMLElement>(".home-hero_letter-mask")!;
+    const ampLetter = ampersand.querySelector<HTMLElement>(".home-hero_letter")!;
+    const subtext = q(".home-hero_subtext");
+    const figure = q(".home-hero_figure");
+    const image = q<HTMLImageElement>(".home-hero_image");
+    const caption = q(".home-hero_caption");
+    const button = q(".home-hero_button-wrapper");
+
+    let layer: HTMLElement | null = null;
+    let bigAmp: HTMLElement | null = null;
+    // Final state: clear everything the intro set, then drop the start-state class (same frame)
+    const finish = () => {
+      gsap.set([...hartwellLetters, ...kesslerLetters, ampLetter, smallAmp, subtext, image, caption, button], {
+        clearProps: "all",
+      });
+      layer?.remove();
+      bigAmp?.remove();
+      root.classList.remove("is-hero-intro");
+    };
+
+    // Wait for the font (it sets the grid's sizes) and the image
+    const ready = Promise.all([document.fonts.ready, image.decode().catch(() => {})]).then(() => true);
+    const inTime = await Promise.race([ready, new Promise<boolean>((r) => setTimeout(() => r(false), MAX_WAIT))]);
+    clearTimeout(window.heroIntroFallback);
+    if (!inTime) return finish();
+
+    // ---- Strip layer over the image: each strip holds the full image, shifted so its slice lines up
+    const W = image.offsetWidth;
+    const H = image.offsetHeight;
+    layer = document.createElement("div");
+    layer.className = "home-hero_strips";
+    layer.setAttribute("aria-hidden", "true");
+    Object.assign(layer.style, { left: `${image.offsetLeft}px`, top: `${image.offsetTop}px`, width: `${W}px`, height: `${H}px` });
+    const strips: HTMLElement[] = [];
+    const slices: HTMLImageElement[] = [];
+    for (let i = 0; i < STRIP_COUNT; i++) {
+      const column = document.createElement("div");
+      column.className = "home-hero_strip-column";
+      Object.assign(column.style, { left: `${(i * 100) / STRIP_COUNT}%`, width: `${100 / STRIP_COUNT}%` });
+      const strip = document.createElement("div");
+      strip.className = "home-hero_strip";
+      const slice = document.createElement("img");
+      slice.className = "home-hero_strip-image";
+      slice.alt = "";
+      slice.src = image.currentSrc || image.src;
+      strip.append(slice);
+      column.append(strip);
+      layer.append(column);
+      strips.push(strip);
+      slices.push(slice);
+    }
+    figure.append(layer);
+    const overhang = -strips[0].offsetLeft; // the strip starts one overhang left of its column
+    slices.forEach((slice, i) =>
+      Object.assign(slice.style, { width: `${W}px`, height: `${H}px`, left: `${overhang - (i * W) / STRIP_COUNT}px` }),
+    );
+    await Promise.all(slices.map((slice) => slice.decode().catch(() => {}))); // same file: cached
+
+    // ---- Big "&": a duplicate in the same grid cell, hidden from screen readers (the h1's
+    // aria-label is the name; the letters are aria-hidden anyway). Removed at the end, when the
+    // original "&" is back in exactly the same place.
+    bigAmp = ampersand.cloneNode(true) as HTMLElement;
+    bigAmp.classList.add("is-duplicate");
+    ampersand.after(bigAmp);
+    const bigAmpLetter = bigAmp.querySelector(".home-hero_letter")!;
+
+    // ---- Timeline positions (ms)
+    const stripStarts = STRIP_GAPS.reduce((starts, gap) => [...starts, starts[starts.length - 1] + gap], [0]);
+    const stripsDuration = stripStarts[stripStarts.length - 1] + STRIP_DURATION; // 990
+    const lettersEnd = KESSLER_START + (kesslerLetters.length - 1) * LETTER_STAGGER + LETTER_DURATION;
+    const captionStart = STRIPS_START + CAPTION_START_AT * stripsDuration;
+    const landed = Math.max(lettersEnd, SUBTEXT_START + SUBTEXT_DURATION, STRIPS_START + stripsDuration, captionStart + CAPTION_DURATION);
+    const handoffStart = landed + PAUSE_BEFORE_HANDOFF;
+
+    const easeOut = cssEase("--ease-out-strong");
+    const easeIn = cssEase("--ease-in-standard", "power2.in");
+    const drop = { yPercent: 0, duration: s(LETTER_DURATION), ease: easeOut };
+    const above = { y: 0, yPercent: -100 }; // y: 0 = ignore the CSS start transform, use yPercent only
+
+    const tl = gsap.timeline({ onComplete: finish });
+    tl.addLabel("A1", 0)
+      .addLabel("A2", s(SUBTEXT_START))
+      .addLabel("A3", s(STRIPS_START))
+      .addLabel("A4", s(captionStart))
+      .addLabel("A5", s(handoffStart))
+      .addLabel("A6", s(handoffStart + SMALL_AMP_FADE_START));
+
+    // A1 · Name drop
+    tl.fromTo(hartwellLetters, above, { ...drop, stagger: s(LETTER_STAGGER) }, "A1")
+      .fromTo(ampLetter, above, drop, `A1+=${s(AMPERSAND_START)}`)
+      .fromTo(kesslerLetters, above, { ...drop, stagger: s(LETTER_STAGGER) }, `A1+=${s(KESSLER_START)}`);
+
+    // A2 · Subtext rise
+    const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+    tl.fromTo(
+      subtext,
+      { opacity: 0, y: SUBTEXT_RISE_REM * rem },
+      { opacity: 1, y: 0, duration: s(SUBTEXT_DURATION), ease: easeOut },
+      "A2",
+    );
+
+    // A3 · Image strips, rightmost first; when all have landed, the real image takes over
+    [...strips].reverse().forEach((strip, k) =>
+      tl.fromTo(
+        strip,
+        { xPercent: 100, x: overhang },
+        { xPercent: 0, x: 0, duration: s(STRIP_DURATION), ease: easeOut },
+        `A3+=${s(stripStarts[k])}`,
+      ),
+    );
+    tl.call(
+      () => {
+        gsap.set(image, { opacity: 1 });
+        layer?.remove();
+      },
+      [],
+      `A3+=${s(stripsDuration)}`,
+    );
+
+    // A4 · Caption fade
+    tl.fromTo(caption, { opacity: 0 }, { opacity: 1, duration: s(CAPTION_DURATION), ease: easeOut }, "A4");
+
+    // A5 · Ampersand hand-off. Small "&": shrinks while moving to just below the button
+    // (its centre ends half its new height below the button's bottom edge), fading out at the end.
+    // Measured when A5 starts, so a scroll or resize before then doesn't matter.
+    const smallRect = () => smallAmp.getBoundingClientRect();
+    tl.to(
+      smallAmp,
+      {
+        x: () => {
+          const a = smallRect();
+          const b = button.getBoundingClientRect();
+          return b.left + b.width / 2 - (a.left + a.width / 2);
+        },
+        y: () => {
+          const a = smallRect();
+          return button.getBoundingClientRect().bottom + (a.height * SMALL_AMP_SCALE) / 2 - (a.top + a.height / 2);
+        },
+        scale: SMALL_AMP_SCALE,
+        duration: s(SMALL_AMP_DURATION),
+        ease: easeIn,
+      },
+      "A5",
+    )
+      .to(smallAmp, { opacity: 0, duration: s(SMALL_AMP_DURATION - SMALL_AMP_FADE_START), ease: easeIn }, "A6")
+      // Big "&" drops into the original's place with a small bounce
+      .fromTo(
+        bigAmpLetter,
+        above,
+        { yPercent: 0, duration: s(BIG_AMP_DURATION), ease: `back.out(${BIG_AMP_OVERSHOOT})` },
+        `A5+=${s(BIG_AMP_DELAY)}`,
+      );
+
+    // A6 · Button reveal, in place
+    tl.fromTo(button, { opacity: 0 }, { opacity: 1, duration: s(BUTTON_DURATION), ease: easeOut }, "A6");
+  }
+
   // Studio statement: word-by-word reveal, scrubbed by scroll (GSAP ScrollTrigger).
   // Each word goes from 0.2 to full opacity in reading order while the statement moves from
   // 85% of the screen height up to 30% (measured at its top edge); scrolling back reverses it.
   // Reduced motion: no animation, all words stay at full opacity.
-  import { gsap } from "../lib/gsap";
 
   const statement = document.querySelector(".home-studio_statement");
   if (statement) {
