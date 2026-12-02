@@ -43,8 +43,10 @@ Template pages, Variables, combo classes).
   where content lives, decisions, open questions. Keep it to about one screen.
 - **Small changes** (a value, a property, one rule): do the simplest fix directly. No spot-checks,
   no doc updates (PROJECT-STATUS included), no report beyond one line saying what changed.
-  Don't commit them one by one; commit small changes together later. Save full checks, doc
-  updates and detailed reports for new sections, layouts and animations.
+  Don't commit them one by one; commit small changes together later.
+- **Big changes** (new sections, layouts, animations): update the docs and report in detail;
+  suggest a spot check (and a `check:visual` run if it's risky) and run it when the owner asks or
+  the request includes one.
 - The design replicates a Webflow template the owner has. Ask the owner for
   layout details; don't guess silently.
 
@@ -147,11 +149,12 @@ Template pages, Variables, combo classes).
   | 1920 | 1, 1.25, 1.5, 2 | Full HD and 4K desktop monitors (4K = 1920 @ 2) |
 
   **Run `check:visual` only when the owner asks** (`--quick` or full matrix); it takes minutes
-  (mobile menu `--quick` ≈ 2 min, full run ≈ 15 min). By default (except small changes, see
-  Rules), verify a change with a fast spot check instead (a screenshot or measurement at one or two settings, seconds), and say
-  in the report that the matrix wasn't run. Suggest a run when a change is risky: animations
-  and anything involving thin lines, borders, strips or clipping (full matrix), or a layout
-  change across breakpoints (`--quick`).
+  (mobile menu `--quick` ≈ 2 min, full run ≈ 15 min). Spot checks (a screenshot or
+  measurement at one or two settings, seconds) follow the Rules: none for small changes; for big
+  changes, suggest one and run it when the owner asks or the request includes one. Say in the
+  report that the matrix wasn't run. Suggest a matrix run when a change is risky: animations and
+  anything involving thin lines, borders, strips or clipping (full matrix), or a layout change
+  across breakpoints (`--quick`).
 - Build so results don't depend on exact pixels: overlap shapes that must read as one surface,
   don't park hidden elements exactly on a clip edge, prefer rem and tokens over fixed pixel layouts.
 - When a bug only appears at certain widths or scales, tell the owner which ones, so they

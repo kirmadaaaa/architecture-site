@@ -34,7 +34,7 @@ Content for this site lives in `cms/*.json`, a simple file-based CMS modelled on
 ## Rules
 
 - Never edit `cms/*.json` unless asked.
-- Some images are still SVG placeholders (journal covers, most floor plans). Real photos replace them in the same folder; update the `src` if the extension changes (`.svg` → `.jpg`). Keep photos at most 2400px on the long edge.
+- Images not supplied yet are SVG placeholders. Real photos replace them in the same folder; update the `src` if the extension changes (`.svg` → `.jpg`). Keep photos at most 2400px on the long edge.
 - All styling uses `design-tokens.md`; the CMS doesn't change that.
 - If the stack you've already set up handles content differently, keep the stack and adapt how the JSON is loaded. Ask before restructuring.
 
