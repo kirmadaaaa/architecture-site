@@ -732,13 +732,13 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
 
   // ---- Timing (ms) ----
   // A1 · Name drop: each letter falls from one line above into place
-  const LETTER_DURATION = 500;
-  const LETTER_STAGGER = 60;
+  const LETTER_DURATION = 900;
+  const LETTER_STAGGER = 75;
   const AMPERSAND_WITH_LETTER = 5; // "&" drops with Hartwell's 6th letter, the "e"
-  const AMPERSAND_START = AMPERSAND_WITH_LETTER * LETTER_STAGGER; // 300
-  const KESSLER_START = AMPERSAND_START + LETTER_STAGGER; // 360: right after the "&", same pace
-  // A2 · Subtext rise
-  const SUBTEXT_START = 200;
+  const AMPERSAND_START = AMPERSAND_WITH_LETTER * LETTER_STAGGER; // 375
+  const KESSLER_START = AMPERSAND_START + LETTER_STAGGER; // 450: right after the "&", same pace
+  // A2 · Subtext rise, starts with the "&"
+  const SUBTEXT_START = AMPERSAND_START;
   const SUBTEXT_DURATION = 400;
   const SUBTEXT_RISE_REM = 1;
   // A3 · Image strips, rightmost first; gap before each next strip
@@ -751,14 +751,17 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   const CAPTION_DURATION = 300;
   // Hold after everything has landed, before the hand-off
   const PAUSE_BEFORE_HANDOFF = 600;
-  // A5 · Ampersand hand-off
-  const SMALL_AMP_DURATION = 500;
+  // A5 · Ampersand hand-off. Small "&": moves + shrinks fully visible, then fades out
+  // (both --ease-in-standard). Big "&": drops in with a bounce.
+  const SMALL_AMP_DURATION = 500; // the move
   const SMALL_AMP_SCALE = 0.4;
-  const SMALL_AMP_FADE_START = 300; // into A5; fades out over the rest of its move
+  const SMALL_AMP_FADE_DURATION = 200; // after the move
   const BIG_AMP_DELAY = 100; // after the small one starts
   const BIG_AMP_DURATION = 400;
   const BIG_AMP_OVERSHOOT = 1.4; // back.out bounce
-  // A6 · Button reveal (starts when the small "&" starts fading out)
+  // A6 · Button reveal. Starts when the small "&" has faded to this opacity (start time is
+  // calculated from the fade's ease, ≈ 160ms into the fade with --ease-in-standard)
+  const BUTTON_AT_AMP_OPACITY = 0.5;
   const BUTTON_DURATION = 300;
   // Font / image taking longer than this: skip the intro and show everything
   const MAX_WAIT = 3000;
@@ -860,6 +863,18 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
 
     const easeOut = cssEase("--ease-out-strong");
     const easeIn = cssEase("--ease-in-standard", "power2.in");
+    // A6 start: the moment in the small "&"'s fade when its opacity reaches BUTTON_AT_AMP_OPACITY
+    // (fade progress 1 − opacity), found by bisection on the fade's ease
+    const fadeEase = gsap.parseEase(easeIn);
+    let lo = 0;
+    let hi = 1;
+    for (let i = 0; i < 30; i++) {
+      const mid = (lo + hi) / 2;
+      if (fadeEase(mid) < 1 - BUTTON_AT_AMP_OPACITY) lo = mid;
+      else hi = mid;
+    }
+    const fadeStart = handoffStart + SMALL_AMP_DURATION;
+    const buttonStart = fadeStart + lo * SMALL_AMP_FADE_DURATION;
     const drop = { yPercent: 0, duration: s(LETTER_DURATION), ease: easeOut };
     const above = { y: 0, yPercent: -100 }; // y: 0 = ignore the CSS start transform, use yPercent only
 
@@ -871,7 +886,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
       .addLabel("A3", s(STRIPS_START))
       .addLabel("A4", s(captionStart))
       .addLabel("A5", s(handoffStart))
-      .addLabel("A6", s(handoffStart + SMALL_AMP_FADE_START));
+      .addLabel("A6", s(buttonStart));
 
     // A1 · Name drop
     tl.fromTo(hartwellLetters, above, { ...drop, stagger: s(LETTER_STAGGER) }, "A1")
@@ -909,7 +924,8 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     tl.fromTo(caption, { opacity: 0 }, { opacity: 1, duration: s(CAPTION_DURATION), ease: easeOut }, "A4");
 
     // A5 · Ampersand hand-off. Small "&": shrinks while moving to just below the button
-    // (its centre ends half its new height below the button's bottom edge), fading out at the end.
+    // (its centre ends half its new height below the button's bottom edge), fully visible;
+    // then fades out in place.
     // Measured when A5 starts, so a scroll or resize before then doesn't matter.
     const smallRect = () => smallAmp.getBoundingClientRect();
     tl.to(
@@ -930,7 +946,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
       },
       "A5",
     )
-      .to(smallAmp, { opacity: 0, duration: s(SMALL_AMP_DURATION - SMALL_AMP_FADE_START), ease: easeIn }, "A6")
+      .to(smallAmp, { opacity: 0, duration: s(SMALL_AMP_FADE_DURATION), ease: easeIn }, s(fadeStart))
       // Big "&" drops into the original's place with a small bounce
       .fromTo(
         bigAmpLetter,
