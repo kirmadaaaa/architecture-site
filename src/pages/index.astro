@@ -686,7 +686,8 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   }
   .home-studio_stat-value {
     margin: 0;
-    padding: var(--spacing-xxlarge) var(--spacing-medium) var(--spacing-large);
+    /* Top/bottom from their own tokens (tablet: taller box, number in the bottom-left corner) */
+    padding: var(--padding-stat-top) var(--spacing-medium) var(--padding-stat-bottom);
     font-size: var(--font-size-stat);
     font-weight: var(--font-weight-extra-bold);
     line-height: var(--line-height-solid);
@@ -761,7 +762,8 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
 
   /* ---- Studio, tablet and below (≤ 991px): one column ----
      Order (same as the HTML): header + intro heading, paragraph, link, stats (2 × 2),
-     statement, ticker. The desktop's vertical lines between columns are removed; the
+     statement, ticker. (Tablet only, 768–991px: paragraph and link side by side, see the
+     next block.) The desktop's vertical lines between columns are removed; the
      horizontal lines stay: above the section, above the stats, under the stats (top of
      the statement cell), above the ticker and under the section. */
   @media (max-width: 991px) {
@@ -795,6 +797,30 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     }
     .home-studio_statement {
       max-width: var(--max-width-medium);
+    }
+  }
+
+  /* ---- Studio, tablet only (768–991px): paragraph | link side by side ----
+     The header and heading stay full width. Below them, two columns: the paragraph takes
+     the remaining width, "About the studio" sits on the right at its own width, in line with
+     the paragraph's first line. A vertical line (the link cell's left border) runs between
+     them down to the stats. Phones (≤ 767px) keep everything stacked. */
+  @media (min-width: 768px) and (max-width: 991px) {
+    .home-studio_component {
+      grid-template-columns: minmax(0, 1fr) max-content;
+    }
+    .home-studio_intro,
+    .home-studio_stats {
+      grid-column: 1 / -1;
+    }
+    .home-studio_about {
+      padding-right: var(--spacing-large);
+      padding-bottom: var(--spacing-xlarge);
+    }
+    .home-studio_link-cell {
+      padding-left: var(--spacing-large);
+      padding-right: var(--spacing-large);
+      border-left: var(--border-width-hairline) solid var(--border-primary);
     }
   }
 

@@ -213,8 +213,10 @@ Notes on the changes:
 | global | `--padding-global` | 2.5rem | 2rem | 1.5rem | 1.25rem |
 | section-large | `--padding-section-large` | 12rem | 9rem | 7rem | 6rem |
 | hero-top | `--padding-hero-top` | 6rem | 5rem | 6rem | 5.5rem |
+| stat-top | `--padding-stat-top` | 6rem | 9rem | 4rem | 3.5rem |
+| stat-bottom | `--padding-stat-bottom` | 2.5rem | 1.5rem | 2.5rem | — |
 
-`global` = left/right page padding (Client-First `padding-global`). `section-large` = top/bottom section padding. `hero-top` = top padding of the home hero (space above "Hartwell"; phones get more than `--spacing-xxlarge`); it is also the navbar's hide/show scroll distance on every page.
+`global` = left/right page padding (Client-First `padding-global`). `section-large` = top/bottom section padding. `hero-top` = top padding of the home hero (space above "Hartwell"; phones get more than `--spacing-xxlarge`); it is also the navbar's hide/show scroll distance on every page. `stat-top` / `stat-bottom` = space above / below the big number in the home Studio stat boxes. Desktop and phones match `--spacing-xxlarge` / `--spacing-large`; tablet has a taller box with the number in the bottom-left corner (bottom = the 1.5rem left padding).
 
 ---
 
@@ -378,6 +380,8 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
   --padding-global: 2.5rem;
   --padding-section-large: 12rem;
   --padding-hero-top: 6rem; /* home hero top padding + navbar scroll distance */
+  --padding-stat-top: 6rem; /* home Studio stat number, top */
+  --padding-stat-bottom: 2.5rem; /* home Studio stat number, bottom */
 
   /* Sizes */
   --container-large: 100rem;
@@ -433,6 +437,8 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
     --padding-global: 2rem;
     --padding-section-large: 9rem;
     --padding-hero-top: 5rem;
+    --padding-stat-top: 9rem;
+    --padding-stat-bottom: 1.5rem;
     --size-illustration: 12rem;
   }
 }
@@ -452,6 +458,8 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
     --padding-global: 1.5rem;
     --padding-section-large: 7rem;
     --padding-hero-top: 6rem;
+    --padding-stat-top: 4rem;
+    --padding-stat-bottom: 2.5rem;
     --size-illustration: 11rem;
   }
 }
@@ -470,6 +478,7 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
     --padding-global: 1.25rem;
     --padding-section-large: 6rem;
     --padding-hero-top: 5.5rem;
+    --padding-stat-top: 3.5rem;
     --size-illustration: 10rem;
   }
 }
