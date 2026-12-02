@@ -212,8 +212,9 @@ Notes on the changes:
 |---|---|---|---|---|---|
 | global | `--padding-global` | 2.5rem | 2rem | 1.5rem | 1.25rem |
 | section-large | `--padding-section-large` | 12rem | 9rem | 7rem | 6rem |
+| hero-top | `--padding-hero-top` | 6rem | 5rem | 6rem | 5.5rem |
 
-`global` = left/right page padding (Client-First `padding-global`). `section-large` = top/bottom section padding.
+`global` = left/right page padding (Client-First `padding-global`). `section-large` = top/bottom section padding. `hero-top` = top padding of the home hero (space above "Hartwell"; phones get more than `--spacing-xxlarge`); it is also the navbar's hide/show scroll distance on every page.
 
 ---
 
@@ -376,6 +377,7 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
   /* Layout › Padding */
   --padding-global: 2.5rem;
   --padding-section-large: 12rem;
+  --padding-hero-top: 6rem; /* home hero top padding + navbar scroll distance */
 
   /* Sizes */
   --container-large: 100rem;
@@ -430,6 +432,7 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
     --spacing-xxlarge: 5rem;
     --padding-global: 2rem;
     --padding-section-large: 9rem;
+    --padding-hero-top: 5rem;
     --size-illustration: 12rem;
   }
 }
@@ -448,6 +451,7 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
     --spacing-xxlarge: 4rem;
     --padding-global: 1.5rem;
     --padding-section-large: 7rem;
+    --padding-hero-top: 6rem;
     --size-illustration: 11rem;
   }
 }
@@ -465,6 +469,7 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
     --spacing-xxlarge: 3.5rem;
     --padding-global: 1.25rem;
     --padding-section-large: 6rem;
+    --padding-hero-top: 5.5rem;
     --size-illustration: 10rem;
   }
 }

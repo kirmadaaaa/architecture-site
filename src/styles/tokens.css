@@ -105,6 +105,7 @@
   /* Layout › Padding */
   --padding-global: 2.5rem;
   --padding-section-large: 12rem;
+  --padding-hero-top: 6rem; /* home hero top padding + navbar scroll distance */
 
   /* Sizes */
   --container-large: 100rem;
@@ -159,6 +160,7 @@
     --spacing-xxlarge: 5rem;
     --padding-global: 2rem;
     --padding-section-large: 9rem;
+    --padding-hero-top: 5rem;
     --size-illustration: 12rem;
   }
 }
@@ -177,6 +179,7 @@
     --spacing-xxlarge: 4rem;
     --padding-global: 1.5rem;
     --padding-section-large: 7rem;
+    --padding-hero-top: 6rem;
     --size-illustration: 11rem;
   }
 }
@@ -194,6 +197,7 @@
     --spacing-xxlarge: 3.5rem;
     --padding-global: 1.25rem;
     --padding-section-large: 6rem;
+    --padding-hero-top: 5.5rem;
     --size-illustration: 10rem;
   }
 }

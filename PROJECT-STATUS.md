@@ -28,7 +28,7 @@ assets-inbox/ drop folder for new images (git-ignored)
 
 | Page | URL | State |
 |---|---|---|
-| Navbar (every page) | — | Done: desktop links, mobile menu + animation, sticky on every page (hides after scrolling down `--spacing-xxlarge`, shows after scrolling up the same). Not yet: active page |
+| Navbar (every page) | — | Done: desktop links, mobile menu + animation, sticky on every page (hides after scrolling down `--padding-hero-top`, shows after scrolling up the same). Not yet: active page |
 | Home | `/` | Hero (all sizes; tablet/mobile: line through the "r") with a page-load intro: desktop A1–A6; tablet/mobile A1 (600ms letters, 50ms apart) + "&" hand-off + button only, subtext and caption visible from the start, the image's strip reveal plays on scroll (70% of the image in view; waits for the intro if already in view; strips overlap by a 0.5rem overhang like the mobile menu), Studio and Selected work (all sizes) built to the template. Journal section: structure only |
 | Work, Projects template, Categories template | `/projects`, `/projects/[slug]`, `/categories/[slug]` | Structure done, not styled to the template |
 | Journal, Journal template | `/journal`, `/journal/[slug]` | Structure done, not styled to the template |

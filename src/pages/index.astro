@@ -49,9 +49,10 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   <header class="section_home-hero">
     <div class="padding-global">
       <div class="container-large">
-        {/* Top and bottom: --spacing-xxlarge (6rem on desktop), same as the sections below,
+        {/* Top: --padding-hero-top (own token: more space on phones; also the navbar's
+            hide/show scroll distance). Bottom: --spacing-xxlarge, same as the sections below,
             so hero → Studio matches Studio → Selected work */}
-        <div class="padding-top padding-xxlarge">
+        <div class="home-hero_padding-top">
           <div class="padding-bottom padding-xxlarge">
             {/* data-column-sizer: column 1 is exactly as wide as this text in the hero font,
                 so the first vertical line falls between the "w" and "e" of "Hartwell".
@@ -257,6 +258,10 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   /* ---- Home hero ---- */
   .section_home-hero {
     background-color: var(--background-primary);
+  }
+  /* Space above "Hartwell": its own responsive token (see design-tokens.md › Padding) */
+  .home-hero_padding-top {
+    padding-top: var(--padding-hero-top);
   }
   /* Columns: 1 subtext (width set by the "Hartw" ruler below), 2 "&", 3 "Kessler" (as wide
      as their content), 4 the image (the rest). Row 3 holds the button and "Available
@@ -561,12 +566,9 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     }
   }
   /* Mobile landscape and below (≤ 767px): even less spacing around the "&" and "Kessler";
-     row 2 is 1rem shorter at the top and at the bottom (3rem / 4rem instead of 4rem / 5rem);
-     2rem more space above "Hartwell" (--spacing-xxlarge + 2rem: 6rem, 5.5rem at ≤ 479px) */
+     row 2 is 1rem shorter at the top and at the bottom (3rem / 4rem instead of 4rem / 5rem).
+     (The extra space above "Hartwell" on phones comes from the --padding-hero-top token.) */
   @media (max-width: 767px) {
-    .section_home-hero .padding-top.padding-xxlarge {
-      padding-top: calc(var(--spacing-xxlarge) + 2rem);
-    }
     .home-hero_word.is-ampersand,
     .home-hero_word.is-kessler {
       padding-top: calc(var(--spacing-xlarge) - var(--spacing-small));

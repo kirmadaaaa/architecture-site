@@ -7,7 +7,7 @@
 // Both read the same link list, so links are defined once, in global.json.
 //
 // Sticky on every page (position: sticky, above the page). It slides up out of view after
-// scrolling down a distance D (= --spacing-xxlarge) and slides back after scrolling up D;
+// scrolling down a distance D (= --padding-hero-top) and slides back after scrolling up D;
 // within D of the top it is always shown. Details in the <script> below.
 //
 // Not built yet (later steps): active-page state.
@@ -42,7 +42,7 @@ const { site, navigation } = globalText;
 </nav>
 
 <script>
-  // Hide on scroll down, show on scroll up (every page). D = --spacing-xxlarge (the home
+  // Hide on scroll down, show on scroll up (every page). D = --padding-hero-top (the home
   // hero's top padding), read from the CSS so it follows the breakpoints:
   //   - scrolling down D in total (from where the downward scroll started) hides the navbar
   //   - scrolling up D in total (from where the upward scroll started) shows it
@@ -60,7 +60,7 @@ const { site, navigation } = globalText;
   // D in px: the token is in rem (and changes per breakpoint), so it's re-read on resize
   let distance = 96;
   const readDistance = () => {
-    const value = getComputedStyle(root).getPropertyValue("--spacing-xxlarge").trim();
+    const value = getComputedStyle(root).getPropertyValue("--padding-hero-top").trim();
     const remPx = parseFloat(getComputedStyle(root).fontSize) || 16;
     distance = (parseFloat(value) || 6) * (value.endsWith("rem") ? remPx : 1);
   };
