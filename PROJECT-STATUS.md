@@ -1,80 +1,62 @@
 # Project status
 
-_Last updated: 1 Dec 2026 — home "Selected work": tablet (one column, image 5:4) and mobile (square image, facts 1 × 4, stacked caption) layouts._
+_Last updated: 2 Dec 2026 — CMS images moved to `src/assets/cms/` (responsive WebP); real photos for all six projects; audit of everything since 30 Nov (checked up to commit de1d2ca)._
 
 ## Stack & running locally
-Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GitHub: `kirmadaaaa/architecture-site` (`main`).
-`npm install` once, then `npm run dev` → http://localhost:4321 (live reload). `npm run build` → `dist/`.
-`npm run check:visual` (dev server running) → the approved width × scale matrix (CLAUDE.md › Testing; runs only when the owner asks); `-- --page projects` / `-- --component mobile-menu` / `-- --quick` for less. Results in `screenshots/visual-check/`.
+Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GSAP + ScrollTrigger for scroll effects · GitHub: `kirmadaaaa/architecture-site` (`main`).
+`npm install` once, then `npm run dev` → http://localhost:4321. `npm run build` → `dist/`.
+`npm run check:visual` (dev server running): width × scale checks, run only when the owner asks (CLAUDE.md › Testing).
 
 ## Folder structure
 ```
 cms/          CMS data (*.json), pages/global.json (shared text), schema.json, CMS-RULES.md, HOW-TO-EDIT.md
-docs/         design-tokens.md (styling source of truth)
+docs/         design-tokens.md (styling source of truth) · reference/ (template screenshots)
 public/       favicon only
 src/
-  components/ global/ (Navbar, MobileMenu, IconArrow, Footer, PageHeader, SectionHeader) · cms/ (cards, ProjectRow, CollectionList, CmsImage, CategoryFilter)
-  assets/     images/ (static page images; list: images.md) · cms/<collection>/<slug>/ (CMS images, `@cms/` in the JSON)
+  assets/     images/ (static page images, list: images.md) · cms/<collection>/<slug>/ (CMS images, `@cms/…` in the JSON)
+  components/ global/ (Navbar, MobileMenu, SectionHeader, IconArrow, Footer, PageHeader) · cms/ (ProjectRow, cards, CollectionList, CmsImage, CategoryFilter)
   layouts/    BaseLayout.astro
-  lib/        cms.ts (sorting, filters, date/area formats) · global.ts (reads global.json) · gsap.ts (GSAP + ScrollTrigger, registered once)
+  lib/        cms.ts (sort/filter/formats) · global.ts (reads global.json) · gsap.ts (GSAP, registered once)
   pages/      all pages + CMS templates
   styles/     tokens.css, client-first.css
 scripts/      visual-check/ (dev-only test tool)
-assets-inbox/ drop folder for new images (git-ignored); "process the inbox" → src/assets/images/
-CLAUDE.md · PROJECT-STATUS.md
+assets-inbox/ drop folder for new images (git-ignored)
 ```
 
 ## Pages
-"Done" = structure + data wired. **No page matches the template's design yet.**
+"Done" = structure + data wired. Only the home page is being built to the template so far.
 
 | Page | URL | State |
 |---|---|---|
-| Navbar (component, every page) | — | Done: desktop, real links, mobile menu + animation, sticky on the home page (slides up once "Hartwell" reaches it, back down above that point). Not yet: active page |
-| Home | `/` | Hero built (desktop + tablet; phones to refine). Studio section built (desktop, tablet, mobile). Selected work built (desktop, tablet, mobile). Latest journal: structure only |
-| Work | `/projects` | Done (intro text placeholder) |
-| Projects template | `/projects/[slug]` | Done |
-| Categories template | `/categories/[slug]` | Done |
-| Journal | `/journal` | Done (intro text placeholder) |
-| Journal template | `/journal/[slug]` | Done |
-| Studio, Services, Contact | | Placeholder |
-| Changelog, Licenses, Privacy Policy, Instructions | | Placeholder |
-| Style Guide | `/style-guide` | Done |
-| 404 | any missing URL | Done |
+| Navbar (every page) | — | Done: desktop links, mobile menu + animation, sticky on home (slides away past "Hartwell"). Not yet: active page |
+| Home | `/` | Hero (desktop + tablet; phones to refine), Studio and Selected work (all sizes) built to the template. Journal section: structure only |
+| Work, Projects template, Categories template | `/projects`, `/projects/[slug]`, `/categories/[slug]` | Structure done, not styled to the template |
+| Journal, Journal template | `/journal`, `/journal/[slug]` | Structure done, not styled to the template |
+| Studio, Services, Contact, Changelog, Licenses, Privacy Policy, Instructions | | Placeholder |
+| Style Guide · 404 | `/style-guide` · any missing URL | Done |
 
 ## Content
 - **CMS:** `cms/projects.json` (6), `cms/journal.json` (3), `cms/categories.json` (3). Pages only read from here.
-- **Shared text:** `cms/pages/global.json` (studio name, navigation, contact email + socials, footer headings and links). Social links are `#` placeholders.
-- **Placeholder:** all images (SVGs), logo ("H&K" text placeholder), page intros, all static page text. Home hero text lives in `src/pages/index.astro`.
+- **Shared text:** `cms/pages/global.json` (studio name, navigation, contact email + socials, footer). Social links are `#` placeholders.
+- **Images:** all six projects have real photos (stock / AI; check licences and remove the Gemini ✦ watermarks before launch). Still placeholders: the 3 journal covers and the floor plans of Terrace, Brick, Stone and Pavilion House.
+- **Placeholder text:** logo ("H&K"), page intros, all static page text, the home hero image caption.
 
 ## Decisions
 - Webflow-style structure: tokens as CSS variables; component styles in each file as global classes.
-- Dark sections use the `theme-inverse` class. Layout media queries only at 991 / 767 / 479px.
-- Font: Fontsource Bricolage Grotesque; the Outline font is replaced by `.text-style-outline`.
-- CMS JSON is loaded with Astro's `file()` loader; slug = item ID. Projects sort by `order`, journal newest first, categories as listed.
-- Work page lives at `/projects` (nav label "Work"); `/work` returns 404 (site not live, so no redirect).
-- All CMS images follow one rule: `src/assets/cms/<collection>/<slug>/`, `src` = `@cms/<collection>/<slug>/<file>`, max 2400px long edge. Rendered by `CmsImage` with astro:assets (WebP, widths 480–2400, `sizes` per usage).
-- Static page text stays in page code. Moving it out needs the owner's OK and goes to `cms/pages/<page>.json` (shared text: `cms/pages/global.json`). No `cms/site.json`.
-- Studio name: Hartwell & Kessler. Navbar: no side padding (logo carries `--padding-global` left, `--spacing-medium` right), menu flush right; items 11rem wide × min 5rem tall, uppercase; Contact is marked `"accent": true` in global.json and has no border against the screen edge.
-- Token rule: colors, type, spacing, borders, radius, motion always use tokens; sizes used by one component only (e.g. nav item width) are set on its class. Ask when unsure.
-- Mobile menu = separate component (`MobileMenu.astro`) inside the navbar, same link list. Below 992px the desktop links are `display: none`; above it the mobile menu is. Close = the open timeline played in reverse. Strips overhang their left neighbour by 0.5rem (`clip-path`, component value) and park 0.5rem past the clip when hidden, so neither the ease-out tail nor sub-pixel rounding shows a line. MENU button: width set by its content (`navbar_item is-menu`), right padding `--padding-global`; MENU/CLOSE hand-off (`BUTTON_SWAP`): the leaving word slides up and fades out with `--ease-in-standard`, the button is empty 50ms, the arriving word slides in with `--ease-out-strong`; on close the curves follow the roles. Bottom block (`menu_bottom`: email + socials) is pushed down with `margin-top: auto` in the `menu_scroll` flex column, appears instantly with the numbers; short screens scroll. Stagger and overlap values (`STAGGER`, `OVERLAP`) sit at the top of its script; strips start 200ms before the button swap ends, content 150ms before the last strip lands (total 1210ms). The mobile menu stays on the Web Animations API; scroll-driven effects use GSAP + ScrollTrigger (`src/lib/gsap.ts`).
-- Nav items are `width: 11rem`; between 992px and ~1007px (Windows scrollbar) they shrink by 1–2px instead of overflowing.
-- Buttons: global `.button` (client-first.css) + combo classes (`is-secondary`, `is-small`, `is-text`, `is-icon`). `is-icon` = taller padding, uppercase, one line, trailing icon (`button-icon`). All buttons: hover/focus colour transition.
-- Testing rules (width × scale matrix) and the `check:visual` tool are in CLAUDE.md › Testing.
+- Dark sections use `theme-inverse`. Layout media queries only at 991 / 767 / 479px.
+- CMS: `file()` loader, slug = item ID; projects sort by `order`, journal newest first, categories as listed. Work page is `/projects` (nav label "Work").
+- CMS images: `src/assets/cms/<collection>/<slug>/`, `src` = `@cms/…`, max 2400px long edge; `CmsImage` renders them with astro:assets (WebP, widths 480–2400, `sizes` per usage, page's main image high priority).
+- Static page text stays in page code; moving it out needs the owner's OK (`cms/pages/<page>.json`).
+- Shared global classes: `.button` (+ `is-secondary`, `is-small`, `is-text`, `is-icon`), `.text-link` (+ `text-link-icon`, `is-stretched`), `heading-style-section`, `text-style-eyebrow`.
+- Animation: the mobile menu uses the Web Animations API; scroll effects use GSAP + ScrollTrigger (`src/lib/gsap.ts`); the Studio ticker is a CSS animation. All respect reduced motion.
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions
-- Home hero on phones (below ~420px): "Hartw" + "&" + "Kessler" don't fit, so column 1 shrinks (line no longer between w and e), "Kessler" touches the right edge, "Available worldwide" wraps beside the button. Needs a phone design.
-- Home hero image width: ~360px at 1920, ~305 at 1440, ~215 at 1100, ~185 at 992 (hidden ≤ 991). Column 1 = width of "Hartw" (line between w and e), set by `data-column-sizer`.
-- Home hero image sits 1rem from the word boxes = ~0.13em + 1rem from the letters (≈34px at 1440). Optical correction possible.
-- Naming to fix when each page is built to the template (rule in CLAUDE.md):
-  1. Most sections lack a `[name]_component` wrapper (home lists, Work, Journal, Category, all `section_project-*` / `section_journal-*`, Style Guide, placeholder pages).
-  2. `home_section-header`: `home_` prefix, but the sections are `home-projects_` / `home-journal_`.
-  3. Projects use several prefixes: `projects_card`, `work_list`, `project-*_` (project page), `project-row_` (home).
-  4. `section_404` wraps `error-404_component` (prefixes don't match).
-  5. `collection-list` / `collection-empty` look like global utilities but are component styles.
-- Where the template uses the Outline style (`.text-style-outline`) — paused.
-- Template layout for each page (home sections, Studio, Services, Contact form?).
-- Verify `--font-size-caption` and `--font-size-error-code`.
-- Build sometimes fails with "out of memory": the PC has ~6 GB RAM and runs near full. Close apps or restart if it happens.
-- Footer wordmark is sized for a short word; "Hartwell & Kessler" is too long and gets cut off. What does the template's footer wordmark show?
-- Real copy. Hosting (Netlify / Vercel) not set up. Interactions: navbar hover and the mobile menu are done; none elsewhere yet.
+- Home hero on phones (below ~420px): "Hartw" + "&" + "Kessler" don't fit, so column 1 shrinks and "Kessler" touches the right edge. Needs a phone design.
+- Home hero image sits 1rem from the word boxes, ≈34px from the letters at 1440. Optical correction possible.
+- Naming to fix when each page is built to the template (rule in CLAUDE.md): most sections lack a `[name]_component`; `home_section-header` prefix; projects use `projects_card` / `work_list` / `project-*_` / `project-row_`; `section_404` vs `error-404_component`; `collection-list` / `collection-empty` look like utilities.
+- `npx astro check` isn't set up (`@astrojs/check` not installed; running it via npx runs out of memory). `.astro` files aren't type-checked.
+- Outline style placement (`.text-style-outline`) — paused. Verify `--font-size-caption` and `--font-size-error-code`.
+- Footer wordmark: "Hartwell & Kessler" is too long and gets cut off. What does the template's footer show?
+- Template layouts still needed: home Journal section, Studio, Services, Contact.
+- Builds can fail with "out of memory" (PC has ~6 GB RAM): close apps or restart. Hosting not set up.
