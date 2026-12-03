@@ -46,7 +46,7 @@ const projects = defineCollection({
     cover_image: cmsImage(image).optional(),
     floor_plan: cmsImage(image).optional(),
     summary: plainText.optional(),
-    one_liner: plainText.optional(),
+    one_liner: plainText.max(55, "one_liner: max 55 characters (caption bar over the project image)").optional(), // schema.json max_length
     location: plainText.optional(),
     year: z.number().optional(),
     area: z.number().optional(),

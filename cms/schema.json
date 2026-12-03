@@ -63,7 +63,8 @@
         {
           "key": "one_liner",
           "type": "plain_text",
-          "help": "One-shot sentence"
+          "max_length": 55,
+          "help": "Shown in the caption bar over the project image. Max 55 characters (2 lines on phones)"
         },
         {
           "key": "location",

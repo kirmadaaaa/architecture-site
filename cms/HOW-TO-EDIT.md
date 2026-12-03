@@ -41,7 +41,7 @@ All projects, journal entries and categories live in three files in this `cms/` 
 | `order` | Position on the Work page: `1` shows first. Renumber the others if needed. |
 | `hero_image`, `cover_image`, `floor_plan` | `{ "src": "@cms/projects/lake-house/hero.jpg", "alt": "Describe the image" }`. `src` starts with `@cms/`, which is short for `src/assets/cms/`. A wrong path stops the site with an error naming the image. |
 | `summary` | One or two sentences (used for search engines and listings) |
-| `one_liner` | One short sentence shown under the title |
+| `one_liner` | One short sentence shown in the dark caption bar over the project image. **Max 55 characters** (so it fits on two lines on phones); a longer one stops the site with an error naming the project. |
 | `location` | e.g. `"Lake Como, Italy"` |
 | `year` | A number, e.g. `2025` |
 | `area` | Square metres as a number, e.g. `420`. The site shows it as "420 m²". |
