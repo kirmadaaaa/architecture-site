@@ -163,10 +163,10 @@ Inverse mode = class `theme-inverse` on a section. Contrast note: `accent-primar
 | h4 | `--font-size-h4` | 2.25rem | 2rem | 1.75rem | 1.5rem |
 | h5 | `--font-size-h5` | 1.75rem | 1.625rem | 1.5rem | 1.375rem |
 | h6 | `--font-size-h6` | 1.375rem | — | 1.25rem | — |
-| body-large | `--font-size-body-large` | 1.25rem | — | — | — |
-| body | `--font-size-body` | 1.125rem | — | — | — |
-| small | `--font-size-small` | 1rem | — | — | — |
-| caption | `--font-size-caption` | 0.875rem* | — | — | — |
+| body-large | `--font-size-body-large` | 1.25rem | — | 1.125rem | — |
+| body | `--font-size-body` | 1.125rem | — | 1rem | — |
+| small | `--font-size-small` | 1rem | — | 0.875rem | — |
+| caption | `--font-size-caption` | 0.875rem* | — | 0.8125rem | — |
 | error-code | `--font-size-error-code` | clamp(6rem, 26vw, 26rem)* | — | — | — |
 
 ### Font size roles (aliases)
@@ -450,6 +450,10 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
     --font-size-h4: 1.75rem;
     --font-size-h5: 1.5rem;
     --font-size-h6: 1.25rem;
+    --font-size-body-large: 1.125rem; /* body text one step down on phones */
+    --font-size-body: 1rem;
+    --font-size-small: 0.875rem;
+    --font-size-caption: 0.8125rem;
     --spacing-xxlarge: 4rem;
     --padding-global: 1.5rem;
     --padding-section-large: 7rem;

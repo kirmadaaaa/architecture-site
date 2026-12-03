@@ -53,6 +53,7 @@ assets-inbox/ drop folder for new images (git-ignored)
 - Claude commits locally; the owner runs `git push`.
 
 ## Open questions
+- **Typography pass (when the site and content are complete):** define text roles (Large / Normal / Small / Label) and map every text element to one, across all pages and breakpoints. Audit (3 Dec): headings scale well; there is no single "normal" (paragraphs split between body-large 20px and body 18px); uppercase labels use three sizes (18 navbar/button, 16 eyebrow, 14 caption: e.g. "Location" 16px on home, 14px on the project page); the testimonial quote is h6 on desktop but h5 (larger) on tablet. Done already: body-large / body / small / caption step down on phones (18 / 16 / 14 / 13px).
 - **Remind the owner:** revisit the motion rule "animate only transform and opacity" (CLAUDE.md, design-tokens.md › Motion). The owner wants to change it; the Approach accordion's height animation is the first approved exception.
 - Home hero image sits 1rem from the word boxes, ≈34px from the letters at 1440. Optical correction possible.
 - Naming to fix when each page is built to the template (rule in CLAUDE.md): most sections lack a `[name]_component`; `home_section-header` prefix; projects use `projects_card` / `work_list` / `project-*_` / `project-row_`; `section_404` vs `error-404_component`; `collection-list` / `collection-empty` look like utilities.

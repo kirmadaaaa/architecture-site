@@ -1430,9 +1430,15 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
       padding-right: 0;
       padding-bottom: var(--spacing-xlarge);
     }
+    /* minmax(0, 1fr): the card column may be narrower than its content (very narrow phones) */
     .home-testimonials_list {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       grid-auto-rows: 1fr;
+    }
+    /* The top row may wrap here (desktop keeps it on one line for the covered cards' edge) */
+    .home-testimonials_meta {
+      white-space: normal;
     }
     .home-testimonials_item {
       position: sticky;
