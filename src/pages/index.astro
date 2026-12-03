@@ -1365,10 +1365,17 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   .home-testimonials_number {
     color: var(--text-muted);
   }
-  /* margin-top: auto = quote and author at the bottom; padding = the minimum gap above */
+  /* Gap between a card's top row and its quote: the script sets it to what fits the screen
+     (up to 5rem; see "Testimonials: card gap"). This value is the minimum, used as is
+     without JavaScript so the cards always fit: 2rem on tablet/phones, --spacing-large
+     (2.5rem) on desktop. 2rem and 5rem are component values (not on the spacing scale). */
+  .home-testimonials_component {
+    --home-testimonials-gap: 2rem;
+  }
+  /* margin-top: auto = quote and author at the bottom; padding = the gap above */
   .home-testimonials_quote {
     margin: auto 0 0;
-    padding-top: calc(var(--spacing-xxlarge) + var(--spacing-large));
+    padding-top: var(--home-testimonials-gap);
     font-size: var(--font-size-h5);
     line-height: var(--line-height-snug);
     letter-spacing: var(--letter-spacing-tight);
@@ -1389,6 +1396,9 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
      container's edge. The script pins the section and slides the cards (transform only).
      Reduced motion: no pin; the row scrolls sideways instead. */
   @media (min-width: 992px) {
+    .home-testimonials_component {
+      --home-testimonials-gap: var(--spacing-large);
+    }
     .home-testimonials_list-wrapper {
       overflow: hidden;
     }
@@ -1396,6 +1406,10 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
       position: relative; /* later cards paint over earlier ones when they slide over them */
       flex: none;
       width: 30%;
+    }
+    /* Smaller quote on desktop, so the pinned header + cards fit on laptop screens */
+    .home-testimonials_quote {
+      font-size: var(--font-size-h6);
     }
   }
   @media (min-width: 992px) and (prefers-reduced-motion: reduce) {
@@ -1933,6 +1947,48 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   // as the cards' travel. It ends when the last card has reached its stack position.
   // Tablet + phones use CSS sticky stacking instead (no script).
   const testimonials = document.querySelector<HTMLElement>(".home-testimonials_component");
+
+  // ---- Testimonials: card gap ----
+  // The gap between each card's top row and its quote fits the screen: as large as there is
+  // room for, up to GAP_MAX, but never below the minimum (2.5rem desktop, 2rem tablet/phones).
+  //   Desktop: the whole pinned block (header + cards) fits the screen height.
+  //   Tablet + phones: one stuck card fits the screen height.
+  // (Both minus --padding-global above and below.) Recalculated on load and when the width
+  // changes, not on height-only changes, so a phone's address bar sliding in and out doesn't
+  // make the cards jump. Without JavaScript the CSS minimum is used.
+  const GAP_MAX_REM = 5;
+  const GAP_MIN_REM = { desktop: 2.5, other: 2 }; // 2.5rem = --spacing-large
+  if (testimonials) {
+    const firstItem = testimonials.querySelector<HTMLElement>(".home-testimonials_item")!;
+    const fitGap = () => {
+      const root = document.documentElement;
+      const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+      const pad = parseFloat(getComputedStyle(root).getPropertyValue("--padding-global")) * rem;
+      const desktop = matchMedia("(min-width: 992px)").matches;
+      // Measure what it needs with no gap at all, then add as much gap as fits
+      testimonials.style.setProperty("--home-testimonials-gap", "0px");
+      // Desktop: header + card row, measured separately (GSAP freezes the pinned block's own
+      // height). Tablet/phones: one card (all cards have the same height).
+      const need = desktop
+        ? [...testimonials.children].reduce((sum, child) => sum + (child as HTMLElement).offsetHeight, 0)
+        : firstItem.offsetHeight;
+      const room = window.innerHeight - 2 * pad - need;
+      const min = (desktop ? GAP_MIN_REM.desktop : GAP_MIN_REM.other) * rem;
+      const gap = Math.min(GAP_MAX_REM * rem, Math.max(min, room));
+      testimonials.style.setProperty("--home-testimonials-gap", `${gap}px`);
+      ScrollTrigger.refresh(); // the pin's start and length depend on the cards' height
+    };
+    let lastWidth = window.innerWidth;
+    let resizeTimer = 0;
+    window.addEventListener("resize", () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(fitGap, 150);
+    });
+    document.fonts.ready.then(fitGap);
+  }
+
   if (testimonials) {
     gsap.matchMedia().add("(min-width: 992px) and (prefers-reduced-motion: no-preference)", () => {
       const items = [...testimonials.querySelectorAll<HTMLElement>(".home-testimonials_item")];
