@@ -41,7 +41,8 @@ Template pages, Variables, combo classes).
   strip reveal on scroll on tablet/mobile). Use the motion tokens
   (in GSAP: `cssEase("--ease-out-strong")` from `src/lib/gsap.ts`). Movement and
   reveals animate only `transform` and `opacity`; hover/focus colour changes may transition
-  colour (`--duration-fast` + `--ease-standard`). Respect `prefers-reduced-motion`. Never leave a
+  colour (`--duration-fast` + `--ease-standard`). Exception approved by the owner: the home
+  Approach accordion animates its panels' height. Respect `prefers-reduced-motion`. Never leave a
   transform on the navbar at rest: it would break the mobile menu's fixed panel inside it.
 - Keep `PROJECT-STATUS.md` (project root) updated after every step: pages and their state,
   where content lives, decisions, open questions. Keep it to about one screen.

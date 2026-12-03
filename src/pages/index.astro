@@ -29,6 +29,55 @@ const studioStatement =
   "We design houses and their interiors as one continuous thought — from the first line drawn on site to the last handle on a cabinet door.";
 const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", "Furniture", "Landscape"];
 
+// Approach section (static content): the five stages of a project, shown as an accordion
+const approachStages = [
+  {
+    number: "01",
+    name: "Site & brief",
+    subtitle: "Listening first",
+    deliverables: "Site survey, written brief",
+    duration: "2–4 weeks",
+    team: "Architect, interior designer",
+    description: "We walk the site with you and write down how you want to live, before anything is drawn.",
+  },
+  {
+    number: "02",
+    name: "Concept",
+    subtitle: "First ideas",
+    deliverables: "Sketches, models, cost estimate",
+    duration: "4–6 weeks",
+    team: "Architect, interior designer",
+    description: "Sketches, models and a first idea of light, materials and cost.",
+  },
+  {
+    number: "03",
+    name: "Design & permits",
+    subtitle: "Drawn in detail",
+    deliverables: "Drawings, planning application",
+    duration: "3–6 months",
+    team: "Architects, engineers",
+    description: "Every room is drawn in detail, and we take the planning application through the authorities.",
+  },
+  {
+    number: "04",
+    name: "Build",
+    subtitle: "On site",
+    deliverables: "Site visits, cost control",
+    duration: "12–18 months",
+    team: "Project architect, builders",
+    description: "We stay on site with the builders, solving the questions drawings can't answer.",
+  },
+  {
+    number: "05",
+    name: "Handover",
+    subtitle: "Ready to live in",
+    deliverables: "Furniture, lighting, styling",
+    duration: "4–6 weeks",
+    team: "Interior designer, stylist",
+    description: "Furniture, lighting and the last details are in place before you get the keys.",
+  },
+];
+
 // Hero name: each word split into letters for the page-load intro (letters drop in)
 const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."Kessler"] };
 ---
@@ -217,6 +266,77 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
                   <div class="collection-empty">No featured projects yet.</div>
                 )
               }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach: header row (label | heading + intro), then the five stages as an accordion.
+       Desktop: No. | Stage | Deliverables | Duration | Team | chevron, with column labels.
+       Tablet + phones: No. | Stage | Duration | chevron, no column labels.
+       Several stages can be open at once; all start closed. -->
+  <section class="section_home-approach">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-section-medium">
+          <div class="home-approach_component">
+            <div class="home-approach_header">
+              <div class="home-approach_header-label">
+                <SectionHeader label="Approach" number="03" />
+              </div>
+              <div>
+                <p class="heading-style-section">From first visit to the keys in your hand.</p>
+                <p class="home-approach_intro">Every project follows the same five stages, led by one team from start to finish.</p>
+              </div>
+            </div>
+
+            {/* Column labels (desktop only); decorative, each row reads in full on its own */}
+            <div class="home-approach_labels text-style-eyebrow" aria-hidden="true">
+              <span>No.</span>
+              <span>Stage</span>
+              <span>Deliverables</span>
+              <span>Duration</span>
+              <span>Team</span>
+            </div>
+
+            <div class="home-approach_list" role="list">
+              {approachStages.map((stage) => (
+                <div class="home-approach_item" role="listitem">
+                  <h3 class="home-approach_heading">
+                    <button
+                      type="button"
+                      class="home-approach_button"
+                      aria-expanded="false"
+                      aria-controls={`approach-panel-${stage.number}`}
+                      id={`approach-button-${stage.number}`}
+                    >
+                      <span class="home-approach_number">{stage.number}</span>
+                      <span class="home-approach_stage">
+                        <span class="home-approach_stage-name">{stage.name}</span>
+                        <span class="home-approach_stage-subtitle">{stage.subtitle}</span>
+                      </span>
+                      <span class="home-approach_cell is-deliverables">{stage.deliverables}</span>
+                      <span class="home-approach_cell is-duration">{stage.duration}</span>
+                      <span class="home-approach_cell is-team">{stage.team}</span>
+                      <svg class="home-approach_chevron" viewBox="0 0 12 8" aria-hidden="true">
+                        <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.25" />
+                      </svg>
+                    </button>
+                  </h3>
+                  <div
+                    class="home-approach_panel"
+                    id={`approach-panel-${stage.number}`}
+                    role="region"
+                    aria-labelledby={`approach-button-${stage.number}`}
+                  >
+                    <div class="home-approach_panel-inner">
+                      <p class="home-approach_description">{stage.description}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -923,6 +1043,188 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
       padding-bottom: var(--spacing-xlarge);
     }
   }
+
+  /* ---- Home "Approach" ----
+     Header: label (≈ 5/12) | heading + intro (≈ 7/12), line above (same split as Selected work).
+     Stages: an accordion. Each row's header is a button laid out on the shared column grid
+     (--home-approach-columns, via subgrid), so the column labels, the cells and the open
+     description line up. Lines between rows; closed rows are muted. */
+  .home-approach_component {
+    /* No. | Stage | Deliverables | Duration | Team | chevron (proportions from the template).
+       The chevron column has a fixed width (the chevron's), so the column labels row, which
+       has no chevron, gets exactly the same columns as the stage rows. */
+    --home-approach-columns: minmax(0, 1.4fr) minmax(0, 5.6fr) minmax(0, 4fr) minmax(0, 2.7fr) minmax(0, 4fr) var(--spacing-xsmall);
+    --home-approach-gap: var(--spacing-medium);
+  }
+  .home-approach_header {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-top: var(--spacing-medium);
+    padding-bottom: var(--spacing-xxlarge);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .home-approach_header-label {
+    padding-right: var(--spacing-large);
+  }
+  .home-approach_intro {
+    max-width: var(--max-width-text);
+    margin-top: var(--spacing-xlarge);
+    color: var(--text-muted);
+    font-size: var(--font-size-body-large);
+  }
+
+  .home-approach_labels,
+  .home-approach_heading,
+  .home-approach_button {
+    display: grid;
+    grid-template-columns: var(--home-approach-columns);
+    column-gap: var(--home-approach-gap);
+    align-items: center;
+  }
+  .home-approach_labels {
+    padding-bottom: var(--spacing-medium);
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
+    color: var(--text-muted);
+  }
+  .home-approach_item {
+    display: grid;
+    grid-template-columns: var(--home-approach-columns);
+    column-gap: var(--home-approach-gap);
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
+  }
+  /* The h3 only carries the button (its own tag styles are reset) */
+  .home-approach_heading {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    margin: 0;
+    font: inherit;
+  }
+  .home-approach_button {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    width: 100%;
+    padding: var(--spacing-medium) 0;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: var(--font-size-body-large);
+    text-align: left;
+    cursor: pointer;
+  }
+  .home-approach_button:focus-visible {
+    outline: var(--border-width-thick) solid var(--accent-primary);
+    outline-offset: var(--spacing-tiny);
+  }
+  .home-approach_number {
+    font-size: var(--font-size-small);
+    letter-spacing: var(--letter-spacing-wide);
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+  .home-approach_stage {
+    display: flex;
+    flex-direction: column;
+  }
+  .home-approach_stage-name {
+    font-size: var(--font-size-h5);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+  .home-approach_chevron {
+    width: var(--spacing-xsmall);
+    color: var(--accent-primary);
+    transition: transform var(--duration-medium) var(--ease-out-strong);
+  }
+  /* Hover on a row: its stage name turns dark. Open: name dark, number accent, chevron up. */
+  .home-approach_button:hover .home-approach_stage-name,
+  .home-approach_button[aria-expanded="true"] .home-approach_stage-name {
+    color: var(--text-primary);
+  }
+  .home-approach_button[aria-expanded="true"] .home-approach_number {
+    color: var(--accent-primary);
+  }
+  .home-approach_button[aria-expanded="true"] .home-approach_chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Description panel, under the Deliverables column.
+     Opening/closing animates the height (grid rows 0fr ↔ 1fr): an owner-approved exception to
+     the "transform and opacity only" motion rule. Opening = arriving (--ease-out-strong),
+     closing = leaving (--ease-in-standard). A closed panel is visibility: hidden (out of the tab
+     order and the accessibility tree) once it has finished closing.
+     Closed styles apply only after the script has run (.is-ready), so without JavaScript every
+     description stays visible. */
+  .home-approach_panel {
+    grid-column: 3 / 5;
+    display: grid;
+  }
+  .home-approach_panel-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .home-approach_description {
+    max-width: var(--max-width-text-narrow);
+    padding-bottom: var(--spacing-large);
+    color: var(--text-primary);
+    font-size: var(--font-size-body-large);
+  }
+  .home-approach_component.is-ready .home-approach_panel {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--duration-medium) var(--ease-in-standard),
+      visibility 0s linear var(--duration-medium);
+  }
+  .home-approach_component.is-ready .home-approach_panel.is-open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows var(--duration-medium) var(--ease-out-strong),
+      visibility 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-approach_component.is-ready .home-approach_panel,
+    .home-approach_component.is-ready .home-approach_panel.is-open,
+    .home-approach_chevron {
+      transition: none;
+    }
+  }
+
+  /* Tablet and below: header in one column; stages show No. | Stage | Duration | chevron
+     (no column labels, no Deliverables or Team); the description sits under the stage name */
+  @media (max-width: 991px) {
+    .home-approach_component {
+      --home-approach-columns: minmax(0, 1fr) minmax(0, 4fr) auto var(--spacing-xsmall);
+    }
+    .home-approach_header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .home-approach_header-label {
+      padding-right: 0;
+      padding-bottom: var(--spacing-xlarge);
+    }
+    .home-approach_labels {
+      display: none;
+    }
+    .home-approach_list {
+      border-top: var(--border-width-hairline) solid var(--border-primary);
+    }
+    .home-approach_cell.is-deliverables,
+    .home-approach_cell.is-team {
+      display: none;
+    }
+    .home-approach_panel {
+      grid-column: 2 / -1;
+    }
+  }
+  /* Phones: smaller gaps between the columns, so the stage name and subtitle stay on one line */
+  @media (max-width: 767px) {
+    .home-approach_component {
+      --home-approach-gap: var(--spacing-small);
+    }
+  }
 </style>
 
 <script>
@@ -1401,5 +1703,22 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
         },
       );
     });
+  }
+
+  // ============ Approach: accordion ============
+  // Each stage's button opens / closes its own description; several can be open at once,
+  // all start closed. The height animation and the closed state are in the CSS (.is-open,
+  // .is-ready); without this script every description stays visible.
+  const approach = document.querySelector<HTMLElement>(".home-approach_component");
+  if (approach) {
+    approach.querySelectorAll<HTMLButtonElement>(".home-approach_button").forEach((button) => {
+      const panel = document.getElementById(button.getAttribute("aria-controls")!)!;
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") !== "true";
+        button.setAttribute("aria-expanded", String(open));
+        panel.classList.toggle("is-open", open);
+      });
+    });
+    approach.classList.add("is-ready");
   }
 </script>
