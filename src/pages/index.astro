@@ -29,6 +29,50 @@ const studioStatement =
   "We design houses and their interiors as one continuous thought — from the first line drawn on site to the last handle on a cabinet door.";
 const studioTicker = ["Architecture", "Interiors", "Residential", "Renovation", "Furniture", "Landscape"];
 
+// Testimonials section (static content): five client quotes, shown as cards
+const testimonials = [
+  {
+    number: "01",
+    project: "Stone House",
+    year: "2025",
+    quote: "They listened for three months before drawing a single line. The house we live in now feels like it was always meant to be on that hillside.",
+    name: "Clara & Jonas Weber",
+    role: "Owners",
+  },
+  {
+    number: "02",
+    project: "Pavilion House",
+    year: "2024",
+    quote: "Every detail was resolved on paper before it reached the site. We finished on budget, two weeks early, and never had to chase anyone for an answer.",
+    name: "Daniel Reyes",
+    role: "Owner",
+  },
+  {
+    number: "03",
+    project: "Terrace House",
+    year: "2024",
+    quote: "The interiors carry the same calm as the architecture. Nothing is there for show, and everything we touch every day feels considered.",
+    name: "Elena Marsh",
+    role: "Owner",
+  },
+  {
+    number: "04",
+    project: "Harbour Apartment",
+    year: "2023",
+    quote: "The studio turned an awkward apartment into the best rooms we have ever lived in. The light alone was worth it.",
+    name: "Laura Bennett",
+    role: "Owner",
+  },
+  {
+    number: "05",
+    project: "Hale Gallery",
+    year: "2023",
+    quote: "One team from first sketch to final handover. That continuity is rare, and it shows in every junction of the building.",
+    name: "Marcus Hale",
+    role: "Director",
+  },
+];
+
 // Approach section (static content): the five stages of a project, shown as an accordion
 const approachStages = [
   {
@@ -337,6 +381,52 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials: header row (label | heading + intro), then five quote cards.
+       Desktop: a row of cards (30% wide each); the section pins and the cards slide left,
+       each one stopping over the previous so a 96px edge of it stays visible.
+       Tablet + phones: cards stacked; each sticks at the top and the next one covers it. -->
+  <section class="section_home-testimonials">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-section-medium">
+          <div class="home-testimonials_component">
+            <div class="home-testimonials_header">
+              <div class="home-testimonials_header-label">
+                <SectionHeader label="Testimonials" number="04" />
+              </div>
+              <div>
+                <p class="heading-style-section">Judged by the people who live in them.</p>
+                <p class="home-testimonials_intro">A few words from clients, written after they moved in.</p>
+              </div>
+            </div>
+
+            <div class="home-testimonials_list-wrapper">
+              <div class="home-testimonials_list" role="list">
+                {testimonials.map((item) => (
+                  <div class="home-testimonials_item" role="listitem">
+                    <figure class="home-testimonials_card">
+                      <p class="home-testimonials_meta text-style-eyebrow">
+                        <span class="home-testimonials_number">{item.number}</span>
+                        <span>{item.project}, {item.year}</span>
+                      </p>
+                      <blockquote class="home-testimonials_quote">
+                        <p>“{item.quote}”</p>
+                      </blockquote>
+                      <figcaption class="home-testimonials_author">
+                        <span class="home-testimonials_name">{item.name}</span>
+                        <span class="home-testimonials_role">{item.role}</span>
+                      </figcaption>
+                    </figure>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -1225,6 +1315,119 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
       --home-approach-gap: var(--spacing-small);
     }
   }
+
+  /* ---- Home "Testimonials" ----
+     Header: label (≈ 5/12) | heading + intro (≈ 7/12), line above (same split as Approach).
+     Cards: number + project/year at the top; quote, accent line and author pushed to the
+     bottom, so all cards line up. Odd cards on the page colour, even cards light blue.
+     Each card has its own left/top/bottom lines (the last one also a right line), so when a
+     card lies over the previous one (desktop) its left line still separates them. */
+  .home-testimonials_header {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-top: var(--spacing-medium);
+    padding-bottom: var(--spacing-xxlarge);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .home-testimonials_header-label {
+    padding-right: var(--spacing-large);
+  }
+  .home-testimonials_intro {
+    max-width: var(--max-width-text);
+    margin-top: var(--spacing-xlarge);
+    color: var(--text-muted);
+    font-size: var(--font-size-body-large);
+  }
+  .home-testimonials_list {
+    display: flex;
+  }
+  .home-testimonials_card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
+    padding: var(--spacing-large) var(--spacing-medium);
+    border: var(--border-width-hairline) solid var(--border-primary);
+    border-right: 0;
+    background-color: var(--background-primary);
+  }
+  .home-testimonials_item:last-child .home-testimonials_card {
+    border-right: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .home-testimonials_item:nth-child(even) .home-testimonials_card {
+    background-color: var(--accent-subtle);
+  }
+  .home-testimonials_meta {
+    display: flex;
+    gap: var(--spacing-medium);
+    white-space: nowrap;
+  }
+  .home-testimonials_number {
+    color: var(--text-muted);
+  }
+  /* margin-top: auto = quote and author at the bottom; padding = the minimum gap above */
+  .home-testimonials_quote {
+    margin: auto 0 0;
+    padding-top: calc(var(--spacing-xxlarge) + var(--spacing-large));
+    font-size: var(--font-size-h5);
+    line-height: var(--line-height-snug);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  .home-testimonials_author {
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--spacing-large);
+    padding-top: var(--spacing-medium);
+    border-top: var(--border-width-hairline) solid var(--accent-primary);
+  }
+  .home-testimonials_role {
+    color: var(--text-muted);
+    font-size: var(--font-size-small);
+  }
+
+  /* Desktop (≥ 992px): cards in a row, each 30% of the container; the row is clipped at the
+     container's edge. The script pins the section and slides the cards (transform only).
+     Reduced motion: no pin; the row scrolls sideways instead. */
+  @media (min-width: 992px) {
+    .home-testimonials_list-wrapper {
+      overflow: hidden;
+    }
+    .home-testimonials_item {
+      position: relative; /* later cards paint over earlier ones when they slide over them */
+      flex: none;
+      width: 30%;
+    }
+  }
+  @media (min-width: 992px) and (prefers-reduced-motion: reduce) {
+    .home-testimonials_list-wrapper {
+      overflow-x: auto;
+    }
+  }
+
+  /* Tablet and below: header in one column; cards stacked full width. Each card sticks at
+     --padding-global from the top and the next one slides up over it, covering it fully.
+     All cards get the height of the tallest one (grid rows 1fr), so a card with a shorter
+     quote still covers the one beneath completely. */
+  @media (max-width: 991px) {
+    .home-testimonials_header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .home-testimonials_header-label {
+      padding-right: 0;
+      padding-bottom: var(--spacing-xlarge);
+    }
+    .home-testimonials_list {
+      display: grid;
+      grid-auto-rows: 1fr;
+    }
+    .home-testimonials_item {
+      position: sticky;
+      top: var(--padding-global);
+    }
+    .home-testimonials_card {
+      border-right: var(--border-width-hairline) solid var(--border-primary);
+    }
+  }
 </style>
 
 <script>
@@ -1720,5 +1923,50 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
       });
     });
     approach.classList.add("is-ready");
+  }
+
+  // ============ Testimonials: pinned card stack (desktop ≥ 992px, no reduced motion) ============
+  // The component pins while you scroll; the cards slide left. Each card stops at its stack
+  // position (card i at i × STACK_EDGE from the left) and the next card slides over it, so
+  // STACK_EDGE of every earlier card stays visible. Cards keep their size (30% of the
+  // container); only transform is animated. 1:1 with the scroll: the pin lasts exactly as long
+  // as the cards' travel. It ends when the last card has reached its stack position.
+  // Tablet + phones use CSS sticky stacking instead (no script).
+  const testimonials = document.querySelector<HTMLElement>(".home-testimonials_component");
+  if (testimonials) {
+    gsap.matchMedia().add("(min-width: 992px) and (prefers-reduced-motion: no-preference)", () => {
+      const items = [...testimonials.querySelectorAll<HTMLElement>(".home-testimonials_item")];
+      const root = document.documentElement;
+      const px = (token: string) =>
+        parseFloat(getComputedStyle(root).getPropertyValue(token)) * (parseFloat(getComputedStyle(root).fontSize) || 16);
+      const stackEdge = () => px("--spacing-xxlarge"); // visible edge of a covered card (96px on desktop)
+      const travel = () => items[0].offsetWidth - stackEdge(); // how far each card moves past the previous one
+
+      // Card i moves left by i × travel, during the scroll range 0 … i × travel (linear), so
+      // all moving cards go together and each stops when it reaches its stack position.
+      // Pin when the component's top is --padding-global below the top of the screen; if the
+      // component is taller than the screen (short laptop screens), pin when its bottom is
+      // --padding-global above the bottom instead, so the cards are always fully visible
+      // (the top of the header scrolls out of view).
+      const pinStart = () => {
+        const pad = px("--padding-global");
+        return testimonials.offsetHeight + 2 * pad > window.innerHeight ? `bottom bottom-=${pad}` : `top top+=${pad}`;
+      };
+      const tl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: testimonials,
+          start: pinStart,
+          end: () => `+=${(items.length - 1) * travel()}`,
+          pin: true,
+          scrub: true,
+          invalidateOnRefresh: true, // recalculate the distances after a resize
+        },
+      });
+      items.forEach((item, i) => {
+        if (i === 0) return;
+        tl.fromTo(item, { x: 0 }, { x: () => -i * travel(), duration: i }, 0);
+      });
+    });
   }
 </script>
