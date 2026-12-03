@@ -67,8 +67,8 @@ const facts = [
   }
 
   /* Left: the media block (image + caption bar). Desktop: no ratio, it spans the row's
-     full height (set by the text column). Tablet 5:4, mobile 1:1. The caption keeps its
-     natural height and the image fills the rest. */
+     full height (set by the text column). Tablet 5:4, mobile 1:1. The image fills the block;
+     the caption bar sits over its bottom edge (see below). */
   .project-row_media {
     display: flex;
     flex-direction: column;
@@ -142,25 +142,23 @@ const facts = [
     display: block;
   }
 
-  /* Desktop (≥ 992px): the caption bar sits over the bottom of the image (the image fills
-     the whole block). The block clips its contents: the zoomed image and the caption bar
-     parked below its bottom edge (scroll reveal, see the script).
+  /* Every size: the caption bar sits over the bottom of the image (the image fills the whole
+     block). The block clips its contents: the zoomed image and the caption bar parked below
+     its bottom edge (scroll reveal, see the script).
      The title is a mask for its text: the clip-path reaches a little past the box (room for
      descenders and overhangs) without changing the layout. */
-  @media (min-width: 992px) {
-    .project-row_media {
-      position: relative;
-      overflow: hidden;
-    }
-    .project-row_caption {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      left: 0;
-    }
-    .project-row_title {
-      clip-path: inset(-0.1em -0.15em -0.2em -0.15em);
-    }
+  .project-row_media {
+    position: relative;
+    overflow: hidden;
+  }
+  .project-row_caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+  .project-row_title {
+    clip-path: inset(-0.1em -0.15em -0.2em -0.15em);
   }
 
   /* Tablet and below: one column — media block (5:4), name, facts (2 × 2) with a dashed
@@ -197,45 +195,60 @@ const facts = [
 </style>
 
 <script>
-  // ============ Project rows: scroll interactions (desktop ≥ 992px, no reduced motion) ============
-  // Image: starts at 120% inside its block and shrinks with the scroll, reaching 100% when the
-  //   block's centre is at the centre of the screen (follows the scroll both ways).
+  // ============ Project rows: scroll interactions (every size, no reduced motion) ============
+  // Image: starts at 120% (phones ≤ 767px: 110%) inside its block and shrinks with the scroll,
+  //   reaching 100% when the block's centre is at the centre of the screen (follows the scroll
+  //   both ways).
   // Caption bar: hidden below the block's bottom edge; when the image reaches 100% it slides up
   //   over the image (time-based, once, no fade).
   // Title: slides up out of its mask when its top reaches 80% of the screen height (once, no fade).
   // Facts: each item rises and fades in when its top reaches 80% of the screen height (once).
   //   Location + Year share a row, so they come in together; Area + Type when their row arrives.
-  // "View project" is always visible. Tablet, phones and reduced motion: nothing animates.
+  // "View project" is always visible. Reduced motion: nothing animates.
   import { gsap, ScrollTrigger, cssEase } from "../../lib/gsap";
 
-  const IMAGE_START_SCALE = 1.2;
+  const IMAGE_START_SCALE = 1.2; // desktop + tablet
+  const IMAGE_START_SCALE_PHONE = 1.1; // phones (≤ 767px): shorter scroll, calmer zoom
   const CAPTION_DURATION = 300; // ms
   const TEXT_DURATION = 300; // ms, title and each fact
   const TEXT_START = "top 80%"; // element's top reaches 80% of the screen height
   const s = (ms: number) => ms / 1000;
 
-  gsap.matchMedia().add("(min-width: 992px) and (prefers-reduced-motion: no-preference)", () => {
+  const rows = [...document.querySelectorAll<HTMLElement>(".project-row_component")];
+  const mm = gsap.matchMedia();
+
+  // Image zoom, scrubbed: block enters at the bottom → block centred. Its own matchMedia, so
+  // crossing 767px only rebuilds the zoom (with the other start scale), not the one-time reveals.
+  mm.add(
+    { phone: "(max-width: 767px)", motion: "(prefers-reduced-motion: no-preference)" },
+    (context) => {
+      const { phone, motion } = context.conditions!;
+      if (!motion) return;
+      rows.forEach((row) => {
+        const media = row.querySelector<HTMLElement>(".project-row_media")!;
+        const image = media.querySelector<HTMLElement>(".project-row_image-wrapper img");
+        if (!image) return;
+        gsap.fromTo(
+          image,
+          { scale: phone ? IMAGE_START_SCALE_PHONE : IMAGE_START_SCALE },
+          { scale: 1, ease: "none", scrollTrigger: { trigger: media, start: "top bottom", end: "center center", scrub: true } },
+        );
+      });
+    },
+  );
+
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
     const easeOut = cssEase("--ease-out-strong");
     const root = getComputedStyle(document.documentElement);
     const remPx = parseFloat(root.fontSize) || 16;
     const factRise = (parseFloat(root.getPropertyValue("--spacing-medium")) || 1.5) * remPx; // --spacing-medium
 
-    document.querySelectorAll<HTMLElement>(".project-row_component").forEach((row) => {
+    rows.forEach((row) => {
       const media = row.querySelector<HTMLElement>(".project-row_media")!;
-      const image = media.querySelector<HTMLElement>(".project-row_image-wrapper img");
       const caption = row.querySelector<HTMLElement>(".project-row_caption")!;
       const title = row.querySelector<HTMLElement>(".project-row_title")!;
       const titleText = row.querySelector<HTMLElement>(".project-row_title-text")!;
       const facts = row.querySelectorAll<HTMLElement>(".project-row_fact");
-
-      // Image zoom, scrubbed: block enters at the bottom → block centred
-      if (image) {
-        gsap.fromTo(
-          image,
-          { scale: IMAGE_START_SCALE },
-          { scale: 1, ease: "none", scrollTrigger: { trigger: media, start: "top bottom", end: "center center", scrub: true } },
-        );
-      }
 
       // Caption bar: up from below the block's edge when the image reaches 100%
       gsap.set(caption, { yPercent: 100 });
