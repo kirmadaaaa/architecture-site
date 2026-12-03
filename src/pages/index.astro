@@ -1,15 +1,14 @@
 ---
 // PAGE: Home
 import BaseLayout from "../layouts/BaseLayout.astro";
-import CollectionList from "../components/cms/CollectionList.astro";
 import IconArrow from "../components/global/IconArrow.astro";
 import SectionHeader from "../components/global/SectionHeader.astro";
 import { Image } from "astro:assets";
 // Static images: src/assets/images/ (list + alt texts: src/assets/images/images.md)
 import heroImage from "../assets/images/two-storey-house-pine-forest-cedar-cantilever-glass.jpg";
 import ProjectRow from "../components/cms/ProjectRow.astro";
-import JournalCard from "../components/cms/JournalCard.astro";
-import { getFeaturedProjects, getJournal } from "../lib/cms";
+import CmsImage from "../components/cms/CmsImage.astro";
+import { formatDate, getFeaturedProjects, getJournal } from "../lib/cms";
 import { globalText } from "../lib/global";
 
 // Collection List: Projects, filter featured = true, sorted by order (no limit)
@@ -434,23 +433,64 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     </div>
   </section>
 
+  <!-- Journal: label (left) | heading + intro + link, then the latest entries (right).
+       Collection List: Journal, newest first, 3 items. Each card sticks near the top and the
+       next one slides up over it, covering it fully. Desktop: the label stays pinned on the
+       left while the cards scroll. Whole card clickable ("Read" is its link). -->
   <section class="section_home-journal">
     <div class="padding-global">
       <div class="container-large">
-        <div class="padding-bottom padding-section">
-          <div class="home_section-header margin-bottom margin-large">
-            <h2 class="heading-style-h3">Journal</h2>
-            <a href="/journal" class="button is-text">All entries</a>
+        <div class="padding-section-medium">
+          <div class="home-journal_component">
+            <div class="home-journal_label">
+              <SectionHeader label="Journal" number="05" />
+            </div>
+            <div class="home-journal_content">
+              <p class="heading-style-section">Notes from the studio.</p>
+              <p class="home-journal_intro">
+                Essays on materials, light and the houses we build, written by the people who design them.
+              </p>
+              <div class="margin-top margin-xlarge">
+                <a href="/journal" class="text-link text-style-eyebrow">
+                  <span>All articles</span>
+                  <IconArrow class="text-link-icon icon-1x1-small" />
+                </a>
+              </div>
+              {
+                latestJournal.length > 0 ? (
+                  <div class="home-journal_list" role="list">
+                    {latestJournal.map((entry) => (
+                      <div class="home-journal_item" role="listitem">
+                        <article class="home-journal_card">
+                          <div class="home-journal_image-wrapper">
+                            <CmsImage image={entry.data.cover_image} sizes="(min-width: 992px) 42rem, 100vw" />
+                          </div>
+                          <p class="home-journal_meta text-style-eyebrow">
+                            {entry.data.category && <span>{entry.data.category}</span>}
+                            {entry.data.date && <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>}
+                          </p>
+                          <div class="home-journal_title-row">
+                            <h3 class="home-journal_title">{entry.data.name}</h3>
+                            <a
+                              href={`/journal/${entry.data.slug}`}
+                              class="home-journal_link text-style-eyebrow"
+                              aria-label={`Read: ${entry.data.name}`}
+                            >
+                              Read
+                              <IconArrow class="home-journal_link-icon icon-1x1-small" />
+                            </a>
+                          </div>
+                          {entry.data.summary && <p class="home-journal_summary">{entry.data.summary}</p>}
+                        </article>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div class="collection-empty">No journal entries yet.</div>
+                )
+              }
+            </div>
           </div>
-          <CollectionList name="home-journal" count={latestJournal.length}>
-            {
-              latestJournal.map((entry) => (
-                <div class="home-journal_item">
-                  <JournalCard entry={entry} />
-                </div>
-              ))
-            }
-          </CollectionList>
         </div>
       </div>
     </div>
@@ -458,13 +498,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
 </BaseLayout>
 
 <style is:global>
-  .home_section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--spacing-small);
-  }
-
   /* ---- Home hero ---- */
   .section_home-hero {
     background-color: var(--background-primary);
@@ -1446,6 +1479,135 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     }
     .home-testimonials_card {
       border-right: var(--border-width-hairline) solid var(--border-primary);
+    }
+  }
+
+  /* ---- Home "Journal" ----
+     Desktop: label (≈ 5/12, pinned at the top while the section scrolls) | heading, intro,
+     "All articles", then the cards (≈ 7/12), line above (same split as the other sections).
+     Cards: one column, as wide as a text block (--max-width-text). Each card sticks at
+     --padding-global from the top and the next one slides up over it, covering it fully: all
+     cards get the height of the tallest (grid rows 1fr) and an opaque background.
+     The whole card is clickable: "Read" is its link, stretched over the card. */
+  .home-journal_component {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-top: var(--spacing-medium);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .home-journal_label {
+    align-self: start;
+    position: sticky;
+    top: var(--padding-global);
+    padding-right: var(--spacing-large);
+  }
+  .home-journal_intro {
+    max-width: var(--max-width-text);
+    margin-top: var(--spacing-xlarge);
+    color: var(--text-muted);
+    font-size: var(--font-size-body-large);
+  }
+  .home-journal_list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    max-width: var(--max-width-text);
+    margin-top: var(--spacing-xxlarge);
+  }
+  /* A card is never taller than the screen (minus --padding-global above and below), so a
+     stuck card is always fully visible; on short screens the image gets shorter (see below) */
+  .home-journal_item {
+    position: sticky;
+    top: var(--padding-global);
+    max-height: calc(100svh - 2 * var(--padding-global));
+  }
+  .home-journal_card {
+    position: relative; /* the area the stretched "Read" link covers */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-top: var(--spacing-medium);
+    padding-bottom: var(--spacing-xlarge);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+    background-color: var(--background-primary);
+  }
+  /* 16:10 when there is room; shrinks (crops shorter) when the card has to fit the screen */
+  .home-journal_image-wrapper {
+    flex: 0 1 auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+  .home-journal_meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-tiny) var(--spacing-medium);
+    margin-top: var(--spacing-medium);
+    color: var(--text-muted);
+  }
+  .home-journal_title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--spacing-medium);
+    margin-top: var(--spacing-small);
+  }
+  .home-journal_title {
+    margin: 0;
+    font-size: var(--font-size-h4);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  .home-journal_link {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xxsmall);
+    color: var(--accent-primary);
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+  .home-journal_link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .home-journal_link-icon {
+    transition: transform var(--duration-medium) var(--ease-out-strong);
+  }
+  /* Hover anywhere on the card (= the stretched link): "Read" darkens, its arrow slides */
+  .home-journal_link:hover,
+  .home-journal_link:focus-visible {
+    color: var(--accent-hover);
+  }
+  .home-journal_link:hover .home-journal_link-icon,
+  .home-journal_link:focus-visible .home-journal_link-icon {
+    transform: translateX(0.625rem); /* 10px, same as the other arrows */
+  }
+  .home-journal_summary {
+    margin-top: var(--spacing-small);
+    color: var(--text-muted);
+    font-size: var(--font-size-body-large);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-journal_link-icon {
+      transition: none;
+    }
+  }
+
+  /* Tablet and below: one column (label row, heading, intro, link, cards full width); the
+     label scrolls with the section */
+  @media (max-width: 991px) {
+    .home-journal_component {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .home-journal_label {
+      position: static;
+      padding-right: 0;
+      padding-bottom: var(--spacing-xlarge);
+    }
+    .home-journal_list {
+      max-width: none;
     }
   }
 </style>
