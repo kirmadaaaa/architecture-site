@@ -686,8 +686,8 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   }
   .home-studio_stat-value {
     margin: 0;
-    /* Top/bottom from their own tokens (tablet: taller box, number in the bottom-left corner) */
-    padding: var(--padding-stat-top) var(--spacing-medium) var(--padding-stat-bottom);
+    /* Tablet and phones change the top/bottom (see their blocks): number in the bottom-left */
+    padding: var(--spacing-xxlarge) var(--spacing-medium) var(--spacing-large);
     font-size: var(--font-size-stat);
     font-weight: var(--font-weight-extra-bold);
     line-height: var(--line-height-solid);
@@ -817,10 +817,40 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
       padding-right: var(--spacing-large);
       padding-bottom: var(--spacing-xlarge);
     }
+    /* Heading: same width as the paragraph (column 1); the header stays full width */
+    .home-studio_intro {
+      display: grid;
+      grid-template-columns: subgrid;
+    }
+    .home-studio_intro .section-header_component {
+      grid-column: 1 / -1;
+    }
+    .home-studio_intro-text {
+      grid-column: 1;
+      padding-right: var(--spacing-large);
+    }
     .home-studio_link-cell {
       padding-left: var(--spacing-large);
       padding-right: var(--spacing-large);
       border-left: var(--border-width-hairline) solid var(--border-primary);
+    }
+    /* Stat boxes 3rem taller; number 1.5rem from the left and the bottom (bottom-left corner) */
+    .home-studio_stat-value {
+      padding-top: calc(var(--spacing-xxlarge) + var(--spacing-xlarge)); /* 9rem */
+      padding-bottom: var(--spacing-medium);
+    }
+  }
+
+  /* ---- Studio, phones (≤ 767px) ----
+     More space between the heading and the paragraph; stat number in the bottom-left corner
+     (1.5rem from the left and the bottom), box height unchanged (the 1rem moves to the top) */
+  @media (max-width: 767px) {
+    .home-studio_about {
+      padding-top: var(--spacing-xlarge);
+    }
+    .home-studio_stat-value {
+      padding-top: calc(var(--spacing-xxlarge) + var(--spacing-small)); /* 5rem, 4.5rem ≤ 479px */
+      padding-bottom: var(--spacing-medium);
     }
   }
 

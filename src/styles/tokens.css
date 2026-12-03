@@ -106,8 +106,6 @@
   --padding-global: 2.5rem;
   --padding-section-large: 12rem;
   --padding-hero-top: 6rem; /* home hero top padding + navbar scroll distance */
-  --padding-stat-top: 6rem; /* home Studio stat number, top */
-  --padding-stat-bottom: 2.5rem; /* home Studio stat number, bottom */
 
   /* Sizes */
   --container-large: 100rem;
@@ -163,8 +161,6 @@
     --padding-global: 2rem;
     --padding-section-large: 9rem;
     --padding-hero-top: 5rem;
-    --padding-stat-top: 9rem;
-    --padding-stat-bottom: 1.5rem;
     --size-illustration: 12rem;
   }
 }
@@ -184,8 +180,6 @@
     --padding-global: 1.5rem;
     --padding-section-large: 7rem;
     --padding-hero-top: 6rem;
-    --padding-stat-top: 4rem;
-    --padding-stat-bottom: 2.5rem;
     --size-illustration: 11rem;
   }
 }
@@ -204,7 +198,6 @@
     --padding-global: 1.25rem;
     --padding-section-large: 6rem;
     --padding-hero-top: 5.5rem;
-    --padding-stat-top: 3.5rem;
     --size-illustration: 10rem;
   }
 }

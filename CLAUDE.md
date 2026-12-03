@@ -13,7 +13,8 @@ Template pages, Variables, combo classes).
   deviate from Client-First or Webflow principles, say so before doing it.
 - **Design tokens (`docs/design-tokens.md`) are the source of truth for styling.**
   Follow its "Rules for Claude" section. `src/styles/tokens.css` mirrors section 8
-  of that doc — change the doc first, then the CSS. Never invent a token: ask.
+  of that doc — change the doc first, then the CSS. New tokens only for values shared by
+  several components (Claude suggests them); otherwise a component's own values go on its class.
 - Page structure: `page-wrapper > main-wrapper > section_[name] > padding-global >
   container-large > padding-section-[size] > [name]_component`.
   `container-large` is the only page container; cap text blocks with `max-width-text`.
@@ -25,10 +26,11 @@ Template pages, Variables, combo classes).
   and `_component`, combo classes use `is-`. Known issues are listed in
   `PROJECT-STATUS.md` › Open questions.
 - Dark sections get the class `theme-inverse` (flips every Theme color token inside).
-- Components must not change token values (sizes, spacing) in their own media queries;
-  those change only via the breakpoint overrides in tokens.css.
-- Layout media queries (grid columns, stacking, navbar → menu, show/hide) are allowed,
-  but only at 991px, 767px and 479px.
+- A component class may use a different token at a breakpoint (like picking another variable
+  for a class in Webflow's Tablet/Mobile view); no new token needed. Values come from the
+  token scale (sums of tokens are fine); an off-scale value goes on the class, and Claude says
+  so. Never redefine a token inside a component.
+- Media queries in components (layout and per-breakpoint spacing) only at 991px, 767px and 479px.
 - The template's Outline font is replaced by the `.text-style-outline` class.
 - Breakpoints (Webflow modes), desktop-first: 991px / 767px / 479px.
 - Component CSS lives in the component file as `<style is:global>` so classes stay

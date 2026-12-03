@@ -5,14 +5,16 @@ Source of truth for all styling on this site. Structured and named to Finsweet *
 ## Rules for Claude
 
 - Colors, typography, spacing, borders, radius and motion always use tokens from this file via their CSS custom property (`var(--...)`).
-- Sizes that belong to one component only (e.g. a nav item's width) are set directly on that component's class, not as tokens. Only create a token when a value is reused across components or needs to change per breakpoint.
-- If unsure whether a value is component-specific or reusable, ask.
+- Sizes that belong to one component only (e.g. a nav item's width) are set directly on that component's class, not as tokens.
+- New tokens are for values shared by several components. When a value starts being reused, Claude suggests making it a token; the owner can also ask for one. If unsure whether a value is component-specific or reusable, ask.
 - Components use **Theme** tokens for color (`--text-primary`, `--background-primary`, `--accent-primary`...). Never use palette primitives (`--color-blue-500`) directly in components; they exist only to feed the Theme layer.
 - Dark sections are not a site-wide dark mode. Add the class `theme-inverse` to a section (e.g. the footer) and every Theme token inside it flips automatically. Do not create "-inverse" variables.
-- Responsive values change only through the breakpoint overrides in `tokens.css`. Components must not change token values (sizes, spacing) in their own media queries.
-- Layout media queries (grid columns, stacking, navbar → menu, show/hide) are allowed in components, but only at 991px, 767px and 479px.
+- The tokens' own breakpoint values live only in `tokens.css` (e.g. `--spacing-xxlarge` is 6rem / 5rem / 4rem / 3.5rem).
+- A component class may use a **different token at a breakpoint**, like choosing another variable for a class in Webflow's Tablet or Mobile view (e.g. `padding-top: var(--spacing-large)` on desktop, `var(--spacing-xlarge)` at 767px). No new token is needed for that.
+- Never redefine a token inside a component (e.g. `.home-studio_component { --spacing-large: 3rem; }`): CSS allows it, but it silently changes the token for everything inside that class.
+- Media queries in components (layout and per-breakpoint spacing) only at 991px, 767px and 479px.
 - `--max-width-text`, `--max-width-medium` and `--max-width-text-narrow` cap the width of text blocks (readable line length). They are not page containers. The page container is `--container-large`.
-- If a design needs a value that isn't here, stop and ask before inventing a new token.
+- Values come from the token scale; no raw numbers where a token exists (sums of tokens are fine, e.g. `calc(var(--spacing-xxlarge) + var(--spacing-xlarge))`). If a design needs a value that isn't on the scale, set it on that component's class as a component-specific value, and say so (Claude tells the owner, or the owner asks for it).
 - Radius is 0 everywhere (sharp corners). Borders are a 1px hairline; `--border-width-thick` (2px) only where a design asks for it (mobile menu rows, link underlines: `.text-link` and the mobile menu's email/social links).
 
 ## Naming conventions
@@ -213,10 +215,8 @@ Notes on the changes:
 | global | `--padding-global` | 2.5rem | 2rem | 1.5rem | 1.25rem |
 | section-large | `--padding-section-large` | 12rem | 9rem | 7rem | 6rem |
 | hero-top | `--padding-hero-top` | 6rem | 5rem | 6rem | 5.5rem |
-| stat-top | `--padding-stat-top` | 6rem | 9rem | 4rem | 3.5rem |
-| stat-bottom | `--padding-stat-bottom` | 2.5rem | 1.5rem | 2.5rem | — |
 
-`global` = left/right page padding (Client-First `padding-global`). `section-large` = top/bottom section padding. `hero-top` = top padding of the home hero (space above "Hartwell"; phones get more than `--spacing-xxlarge`); it is also the navbar's hide/show scroll distance on every page. `stat-top` / `stat-bottom` = space above / below the big number in the home Studio stat boxes. Desktop and phones match `--spacing-xxlarge` / `--spacing-large`; tablet has a taller box with the number in the bottom-left corner (bottom = the 1.5rem left padding).
+`global` = left/right page padding (Client-First `padding-global`). `section-large` = top/bottom section padding. `hero-top` = top padding of the home hero (space above "Hartwell"; phones get more than `--spacing-xxlarge`); it is also the navbar's hide/show scroll distance on every page.
 
 ---
 
@@ -380,8 +380,6 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
   --padding-global: 2.5rem;
   --padding-section-large: 12rem;
   --padding-hero-top: 6rem; /* home hero top padding + navbar scroll distance */
-  --padding-stat-top: 6rem; /* home Studio stat number, top */
-  --padding-stat-bottom: 2.5rem; /* home Studio stat number, bottom */
 
   /* Sizes */
   --container-large: 100rem;
@@ -437,8 +435,6 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
     --padding-global: 2rem;
     --padding-section-large: 9rem;
     --padding-hero-top: 5rem;
-    --padding-stat-top: 9rem;
-    --padding-stat-bottom: 1.5rem;
     --size-illustration: 12rem;
   }
 }
@@ -458,8 +454,6 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
     --padding-global: 1.5rem;
     --padding-section-large: 7rem;
     --padding-hero-top: 6rem;
-    --padding-stat-top: 4rem;
-    --padding-stat-bottom: 2.5rem;
     --size-illustration: 11rem;
   }
 }
@@ -478,7 +472,6 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
     --padding-global: 1.25rem;
     --padding-section-large: 6rem;
     --padding-hero-top: 5.5rem;
-    --padding-stat-top: 3.5rem;
     --size-illustration: 10rem;
   }
 }
