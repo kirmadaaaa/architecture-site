@@ -37,7 +37,8 @@ const facts = [
   </div>
 
   <div class="project-row_content">
-    <h3 class="project-row_title">{name}</h3>
+    {/* Inner span = what slides up inside the title's mask (desktop scroll reveal) */}
+    <h3 class="project-row_title"><span class="project-row_title-text">{name}</span></h3>
     <dl class="project-row_facts">
       {
         facts.map((fact) => (
@@ -137,6 +138,31 @@ const facts = [
     font-size: var(--font-size-body-large);
   }
 
+  .project-row_title-text {
+    display: block;
+  }
+
+  /* Desktop (≥ 992px): the caption bar sits over the bottom of the image (the image fills
+     the whole block). The block clips its contents: the zoomed image and the caption bar
+     parked below its bottom edge (scroll reveal, see the script).
+     The title is a mask for its text: the clip-path reaches a little past the box (room for
+     descenders and overhangs) without changing the layout. */
+  @media (min-width: 992px) {
+    .project-row_media {
+      position: relative;
+      overflow: hidden;
+    }
+    .project-row_caption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+    }
+    .project-row_title {
+      clip-path: inset(-0.1em -0.15em -0.2em -0.15em);
+    }
+  }
+
   /* Tablet and below: one column — media block (5:4), name, facts (2 × 2) with a dashed
      line under them, "View project" */
   @media (max-width: 991px) {
@@ -169,3 +195,77 @@ const facts = [
     }
   }
 </style>
+
+<script>
+  // ============ Project rows: scroll interactions (desktop ≥ 992px, no reduced motion) ============
+  // Image: starts at 120% inside its block and shrinks with the scroll, reaching 100% when the
+  //   block's centre is at the centre of the screen (follows the scroll both ways).
+  // Caption bar: hidden below the block's bottom edge; when the image reaches 100% it slides up
+  //   over the image (time-based, once, no fade).
+  // Title: slides up out of its mask when its top reaches 80% of the screen height (once, no fade).
+  // Facts: each item rises and fades in when its top reaches 80% of the screen height (once).
+  //   Location + Year share a row, so they come in together; Area + Type when their row arrives.
+  // "View project" is always visible. Tablet, phones and reduced motion: nothing animates.
+  import { gsap, ScrollTrigger, cssEase } from "../../lib/gsap";
+
+  const IMAGE_START_SCALE = 1.2;
+  const CAPTION_DURATION = 300; // ms
+  const TEXT_DURATION = 300; // ms, title and each fact
+  const TEXT_START = "top 80%"; // element's top reaches 80% of the screen height
+  const s = (ms: number) => ms / 1000;
+
+  gsap.matchMedia().add("(min-width: 992px) and (prefers-reduced-motion: no-preference)", () => {
+    const easeOut = cssEase("--ease-out-strong");
+    const root = getComputedStyle(document.documentElement);
+    const remPx = parseFloat(root.fontSize) || 16;
+    const factRise = (parseFloat(root.getPropertyValue("--spacing-medium")) || 1.5) * remPx; // --spacing-medium
+
+    document.querySelectorAll<HTMLElement>(".project-row_component").forEach((row) => {
+      const media = row.querySelector<HTMLElement>(".project-row_media")!;
+      const image = media.querySelector<HTMLElement>(".project-row_image-wrapper img");
+      const caption = row.querySelector<HTMLElement>(".project-row_caption")!;
+      const title = row.querySelector<HTMLElement>(".project-row_title")!;
+      const titleText = row.querySelector<HTMLElement>(".project-row_title-text")!;
+      const facts = row.querySelectorAll<HTMLElement>(".project-row_fact");
+
+      // Image zoom, scrubbed: block enters at the bottom → block centred
+      if (image) {
+        gsap.fromTo(
+          image,
+          { scale: IMAGE_START_SCALE },
+          { scale: 1, ease: "none", scrollTrigger: { trigger: media, start: "top bottom", end: "center center", scrub: true } },
+        );
+      }
+
+      // Caption bar: up from below the block's edge when the image reaches 100%
+      gsap.set(caption, { yPercent: 100 });
+      ScrollTrigger.create({
+        trigger: media,
+        start: "center center",
+        once: true,
+        onEnter: () => gsap.to(caption, { yPercent: 0, duration: s(CAPTION_DURATION), ease: easeOut }),
+      });
+
+      // Title: parked below its mask's extended bottom edge (0.2em in the CSS) and a little margin
+      gsap.set(titleText, { y: title.offsetHeight + 0.3 * parseFloat(getComputedStyle(title).fontSize) });
+      ScrollTrigger.create({
+        trigger: title,
+        start: TEXT_START,
+        once: true,
+        onEnter: () => gsap.to(titleText, { y: 0, duration: s(TEXT_DURATION), ease: easeOut }),
+      });
+
+      // Facts: each item on its own. The trigger is measured with the item already moved down
+      // by factRise, so "top-=factRise" puts the line back at the item's real top.
+      facts.forEach((fact) => {
+        gsap.set(fact, { y: factRise, opacity: 0 });
+        ScrollTrigger.create({
+          trigger: fact,
+          start: `top-=${factRise} 80%`,
+          once: true,
+          onEnter: () => gsap.to(fact, { y: 0, opacity: 1, duration: s(TEXT_DURATION), ease: easeOut }),
+        });
+      });
+    });
+  });
+</script>

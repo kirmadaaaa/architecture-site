@@ -1245,14 +1245,14 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
 
   // ============ Studio: heading lines + stat numbers slide up (scroll, once) ============
   // Heading ("Architecture and interiors, designed as one."): split into its rendered lines;
-  // when the heading is fully on screen, the lines slide up out of their masks one after another.
-  // Stat numbers (2012, 140+, 12, 24): split into characters; each number plays when it is
-  // fully on screen (the top two boxes share a row, so they play together on desktop/tablet;
+  // when 70% of the heading is on screen, the lines slide up out of their masks one after another.
+  // Stat numbers (2012, 140+, 12, 24): split into characters; each number plays when 70% of it
+  // is on screen (the top two boxes share a row, so they play together on desktop/tablet;
   // on phones one by one), its characters sliding up one after another.
   // Slide only (transform), no fade. Plays once. Reduced motion: no split, no animation.
-  const STUDIO_REVEAL_DURATION = 300; // ms, one line / one character
+  const STUDIO_REVEAL_DURATION = 400; // ms, one line / one character
   const STUDIO_REVEAL_STAGGER = 50; // ms between lines / characters
-  const STUDIO_REVEAL_START = "bottom bottom"; // element's bottom reaches the screen's bottom = 100% on screen
+  const STUDIO_REVEAL_START = "70% bottom"; // 70% of the element has scrolled into view
 
   const studioHeading = document.querySelector<HTMLElement>(".home-studio_intro-text");
   const studioValues = [...document.querySelectorAll<HTMLElement>(".home-studio_stat-value")];
