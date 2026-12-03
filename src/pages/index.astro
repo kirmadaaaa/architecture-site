@@ -684,6 +684,36 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     padding: var(--home-studio-strip-padding) var(--spacing-medium);
     border-bottom: var(--border-width-hairline) dashed var(--border-primary);
   }
+  /* Scroll reveals (heading lines, stat characters): created by the script only when motion
+     is allowed. Each mask clips its line / character with a clip-path that reaches a little
+     past its box (room for descenders, the comma and glyph overhangs) without changing the
+     layout, so the split text sits exactly where the plain text does. The script parks each
+     line / character below that extended edge. */
+  .home-studio_line-mask {
+    display: block;
+    clip-path: inset(-0.1em -0.15em -0.2em -0.15em);
+  }
+  .home-studio_line {
+    display: block;
+  }
+  .home-studio_chars {
+    display: flex;
+  }
+  .home-studio_char-mask {
+    clip-path: inset(-0.1em -0.05em -0.2em -0.05em);
+  }
+  .home-studio_char {
+    display: block;
+  }
+  /* The whole number for screen readers (the split characters are aria-hidden) */
+  .home-studio_stat-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .home-studio_stat-value {
     margin: 0;
     /* Tablet and phones change the top/bottom (see their blocks): number in the bottom-left */
@@ -1212,6 +1242,139 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     // A6 · Button reveal, in place
     tl.fromTo(button, { opacity: 0 }, { opacity: 1, duration: s(BUTTON_DURATION), ease: easeOut }, "A6");
   }
+
+  // ============ Studio: heading lines + stat numbers slide up (scroll, once) ============
+  // Heading ("Architecture and interiors, designed as one."): split into its rendered lines;
+  // when the heading is fully on screen, the lines slide up out of their masks one after another.
+  // Stat numbers (2012, 140+, 12, 24): split into characters; each number plays when it is
+  // fully on screen (the top two boxes share a row, so they play together on desktop/tablet;
+  // on phones one by one), its characters sliding up one after another.
+  // Slide only (transform), no fade. Plays once. Reduced motion: no split, no animation.
+  const STUDIO_REVEAL_DURATION = 300; // ms, one line / one character
+  const STUDIO_REVEAL_STAGGER = 50; // ms between lines / characters
+  const STUDIO_REVEAL_START = "bottom bottom"; // element's bottom reaches the screen's bottom = 100% on screen
+
+  const studioHeading = document.querySelector<HTMLElement>(".home-studio_intro-text");
+  const studioValues = [...document.querySelectorAll<HTMLElement>(".home-studio_stat-value")];
+
+  // After the font has loaded: the line split and the mask heights depend on it
+  document.fonts.ready.then(() => gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    const easeOut = cssEase("--ease-out-strong");
+    const reveal = { y: 0, duration: s(STUDIO_REVEAL_DURATION), ease: easeOut, stagger: s(STUDIO_REVEAL_STAGGER) };
+    // Hidden start: each line / character moved down by its mask's height plus the mask's
+    // extended bottom edge (0.2em in the CSS) and a little margin: fully clipped
+    const park = (items: HTMLElement[]) =>
+      items.forEach((item) => {
+        const mask = item.parentElement!;
+        gsap.set(item, { y: mask.offsetHeight + 0.3 * parseFloat(getComputedStyle(mask).fontSize) });
+      });
+    const cleanups: (() => void)[] = [];
+
+    // ---- Heading: lines
+    if (studioHeading) {
+      const text = studioHeading.textContent!.trim();
+      let played = false;
+      let lines: HTMLElement[] = [];
+      // Wrap each word, group the words by their top position (= rendered line), rebuild as lines
+      const split = () => {
+        const words = text.split(/\s+/);
+        studioHeading.replaceChildren(
+          ...words.flatMap((word, i) => {
+            const span = document.createElement("span");
+            span.textContent = word;
+            return i ? [" ", span] : [span];
+          }),
+        );
+        const groups: string[][] = [];
+        let lastTop = NaN;
+        studioHeading.querySelectorAll("span").forEach((span) => {
+          if (span.offsetTop !== lastTop) groups.push([]);
+          lastTop = span.offsetTop;
+          groups[groups.length - 1].push(span.textContent!);
+        });
+        lines = groups.map((group) => {
+          const mask = document.createElement("span");
+          mask.className = "home-studio_line-mask";
+          const line = document.createElement("span");
+          line.className = "home-studio_line";
+          line.textContent = group.join(" ");
+          mask.append(line);
+          return line;
+        });
+        studioHeading.replaceChildren(...lines.map((line) => line.parentElement!));
+        park(lines);
+      };
+      split();
+      // Before it has played, a resize re-splits (the lines wrap differently)
+      let resizeTimer = 0;
+      const onResize = () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          if (played) return;
+          split();
+          ScrollTrigger.refresh();
+        }, 150);
+      };
+      window.addEventListener("resize", onResize);
+      const trigger = ScrollTrigger.create({
+        trigger: studioHeading,
+        start: STUDIO_REVEAL_START,
+        once: true,
+        onEnter: () => {
+          played = true;
+          window.removeEventListener("resize", onResize);
+          // When done, back to plain text, so later resizes wrap normally
+          gsap.to(lines, {
+            ...reveal,
+            onComplete: () => {
+              studioHeading.textContent = text;
+              ScrollTrigger.refresh(); // in case the plain text is a pixel taller or shorter
+            },
+          });
+        },
+      });
+      cleanups.push(() => {
+        trigger.kill();
+        window.removeEventListener("resize", onResize);
+        studioHeading.textContent = text;
+      });
+    }
+
+    // ---- Stat numbers: characters
+    studioValues.forEach((value) => {
+      const text = value.textContent!.trim();
+      const sr = document.createElement("span");
+      sr.className = "home-studio_stat-sr";
+      sr.textContent = text;
+      const chars = document.createElement("span");
+      chars.className = "home-studio_chars";
+      chars.setAttribute("aria-hidden", "true");
+      const items = [...text].map((character) => {
+        const mask = document.createElement("span");
+        mask.className = "home-studio_char-mask";
+        const char = document.createElement("span");
+        char.className = "home-studio_char";
+        char.textContent = character;
+        mask.append(char);
+        chars.append(mask);
+        return char;
+      });
+      value.replaceChildren(sr, chars);
+      park(items);
+      const trigger = ScrollTrigger.create({
+        trigger: value,
+        start: STUDIO_REVEAL_START,
+        once: true,
+        onEnter: () => gsap.to(items, reveal),
+      });
+      cleanups.push(() => {
+        trigger.kill();
+        value.textContent = text;
+      });
+    });
+
+    return () => cleanups.forEach((cleanup) => cleanup());
+  }));
 
   // Studio statement: word-by-word reveal, scrubbed by scroll (GSAP ScrollTrigger).
   // Each word goes from 0.2 to full opacity in reading order while the statement moves from
