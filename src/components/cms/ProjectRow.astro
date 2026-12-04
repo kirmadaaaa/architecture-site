@@ -4,9 +4,8 @@
 // Fields used: name, slug, hero_image, one_liner, location, year, area,
 // category (Reference → the category's name).
 //
-// The whole row is clickable: "View project" is the row's only link, and its combo class
-// is-stretched spreads its click area over the entire row (no nested links). Hovering
-// anywhere on the row therefore hovers the link.
+// The whole row is clickable through an invisible overlay link (project-row_overlay).
+// "View project" sits above it and turns blue only when it is hovered itself.
 import CmsImage from "./CmsImage.astro";
 import { formatArea, getProjectCategory, type Project } from "../../lib/cms";
 
@@ -49,14 +48,17 @@ const facts = [
         ))
       }
     </dl>
-    <a href={`/projects/${slug}`} class="text-link is-stretched text-style-eyebrow" aria-label={`View project: ${name}`}>
+    <a href={`/projects/${slug}`} class="project-row_link text-link text-style-eyebrow" aria-label={`View project: ${name}`}>
       View project
     </a>
   </div>
+  {/* Click area for the whole row (like an empty Link Block over a card). Hidden from
+      keyboard and screen readers: "View project" is the accessible link. */}
+  <a href={`/projects/${slug}`} class="project-row_overlay" aria-hidden="true" tabindex="-1"></a>
 </article>
 
 <style is:global>
-  /* Two equal columns. position: relative = the area the stretched link covers. */
+  /* Two equal columns. position: relative = the area the overlay link covers. */
   .project-row_component {
     position: relative;
     display: grid;
@@ -140,6 +142,17 @@ const facts = [
 
   .project-row_title-text {
     display: block;
+  }
+
+  /* Overlay link over the whole row (last in the row, so it sits above the image and text).
+     "View project" sits above the overlay, so only hovering it turns it blue. */
+  .project-row_overlay {
+    position: absolute;
+    inset: 0;
+  }
+  .project-row_link {
+    position: relative;
+    z-index: 1;
   }
 
   /* Every size: the caption bar sits over the bottom of the image (the image fills the whole

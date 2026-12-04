@@ -481,6 +481,9 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
                             </a>
                           </div>
                           {entry.data.summary && <p class="home-journal_summary">{entry.data.summary}</p>}
+                          {/* Click area for the whole card. Hidden from keyboard and screen
+                              readers: "Read" is the accessible link. */}
+                          <a href={`/journal/${entry.data.slug}`} class="home-journal_overlay" aria-hidden="true" tabindex="-1"></a>
                         </article>
                       </div>
                     ))}
@@ -1522,7 +1525,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     max-height: calc(100svh - 2 * var(--padding-global));
   }
   .home-journal_card {
-    position: relative; /* the area the stretched "Read" link covers */
+    position: relative; /* the area the overlay link covers */
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -1559,7 +1562,10 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     line-height: var(--line-height-tight);
     letter-spacing: var(--letter-spacing-tight);
   }
+  /* Above the card's overlay link, so only hovering "Read" itself changes it */
   .home-journal_link {
+    position: relative;
+    z-index: 1;
     flex: none;
     display: inline-flex;
     align-items: center;
@@ -1567,15 +1573,15 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     color: var(--accent-primary);
     transition: color var(--duration-fast) var(--ease-standard);
   }
-  .home-journal_link::after {
-    content: "";
+  /* Overlay link over the whole card (last in the card, so it sits above the image and text) */
+  .home-journal_overlay {
     position: absolute;
     inset: 0;
   }
   .home-journal_link-icon {
     transition: transform var(--duration-medium) var(--ease-out-strong);
   }
-  /* Hover anywhere on the card (= the stretched link): "Read" darkens, its arrow slides */
+  /* Hover on "Read": it darkens, its arrow slides */
   .home-journal_link:hover,
   .home-journal_link:focus-visible {
     color: var(--accent-hover);

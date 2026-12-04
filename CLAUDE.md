@@ -130,7 +130,7 @@ Template pages, Variables, combo classes).
 | `text-color-primary` / `muted` / `accent` | `--text-primary` / `--text-muted` / `--accent-primary` |
 | `text-style-eyebrow` | `--font-size-eyebrow` + uppercase + `--letter-spacing-wide` |
 | `heading-style-section` | `--font-size-section-heading`, extra-bold, `--letter-spacing-tightest` |
-| `text-link` (+ `text-link-icon`, combo `is-stretched`) | underlined link: `--border-width-thick`, hover `--accent-primary` |
+| `text-link` (+ `text-link-icon`) | underlined link: `--border-width-thick`, hover `--accent-primary` |
 | `theme-inverse` (class on a section) | flips all Theme tokens |
 
 ## Map

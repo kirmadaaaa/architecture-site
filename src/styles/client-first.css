@@ -343,13 +343,6 @@ ol {
 .text-link:focus-visible .text-link-icon {
   transform: translateX(0.625rem); /* 10px, same as the button arrow (no token) */
 }
-/* is-stretched: the link's click area covers its nearest positioned parent (e.g. a whole
-   card or row), so the parent is clickable without nesting links */
-.text-link.is-stretched::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
 @media (prefers-reduced-motion: reduce) {
   .text-link-icon {
     transition: none;

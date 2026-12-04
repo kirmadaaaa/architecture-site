@@ -47,7 +47,7 @@ assets-inbox/ drop folder for new images (git-ignored)
 - CMS: `file()` loader, slug = item ID; projects sort by `order`, journal newest first, categories as listed. Work page is `/projects` (nav label "Work").
 - CMS images: `src/assets/cms/<collection>/<slug>/`, `src` = `@cms/…`, max 2400px long edge; `CmsImage` renders them with astro:assets (WebP, widths 480–2400, `sizes` per usage, page's main image high priority).
 - Static page text stays in page code; moving it out needs the owner's OK (`cms/pages/<page>.json`).
-- Shared global classes: `.button` (+ `is-secondary`, `is-small`, `is-text`, `is-icon`), `.text-link` (+ `text-link-icon`, `is-stretched`), `heading-style-section`, `text-style-eyebrow`.
+- Shared global classes: `.button` (+ `is-secondary`, `is-small`, `is-text`, `is-icon`), `.text-link` (+ `text-link-icon`), `heading-style-section`, `text-style-eyebrow`.
 - Animation: the mobile menu and navbar hide/show use the Web Animations API; scroll effects and the home hero intro use GSAP (`src/lib/gsap.ts`: ScrollTrigger, CustomEase, `cssEase()` for the ease tokens); the Studio ticker is a CSS animation. All respect reduced motion.
 - Home hero intro: one GSAP timeline, labels A1–A6, timing constants at the top of the script in `index.astro`. The hero's letters are split into boxes (no kerning; the "Hartw" ruler uses `font-kerning: none` to match). Start state = `html.is-hero-intro` (inline script, 4s fallback).
 - Claude commits locally; it pushes only when the owner asks (otherwise the owner runs `git push`).
