@@ -8,6 +8,18 @@ Architecture studio website built in Astro. The owner is a Webflow developer:
 explain things in Webflow terms (Components, CMS Collections, Collection
 Template pages, Variables, combo classes).
 
+## Working with the owner
+- **Propose first, then wait for the go.** Before changing files, say what will change, in which
+  files, and any risks or open choices (a short table or list); then wait for the owner's OK.
+  A clear, specific instruction ("make it 400ms", "go", "build it and commit") is the go.
+  Anything you add or decide beyond that instruction is proposed first.
+- **Checks: only the necessary ones, from the last checkpoint.** A thorough check covers what
+  changed since the latest git tag `checked-<date>` (`git diff checked-<date>..HEAD`): build,
+  `check:visual -- --quick`, a review of the changed code against these rules, CMS image paths
+  and alt text. Report real problems only, worst first; fix only what the owner picks. Afterwards
+  tag the checked commit `checked-<date>`. Full matrix and Lighthouse only before launch or when
+  asked.
+
 ## Rules
 - **Client-First (v2) naming and structure is mandatory.** If something has to
   deviate from Client-First or Webflow principles, say so before doing it.
