@@ -50,7 +50,7 @@ assets-inbox/ drop folder for new images (git-ignored)
 - Shared global classes: `.button` (+ `is-secondary`, `is-small`, `is-text`, `is-icon`), `.text-link` (+ `text-link-icon`, `is-stretched`), `heading-style-section`, `text-style-eyebrow`.
 - Animation: the mobile menu and navbar hide/show use the Web Animations API; scroll effects and the home hero intro use GSAP (`src/lib/gsap.ts`: ScrollTrigger, CustomEase, `cssEase()` for the ease tokens); the Studio ticker is a CSS animation. All respect reduced motion.
 - Home hero intro: one GSAP timeline, labels A1–A6, timing constants at the top of the script in `index.astro`. The hero's letters are split into boxes (no kerning; the "Hartw" ruler uses `font-kerning: none` to match). Start state = `html.is-hero-intro` (inline script, 4s fallback).
-- Claude commits locally; the owner runs `git push`.
+- Claude commits locally; it pushes only when the owner asks (otherwise the owner runs `git push`).
 
 ## Open questions
 - **Journal cover "Room After Sunset":** AI-generated / upscaled (Gemini; watermark cropped off), based on an image of unknown source. Fine as a placeholder; replace with a real or licensed photo before launch.
