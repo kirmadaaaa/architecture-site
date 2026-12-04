@@ -51,11 +51,13 @@ Template pages, Variables, combo classes).
   hovers incl. the 10px arrow slide, mobile menu, sticky navbar that hides on scroll down and shows on
   scroll up, Studio statement scroll reveal, Studio ticker, home hero page-load intro, home hero image
   strip reveal on scroll on tablet/mobile, "Start a project" letter text swap on hover (`TextSwap`), footer
-  wordmark reveal + "&" hand-off to "Back to top"). Use the motion tokens
+  wordmark reveal + "&" hand-off to "Back to top", Contact page load sequence (title ink fill, heading
+  lines, paragraph, detail rows), Contact scroll reveals (form fields, questions), Contact questions
+  accordion). Use the motion tokens
   (in GSAP: `cssEase("--ease-out-strong")` from `src/lib/gsap.ts`). Movement and
   reveals animate only `transform` and `opacity`; hover/focus colour changes may transition
   colour (`--duration-fast` + `--ease-standard`). Exception approved by the owner: the home
-  Approach accordion animates its panels' height. Respect `prefers-reduced-motion`. Never leave a
+  Approach accordion and the Contact questions accordion animate their panels' height. Respect `prefers-reduced-motion`. Never leave a
   transform on the navbar at rest: it would break the mobile menu's fixed panel inside it.
 - Keep `PROJECT-STATUS.md` (project root) updated after every step: pages and their state,
   where content lives, decisions, open questions. Keep it to about one screen.

@@ -26,6 +26,7 @@ const schema = z.object({
     email: z.string(), // shown as written, linked with mailto:
     phone: z.string(), // shown as written, linked with tel: (spaces removed)
     address: z.array(z.string()), // one entry per line
+    hours: z.string(), // opening hours, one line (Contact page)
     socials: z.array(link), // open in a new tab
   }),
   footer: z.object({

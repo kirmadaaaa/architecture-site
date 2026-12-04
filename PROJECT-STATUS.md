@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 4 Dec 2026 — footer built to the template (every page); card hover only on the link (overlay link); audit checked up to commit de1d2ca._
+_Last updated: 4 Dec 2026 — Contact page built (from the owner's recording); footer built to the template (every page); audit checked up to commit de1d2ca._
 
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GSAP + ScrollTrigger for scroll effects · GitHub: `kirmadaaaa/architecture-site` (`main`).
@@ -33,12 +33,13 @@ assets-inbox/ drop folder for new images (git-ignored)
 | Home | `/` | Hero (all sizes; tablet/mobile: line through the "r") with a page-load intro: desktop A1–A6; tablet/mobile A1 (600ms letters, 50ms apart) + "&" hand-off + button only, subtext and caption visible from the start, the image's strip reveal plays on scroll (70% of the image in view; waits for the intro if already in view; strips overlap by a 0.5rem overhang like the mobile menu), Studio and Selected work (all sizes) built to the template (Studio tablet 768–991px: paragraph | "About the studio" side by side with a line between; stat boxes 3rem taller, number bottom-left; phones: 4rem heading → paragraph gap, stat number bottom-left, same box height; all set on the Studio classes; scroll reveals: heading lines and stat-number characters slide up once at 70% in view, 400ms, 50ms stagger; Selected work, all sizes: caption bar overlays the image, image zooms 120% (phones 110%) → 100% with the scroll (centred), then the caption slides up (300ms, once); title slides up and each fact rises + fades in at 80vh (300ms, once)). Approach [03] (after Selected work): header + five-stage accordion (desktop: No. | Stage | Deliverables | Duration | Team; tablet/phones: No. | Stage | Duration), several open at once, all closed at start, height animation (approved exception), hover darkens the stage name; stage text in `approachStages` in index.astro. Testimonials [04] (after Approach): header + five quote cards (text in `testimonials`); desktop: cards 30% wide, the component pins and cards slide left, each stopping over the previous one leaving a 96px edge (`--spacing-xxlarge`), transform only, 1:1 with the scroll; on short screens it pins by the cards' bottom so they stay fully visible; tablet/phones: CSS sticky stack, equal card heights, each card fully covers the previous. Journal [05] (after Testimonials): label | heading, intro, "All articles", latest 3 entries as cards (CMS, newest first); each card sticks at --padding-global and the next fully covers it (equal heights); desktop label pinned while the cards scroll; cards never taller than the screen (image crops shorter); whole card clickable through an overlay link; only hovering "Read →" changes it (same for Selected work's "View project"). Covers: real photos for two entries; Room After Sunset uses an AI-generated stand-in (see Open questions). |
 | Work, Projects template, Categories template | `/projects`, `/projects/[slug]`, `/categories/[slug]` | Structure done, not styled to the template |
 | Journal, Journal template | `/journal`, `/journal/[slug]` | Structure done, not styled to the template |
-| Studio, Services, Contact, Changelog, Licenses, Privacy Policy, Instructions | | Placeholder |
+| Contact | `/contact` | Done (all sizes), from the owner's recording of the template: header (PageHeader `inkFill`: outline title, blue fill rises on load), [01] Get in touch (heading, paragraph, detail rows from global.json), [02] form (boxed fields, light blue on hover / in use; project types from contact.json, not the CMS categories; **not connected**: shows a message with the email on send, until hosting), [03] questions accordion (height animation, approved exception), footer [04]. Load sequence C1–C4 + scroll reveals (form fields, questions), timing constants at the top of the script. Text in `cms/pages/contact.json`. Footer number: each page passes its own (home 06, contact 04). |
+| Studio, Services, Changelog, Licenses, Privacy Policy, Instructions | | Placeholder |
 | Style Guide · 404 | `/style-guide` · any missing URL | Done |
 
 ## Content
 - **CMS:** `cms/projects.json` (6), `cms/journal.json` (3), `cms/categories.json` (3). Pages only read from here.
-- **Shared text:** `cms/pages/global.json` (studio name, navigation, contact email + socials, footer). Social links are `#` placeholders.
+- **Shared text:** `cms/pages/global.json` (studio name, navigation, contact details incl. hours, footer). Social links are `#` placeholders. **Contact page text:** `cms/pages/contact.json` (owner OK'd, 4 Dec).
 - **Images:** all six projects have real photos (stock / AI; check licences and remove the Gemini ✦ watermarks before launch). Still placeholders: the 3 journal covers and the floor plans of Terrace, Brick, Stone and Pavilion House.
 - **Placeholder text:** logo ("H&K"), page intros, all static page text, the home hero image caption.
 
@@ -47,7 +48,8 @@ assets-inbox/ drop folder for new images (git-ignored)
 - Dark sections use `theme-inverse`. Layout media queries only at 991 / 767 / 479px.
 - CMS: `file()` loader, slug = item ID; projects sort by `order`, journal newest first, categories as listed. Work page is `/projects` (nav label "Work").
 - CMS images: `src/assets/cms/<collection>/<slug>/`, `src` = `@cms/…`, max 2400px long edge; `CmsImage` renders them with astro:assets (WebP, widths 480–2400, `sizes` per usage, page's main image high priority).
-- Static page text stays in page code; moving it out needs the owner's OK (`cms/pages/<page>.json`).
+- **Inner page headers (owner, 4 Dec):** Work, Studio, Services and Journal get the same header and page load as Contact: `PageHeader` with `inkFill` (blue 1px outline, 600ms hold, fill rises 1000ms ease-out), followed by the page's own load sequence (like contact.astro C1–C4).
+- Static page text stays in page code; moving it out needs the owner's OK (`cms/pages/<page>.json`; done for Contact).
 - Shared global classes: `.button` (+ `is-secondary`, `is-small`, `is-text`, `is-icon`), `.text-link` (+ `text-link-icon`), `heading-style-section`, `text-style-eyebrow`.
 - Animation: the mobile menu and navbar hide/show use the Web Animations API; scroll effects and the home hero intro use GSAP (`src/lib/gsap.ts`: ScrollTrigger, CustomEase, `cssEase()` for the ease tokens); the Studio ticker is a CSS animation. All respect reduced motion.
 - Home hero intro: one GSAP timeline, labels A1–A6, timing constants at the top of the script in `index.astro`. The hero's letters are split into boxes (no kerning; the "Hartw" ruler uses `font-kerning: none` to match). Start state = `html.is-hero-intro` (inline script, 4s fallback).

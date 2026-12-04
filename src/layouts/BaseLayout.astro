@@ -12,7 +12,7 @@ import { globalText } from "../lib/global";
 interface Props {
   title: string; // Page title (SEO title)
   description?: string; // Meta description
-  footerNumber?: string; // Footer Contact label number, e.g. "06" (home only)
+  footerNumber?: string; // Footer Contact label number: the one after the page's own sections (home "06", contact "04"); none = no number
 }
 
 const { title, description = globalText.site.description, footerNumber } = Astro.props;

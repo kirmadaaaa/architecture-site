@@ -1,0 +1,64 @@
+{
+  "header": {
+    "title": "Contact"
+  },
+  "get_in_touch": {
+    "label": "Get in touch",
+    "heading_lines": ["Every house starts", "with a conversation."],
+    "text": "Tell us about your site, your plans or simply an idea. We read every enquiry ourselves and reply within five working days.",
+    "studio_label": "Studio",
+    "email_label": "Email",
+    "phone_label": "Phone",
+    "hours_label": "Hours"
+  },
+  "form": {
+    "label": "Start a project",
+    "name": { "label": "Name", "placeholder": "Your full name" },
+    "email": { "label": "Email", "placeholder": "name@example.com" },
+    "phone": { "label": "Phone (optional)", "placeholder": "+91 00000 00000" },
+    "site": { "label": "Where is the site?", "placeholder": "Town, city, state" },
+    "project_type": {
+      "label": "Project type",
+      "placeholder": "Select one…",
+      "options": ["New house", "Renovation", "Interiors", "Other"]
+    },
+    "start": {
+      "label": "When would you like to start?",
+      "placeholder": "Select one…",
+      "options": ["Within 3 months", "In 3–6 months", "In 6–12 months", "Not sure yet"]
+    },
+    "message": { "label": "Tell us about the project", "placeholder": "The site, the house you imagine, how you live, anything that matters to you." },
+    "privacy": { "text": "I agree to the", "link_label": "privacy policy", "link_href": "/privacy-policy" },
+    "submit": "Send enquiry",
+    "not_connected": "Thank you. This form isn't connected yet, so nothing was sent. Please email us for now:"
+  },
+  "questions": {
+    "label": "Questions",
+    "items": [
+      {
+        "question": "Do you work outside Bangalore?",
+        "answer": "Yes. Most of our houses are in and around Bangalore, but we work across India. We visit every site before we draw anything, wherever it is."
+      },
+      {
+        "question": "How many projects do you take on?",
+        "answer": "Around four houses a year, so that both partners can lead every project from the first visit to the last detail."
+      },
+      {
+        "question": "What happens after I get in touch?",
+        "answer": "We reply within five working days to arrange a first conversation, by phone or at the studio. If it's a good fit, we visit the site and send you a proposal."
+      },
+      {
+        "question": "Do you only design new houses?",
+        "answer": "No. We also renovate and extend existing homes, and design interiors on their own."
+      },
+      {
+        "question": "How long does a house take?",
+        "answer": "Usually 18 to 30 months from the first sketch to moving in: about a year of design and approvals, then construction."
+      },
+      {
+        "question": "How are your fees set?",
+        "answer": "As a percentage of the construction cost, agreed before we start. Interiors-only projects have a fixed fee."
+      }
+    ]
+  }
+}

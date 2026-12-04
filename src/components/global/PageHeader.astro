@@ -1,22 +1,55 @@
 ---
 // COMPONENT: PageHeader — the top section of most inner pages.
-// Properties: heading (required), subheading + eyebrow (optional).
+// Properties:
+//   heading (required), subheading + eyebrow (optional)
+//   inkFill (optional) – the title starts as an outline and fills with the accent colour from
+//     the bottom up on page load (combo class is-ink-fill). The page's own script plays the
+//     fill (it's part of the page's load sequence, e.g. contact.astro) and removes
+//     html.is-page-intro when done. Without JavaScript or with reduced motion: filled at once.
 // The heading uses the Page Title token (large, viewport-based size).
 interface Props {
   heading: string;
   subheading?: string;
   eyebrow?: string;
+  inkFill?: boolean;
 }
-const { heading, subheading, eyebrow } = Astro.props;
+const { heading, subheading, eyebrow, inkFill = false } = Astro.props;
 ---
+
+{
+  inkFill && (
+    // Start state before the header renders, so the filled title never flashes. If the page's
+    // script fails, the fallback timer removes the class and the title shows filled.
+    <script is:inline>
+      if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        document.documentElement.classList.add("is-page-intro");
+        window.pageIntroFallback = setTimeout(() => document.documentElement.classList.remove("is-page-intro"), 4000);
+      }
+    </script>
+  )
+}
 
 <header class="section_page-header">
   <div class="padding-global">
     <div class="container-large">
-      <div class="padding-section-large">
+      <div class="page-header_padding">
         <div class="page-header_component">
           {eyebrow && <div class="text-size-caption text-style-allcaps text-color-muted margin-bottom margin-small">{eyebrow}</div>}
-          <h1 class="page-header_heading">{heading}</h1>
+          {
+            inkFill ? (
+              // Outline = the real text (read by screen readers). The filled copy sits inside a
+              // mask over it; the fill rises by sliding the mask up while its text slides down
+              // by the same amount (stays in place). Transform only.
+              <h1 class="page-header_heading is-ink-fill">
+                <span class="page-header_heading-outline text-style-outline">{heading}</span>
+                <span class="page-header_fill-mask" aria-hidden="true">
+                  <span class="page-header_fill">{heading}</span>
+                </span>
+              </h1>
+            ) : (
+              <h1 class="page-header_heading">{heading}</h1>
+            )
+          }
           {subheading && (
             <div class="max-width-text">
               <p class="text-size-large text-color-muted margin-top margin-large">{subheading}</p>
@@ -30,10 +63,50 @@ const { heading, subheading, eyebrow } = Astro.props;
 </header>
 
 <style is:global>
+  /* Title near the navbar, then a gap before the page's first section (its line) */
+  .page-header_padding {
+    padding-top: var(--spacing-xlarge);
+    padding-bottom: var(--spacing-xlarge);
+  }
   .page-header_heading {
     font-size: var(--font-size-page-title);
     line-height: var(--line-height-solid);
     letter-spacing: var(--letter-spacing-tighter);
     margin-left: calc(-1 * var(--glyph-overhang));
+  }
+
+  /* ---- is-ink-fill ---- */
+  .page-header_heading.is-ink-fill {
+    position: relative;
+  }
+  .page-header_heading.is-ink-fill .page-header_heading-outline {
+    display: block;
+    /* Hidden once filled: the outline's stroke would show as a thin rim around the fill */
+    -webkit-text-stroke-color: transparent;
+  }
+  /* The mask reaches a little past the title's box (room for overhangs); the copy's padding
+     puts its text exactly over the outline. Mask and copy are the same height, so their
+     opposite slides (100% / -100%) cancel out exactly. */
+  .page-header_fill-mask {
+    position: absolute;
+    inset: -0.2em -0.1em;
+    overflow: hidden;
+  }
+  .page-header_fill {
+    display: block;
+    padding: 0.2em 0.1em;
+    color: var(--accent-primary);
+  }
+  /* Start state (html.is-page-intro): outline visible (1px, accent: the fill's colour),
+     fill parked below (mask down, its text up by the same amount, so nothing of it is inside
+     the title yet) */
+  .is-page-intro .page-header_heading.is-ink-fill .page-header_heading-outline {
+    -webkit-text-stroke: var(--border-width-hairline) var(--accent-primary);
+  }
+  .is-page-intro .page-header_fill-mask {
+    transform: translateY(100%);
+  }
+  .is-page-intro .page-header_fill {
+    transform: translateY(-100%);
   }
 </style>

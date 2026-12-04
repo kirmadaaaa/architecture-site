@@ -111,6 +111,7 @@ Text that appears on every page lives in `cms/pages/global.json`:
 | `contact` | `email` | The studio's email address, shown in the mobile menu and the footer (next to "Start a project" and under Studio office). Clicking it opens the visitor's mail app. |
 | `contact` | `phone` | Phone number in the footer's Studio office column, shown as written. Clicking it calls the number on phones. |
 | `contact` | `address` | The office address, one `"…"` per line: `["12 Lavelle Road, Ashok Nagar", "Bangalore 560001, India"]` |
+| `contact` | `hours` | Opening hours, one line, shown on the Contact page |
 | `contact` | `socials` | Social media links, in order, same format as navigation links: `{ "label": "Instagram", "href": "https://instagram.com/…" }`. Shown in the mobile menu and the footer's Follow column. They open in a new tab. Currently `#` (placeholders). |
 | `footer` | `cta` | The Contact block at the top of the footer: `label` ("Contact"), `heading`, `text` (the grey line under it) and `button` (`label` + `href`) |
 | `footer` | `studio_heading`, `studio_text` | Footer column 1: its label and the short description of the studio |
@@ -126,7 +127,22 @@ The footer's wordmark is the studio name (`site` › `name`), sized to fill the 
 - To **reorder** links, move the whole `{ … }` line up or down (and keep the commas right).
 - If you misspell a field name, the terminal shows an error naming the missing field.
 
-Other page text (headings, intros) still lives in the page code for now.
+Other page text (headings, intros) still lives in the page code for now, except the Contact page (below).
+
+---
+
+## Contact page text
+
+The Contact page's own text lives in `cms/pages/contact.json` (the address, email, phone and hours come from `global.json` above, so they stay the same as in the footer):
+
+| Section | What it changes |
+|---|---|
+| `header` › `title` | The big title ("Contact") |
+| `get_in_touch` | Section [01]: its `label`, the heading (`heading_lines`, one `"…"` per line: each line slides up on its own when the page loads), the paragraph (`text`) and the labels of the detail rows (`studio_label`, `email_label`, `phone_label`, `hours_label`) |
+| `form` | Section [02]: its `label`, each field's `label` and `placeholder` (the grey example text), the project types (`project_type` › `options`) and start options (`start` › `options`), the privacy line, the button text (`submit`) and the message shown on send (`not_connected`, see below). The project types are an enquiry list, separate from the project Categories collection. |
+| `questions` › `items` | Section [03]: the questions, in order. Each is `{ "question": "…", "answer": "…" }`; add, remove or reorder them freely. |
+
+**The form doesn't send anything yet**: the site has no hosting, so there is no service to receive it. When someone presses "Send enquiry", the browser checks the required fields (name, email, privacy box) and then shows the `not_connected` message with the email address. It gets connected (e.g. Netlify Forms or Formspree) when hosting is chosen.
 
 ---
 

@@ -1,21 +1,638 @@
 ---
 // PAGE: Contact
+// Sections: header ("Contact", ink fill on load) · [01] Get in touch · [02] Start a project
+// (form) · [03] Questions (accordion) · footer Contact block numbered [04].
+// Text: cms/pages/contact.json (via src/lib/contact.ts). Address, email, phone and hours:
+// cms/pages/global.json (shared with the footer).
+// Desktop: each section is label (≈ 5/12) | content (≈ 7/12) with a line above, like the home
+// sections. Tablet and phones: the label row sits above the content.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/global/PageHeader.astro";
+import SectionHeader from "../components/global/SectionHeader.astro";
+import { globalText } from "../lib/global";
+import { contactText } from "../lib/contact";
+
+const { contact } = globalText;
+const { header, get_in_touch: intro, form, questions } = contactText;
+const phoneHref = `tel:${contact.phone.replace(/[^\d+]/g, "")}`;
+
+const details = [
+  { label: intro.studio_label, value: contact.address.join(", ") },
+  { label: intro.email_label, value: contact.email, href: `mailto:${contact.email}` },
+  { label: intro.phone_label, value: contact.phone, href: phoneHref },
+  { label: intro.hours_label, value: contact.hours },
+];
 ---
 
-<BaseLayout title="Contact">
-  <PageHeader heading="Contact" subheading="Contact page intro placeholder." />
+<BaseLayout title="Contact" footerNumber="04">
+  <PageHeader heading={header.title} inkFill />
 
-  <section class="section_contact">
+  {/* [01] Get in touch */}
+  <section class="section_contact-intro">
     <div class="padding-global">
       <div class="container-large">
-        <div class="padding-bottom padding-section">
-          <div class="text-rich-text max-width-text align-center">
-            <p>Contact content placeholder.</p>
+        <div class="padding-bottom padding-section-medium">
+          <div class="contact-intro_component">
+            <div class="contact-intro_content">
+              <SectionHeader label={intro.label} number="01" />
+              {/* One mask per line: each line slides up on its own on page load */}
+              <p class="contact-intro_heading" aria-label={intro.heading_lines.join(" ")}>
+                {
+                  intro.heading_lines.map((line) => (
+                    <span class="contact-intro_heading-mask" aria-hidden="true">
+                      <span class="contact-intro_heading-line">{line}</span>
+                    </span>
+                  ))
+                }
+              </p>
+              <p class="contact-intro_text">{intro.text}</p>
+            </div>
+            <dl class="contact-intro_details">
+              {
+                details.map((detail) => (
+                  <div class="contact-intro_detail">
+                    <dt class="contact-intro_detail-label text-style-eyebrow">{detail.label}</dt>
+                    <dd class="contact-intro_detail-value">
+                      {detail.href ? <a href={detail.href} class="contact-intro_detail-link">{detail.value}</a> : detail.value}
+                    </dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* [02] Start a project: the form. Not connected to a sending service yet (no hosting):
+      on send, the script checks the required fields and shows a message with the email
+      address instead. */}
+  <section class="section_contact-form">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-section-medium">
+          <div class="contact-form_component">
+            <div class="contact-form_label">
+              <SectionHeader label={form.label} number="02" />
+            </div>
+            <form class="contact-form_form" action="#" method="post" data-not-connected>
+              <div class="contact-form_cell">
+                <label class="contact-form_field-label text-style-eyebrow" for="contact-name">{form.name.label}</label>
+                <input class="contact-form_input" id="contact-name" name="name" type="text" autocomplete="name" placeholder={form.name.placeholder} required />
+              </div>
+              <div class="contact-form_cell">
+                <label class="contact-form_field-label text-style-eyebrow" for="contact-email">{form.email.label}</label>
+                <input class="contact-form_input" id="contact-email" name="email" type="email" autocomplete="email" placeholder={form.email.placeholder} required />
+              </div>
+              <div class="contact-form_cell">
+                <label class="contact-form_field-label text-style-eyebrow" for="contact-phone">{form.phone.label}</label>
+                <input class="contact-form_input" id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder={form.phone.placeholder} />
+              </div>
+              <div class="contact-form_cell">
+                <label class="contact-form_field-label text-style-eyebrow" for="contact-site">{form.site.label}</label>
+                <input class="contact-form_input" id="contact-site" name="site" type="text" placeholder={form.site.placeholder} />
+              </div>
+              <div class="contact-form_cell">
+                <label class="contact-form_field-label text-style-eyebrow" for="contact-type">{form.project_type.label}</label>
+                <div class="contact-form_select-wrapper">
+                  <select class="contact-form_input contact-form_select" id="contact-type" name="project_type">
+                    <option value="" selected>{form.project_type.placeholder}</option>
+                    {form.project_type.options.map((option) => <option>{option}</option>)}
+                  </select>
+                  <svg class="contact-form_select-icon" viewBox="0 0 12 8" aria-hidden="true">
+                    <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg>
+                </div>
+              </div>
+              <div class="contact-form_cell">
+                <label class="contact-form_field-label text-style-eyebrow" for="contact-start">{form.start.label}</label>
+                <div class="contact-form_select-wrapper">
+                  <select class="contact-form_input contact-form_select" id="contact-start" name="start">
+                    <option value="" selected>{form.start.placeholder}</option>
+                    {form.start.options.map((option) => <option>{option}</option>)}
+                  </select>
+                  <svg class="contact-form_select-icon" viewBox="0 0 12 8" aria-hidden="true">
+                    <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  </svg>
+                </div>
+              </div>
+              <div class="contact-form_cell is-wide">
+                <label class="contact-form_field-label text-style-eyebrow" for="contact-message">{form.message.label}</label>
+                <textarea class="contact-form_input contact-form_textarea" id="contact-message" name="message" rows="5" placeholder={form.message.placeholder}></textarea>
+              </div>
+              <div class="contact-form_cell is-wide is-checkbox">
+                <input class="contact-form_checkbox" id="contact-privacy" name="privacy" type="checkbox" required />
+                <label class="contact-form_checkbox-label" for="contact-privacy">
+                  {form.privacy.text} <a href={form.privacy.link_href} class="contact-form_privacy-link">{form.privacy.link_label}</a>.
+                </label>
+              </div>
+              <div class="contact-form_cell is-wide is-submit">
+                <button class="button text-style-allcaps contact-form_submit" type="submit">{form.submit}</button>
+                <p class="contact-form_status" role="status" hidden>
+                  {form.not_connected} <a href={`mailto:${contact.email}`} class="contact-form_status-link">{contact.email}</a>
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* [03] Questions: accordion, several can be open at once, all closed at start */}
+  <section class="section_contact-faq">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-section-medium">
+          <div class="contact-faq_component">
+            <div class="contact-faq_label">
+              <SectionHeader label={questions.label} number="03" />
+            </div>
+            <div class="contact-faq_list" role="list">
+              {
+                questions.items.map((item, i) => (
+                  <div class="contact-faq_item" role="listitem">
+                    <h3 class="contact-faq_heading">
+                      <button
+                        class="contact-faq_button"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls={`contact-faq-answer-${i + 1}`}
+                        id={`contact-faq-question-${i + 1}`}
+                      >
+                        <span class="contact-faq_question">{item.question}</span>
+                        <svg class="contact-faq_icon" viewBox="0 0 12 12" aria-hidden="true">
+                          <path d="M6 0v12M0 6h12" fill="none" stroke="currentColor" stroke-width="1.5" />
+                        </svg>
+                      </button>
+                    </h3>
+                    <div
+                      class="contact-faq_panel"
+                      id={`contact-faq-answer-${i + 1}`}
+                      role="region"
+                      aria-labelledby={`contact-faq-question-${i + 1}`}
+                    >
+                      <div class="contact-faq_panel-inner">
+                        <p class="contact-faq_answer">{item.answer}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style is:global>
+  /* ---- Shared by the three sections: label (5) | content (7), line above ---- */
+  .contact-intro_component,
+  .contact-form_component,
+  .contact-faq_component {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .contact-form_label,
+  .contact-faq_label {
+    padding-top: var(--spacing-medium);
+    padding-right: var(--spacing-large);
+  }
+
+  /* ---- [01] Get in touch ---- */
+  .contact-intro_component {
+    padding-top: var(--spacing-xlarge);
+  }
+  .contact-intro_content {
+    padding-right: var(--spacing-large);
+  }
+  .contact-intro_heading {
+    margin-top: var(--spacing-large);
+    font-size: var(--font-size-h4);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  /* Each line is a mask for its text (slides up on load); the clip reaches a little past
+     the box (descenders) without changing the layout */
+  .contact-intro_heading-mask {
+    display: block;
+    clip-path: inset(-0.1em -0.1em -0.25em -0.1em);
+  }
+  .contact-intro_heading-line {
+    display: block;
+  }
+  .contact-intro_text {
+    margin-top: var(--spacing-large);
+    color: var(--text-muted);
+    font-size: var(--font-size-body-large);
+  }
+  /* Details: label | value rows with lines between, aligned with the label row */
+  .contact-intro_details {
+    margin: 0;
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .contact-intro_detail {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+    gap: var(--spacing-medium);
+    align-items: baseline;
+    padding-top: var(--spacing-small);
+    padding-bottom: var(--spacing-small);
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .contact-intro_detail-label {
+    color: var(--text-muted);
+  }
+  .contact-intro_detail-value {
+    margin: 0;
+    font-size: var(--font-size-body-large);
+  }
+  .contact-intro_detail-link {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+  .contact-intro_detail-link:hover,
+  .contact-intro_detail-link:focus-visible {
+    color: var(--accent-primary);
+  }
+
+  /* Page-load start state (html.is-page-intro, see PageHeader): heading lines below their
+     masks, paragraph and detail rows hidden */
+  .is-page-intro .contact-intro_heading-line {
+    transform: translateY(125%);
+  }
+  .is-page-intro .contact-intro_text,
+  .is-page-intro .contact-intro_detail {
+    opacity: 0;
+  }
+
+  /* ---- [02] Start a project: a grid of boxed fields ---- */
+  /* The form draws the top and left lines; every cell its right and bottom line */
+  .contact-form_form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+    border-left: var(--border-width-hairline) solid var(--border-primary);
+  }
+  /* The section line already runs along the form's top on desktop */
+  @media (min-width: 992px) {
+    .contact-form_form {
+      border-top: 0;
+    }
+  }
+  .contact-form_cell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+    padding: var(--spacing-medium) var(--spacing-small);
+    border-right: var(--border-width-hairline) solid var(--border-primary);
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .contact-form_cell.is-wide {
+    grid-column: 1 / -1;
+  }
+  /* Field boxes: light blue on hover and while in use (typing, dropdown open); this is
+     also the keyboard focus signal. Not the checkbox or button rows. */
+  .contact-form_cell:not(.is-checkbox, .is-submit) {
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+  .contact-form_cell:not(.is-checkbox, .is-submit):is(:hover, :focus-within) {
+    background-color: var(--accent-subtle);
+  }
+  /* The browser's dropdown list takes the same light blue */
+  .contact-form_select option {
+    background-color: var(--accent-subtle);
+    color: var(--text-primary);
+  }
+  .contact-form_field-label {
+    color: var(--text-muted);
+  }
+  .contact-form_input {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-none);
+    background: none;
+    font-size: var(--font-size-body-large);
+    line-height: var(--line-height-normal);
+  }
+  .contact-form_input:focus {
+    outline: none; /* the cell shows the focus */
+  }
+  .contact-form_input::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+  }
+  .contact-form_textarea {
+    min-height: calc(var(--spacing-xxlarge) + var(--spacing-xlarge));
+    resize: vertical;
+  }
+  .contact-form_select-wrapper {
+    position: relative;
+  }
+  .contact-form_select {
+    appearance: none;
+    padding-right: var(--spacing-large);
+    cursor: pointer;
+  }
+  .contact-form_select-icon {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: var(--spacing-xsmall);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .contact-form_cell.is-checkbox {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-xsmall);
+  }
+  .contact-form_checkbox {
+    flex: none;
+    width: var(--spacing-medium);
+    height: var(--spacing-medium);
+    margin: 0;
+    accent-color: var(--accent-primary);
+  }
+  .contact-form_checkbox-label {
+    font-size: var(--font-size-body-large);
+  }
+  .contact-form_privacy-link,
+  .contact-form_status-link {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  /* Button flush in the bottom-left corner of the box */
+  .contact-form_cell.is-submit {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-small) var(--spacing-medium);
+    padding: 0;
+  }
+  .contact-form_submit {
+    padding: var(--spacing-small) var(--spacing-medium);
+  }
+  .contact-form_status {
+    padding: var(--spacing-small);
+    font-size: var(--font-size-body);
+  }
+
+  /* ---- [03] Questions ---- */
+  .contact-faq_item {
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .contact-faq_heading {
+    margin: 0;
+    font: inherit;
+  }
+  .contact-faq_button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-medium);
+    width: 100%;
+    padding: var(--spacing-medium) 0;
+    color: var(--text-primary);
+    font-size: var(--font-size-h6);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-snug);
+    letter-spacing: var(--letter-spacing-tight);
+    text-align: left;
+  }
+  .contact-faq_button:focus-visible {
+    outline: var(--border-width-thick) solid var(--accent-primary);
+    outline-offset: var(--spacing-tiny);
+  }
+  /* "+" turns into "×" when open */
+  .contact-faq_icon {
+    flex: none;
+    width: var(--spacing-xsmall);
+    color: var(--accent-primary);
+    transition: transform var(--duration-medium) var(--ease-out-strong);
+  }
+  .contact-faq_button[aria-expanded="true"] .contact-faq_icon {
+    transform: rotate(45deg);
+  }
+  /* Answer panel: height animation (grid rows 0fr ↔ 1fr), the same owner-approved exception
+     as the home Approach accordion. Opening --ease-out-strong, closing --ease-in-standard; a
+     closed panel is visibility: hidden once it has closed. Closed styles only after the
+     script has run (.is-ready), so without JavaScript every answer stays visible. */
+  .contact-faq_panel {
+    display: grid;
+  }
+  .contact-faq_panel-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .contact-faq_answer {
+    max-width: var(--max-width-text);
+    padding-bottom: var(--spacing-medium);
+    color: var(--text-muted);
+    font-size: var(--font-size-body-large);
+  }
+  .contact-faq_component.is-ready .contact-faq_panel {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--duration-medium) var(--ease-in-standard),
+      visibility 0s linear var(--duration-medium);
+  }
+  .contact-faq_component.is-ready .contact-faq_panel.is-open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows var(--duration-medium) var(--ease-out-strong),
+      visibility 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .contact-faq_component.is-ready .contact-faq_panel,
+    .contact-faq_component.is-ready .contact-faq_panel.is-open,
+    .contact-faq_icon {
+      transition: none;
+    }
+  }
+
+  /* ---- Tablet and below: label row above the content ---- */
+  @media (max-width: 991px) {
+    .contact-intro_component,
+    .contact-form_component,
+    .contact-faq_component {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .contact-intro_component {
+      padding-top: var(--spacing-medium);
+    }
+    .contact-intro_content,
+    .contact-form_label,
+    .contact-faq_label {
+      padding-right: 0;
+    }
+    .contact-intro_details {
+      margin-top: var(--spacing-xlarge);
+    }
+    .contact-form_label,
+    .contact-faq_label {
+      padding-bottom: var(--spacing-xlarge);
+    }
+    .contact-faq_list {
+      border-top: var(--border-width-hairline) solid var(--border-primary);
+    }
+  }
+  /* Phones: form fields in one column, full-width "Send enquiry", smaller gap under the
+     section labels, questions one size down (most fit on one line) */
+  @media (max-width: 767px) {
+    .contact-form_form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .contact-form_submit {
+      flex: 1 1 100%;
+    }
+    .contact-form_label,
+    .contact-faq_label {
+      padding-bottom: var(--spacing-large);
+    }
+    .contact-faq_button {
+      font-size: var(--font-size-body-large);
+    }
+  }
+  /* Small phones: detail label above its value */
+  @media (max-width: 479px) {
+    .contact-intro_detail {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--spacing-tiny);
+    }
+  }
+</style>
+
+<script>
+  // ============ Contact page interactions ============
+  // 1. Page load (html.is-page-intro, no reduced motion), one GSAP timeline:
+  //    C1 · Title: blue outline alone for a moment, then the fill rises from the bottom
+  //         (PageHeader is-ink-fill)
+  //    C2 · [01] heading lines slide up out of their masks, one after another
+  //    C3 · Paragraph fades in
+  //    C4 · Detail rows fade in one by one, top to bottom
+  // 2. Scroll (once, no reduced motion): form fields and question rows rise and fade in, one
+  //    after another, as they come into view.
+  // 3. Questions accordion (click). 4. Form: not connected yet (message on send).
+  // Only transform and opacity are animated (plus the accordion's approved height animation).
+  import { gsap, ScrollTrigger, cssEase } from "../lib/gsap";
+
+  // ---- Timing (ms) ----
+  const OUTLINE_HOLD = 600; // the blue outline alone, before the fill starts
+  const FILL_DURATION = 1000; // C1, --ease-standard (gentle ease-out: an even rise)
+  const OUTLINE_FADE = 150; // C1, the outline fades out over the end of the fill
+  // C2–C4 are counted from the start of the fill (C1)
+  const LINES_START = 350; // C2
+  const LINE_DURATION = 600;
+  const LINE_STAGGER = 100;
+  const TEXT_START = 650; // C3
+  const TEXT_DURATION = 400;
+  const DETAILS_START = 750; // C4
+  const DETAIL_DURATION = 400;
+  const DETAIL_STAGGER = 100;
+  const MAX_WAIT = 3000; // font taking longer: skip the intro, show everything
+  // Scroll reveals
+  const REVEAL_DURATION = 400;
+  const REVEAL_STAGGER = 80;
+  const REVEAL_START = "top 90%"; // an item's top reaches 90% of the screen height
+  const s = (ms: number) => ms / 1000;
+
+  declare global {
+    interface Window {
+      pageIntroFallback?: number;
+    }
+  }
+
+  const root = document.documentElement;
+
+  // ---- 1. Page load
+  if (root.classList.contains("is-page-intro")) runIntro();
+
+  async function runIntro() {
+    const mask = document.querySelector<HTMLElement>(".page-header_fill-mask")!;
+    const fill = document.querySelector<HTMLElement>(".page-header_fill")!;
+    const outline = document.querySelector<HTMLElement>(".page-header_heading-outline")!;
+    const lines = document.querySelectorAll<HTMLElement>(".contact-intro_heading-line");
+    const text = document.querySelector<HTMLElement>(".contact-intro_text")!;
+    const details = document.querySelectorAll<HTMLElement>(".contact-intro_detail");
+
+    const finish = () => {
+      gsap.set([mask, fill, outline, ...lines, text, ...details], { clearProps: "all" });
+      root.classList.remove("is-page-intro");
+    };
+    const inTime = await Promise.race([
+      document.fonts.ready.then(() => true),
+      new Promise<boolean>((r) => setTimeout(() => r(false), MAX_WAIT)),
+    ]);
+    clearTimeout(window.pageIntroFallback);
+    if (!inTime) return finish();
+
+    const easeOut = cssEase("--ease-out-strong");
+    const fillEase = cssEase("--ease-standard"); // CSS "ease-out" → GSAP power2.out
+    const tl = gsap.timeline({ onComplete: finish });
+    const at = (ms: number) => s(OUTLINE_HOLD + ms); // timeline position of a time counted from C1
+    tl.addLabel("C1", at(0)).addLabel("C2", at(LINES_START)).addLabel("C3", at(TEXT_START)).addLabel("C4", at(DETAILS_START));
+    // y: 0 = ignore the CSS start transform (html.is-page-intro), use yPercent only
+    // C1 · mask slides up while its text slides down by the same amount: the fill rises in place
+    tl.fromTo(mask, { y: 0, yPercent: 100 }, { yPercent: 0, duration: s(FILL_DURATION), ease: fillEase }, "C1")
+      .fromTo(fill, { y: 0, yPercent: -100 }, { yPercent: 0, duration: s(FILL_DURATION), ease: fillEase }, "C1")
+      // the outline's thin rim around the fill fades out as the fill completes
+      .to(outline, { opacity: 0, duration: s(OUTLINE_FADE), ease: "none" }, at(FILL_DURATION - OUTLINE_FADE))
+      // C2
+      .fromTo(lines, { y: 0, yPercent: 125 }, { yPercent: 0, duration: s(LINE_DURATION), ease: easeOut, stagger: s(LINE_STAGGER) }, "C2")
+      // C3
+      .fromTo(text, { opacity: 0 }, { opacity: 1, duration: s(TEXT_DURATION), ease: easeOut }, "C3")
+      // C4
+      .fromTo(details, { opacity: 0 }, { opacity: 1, duration: s(DETAIL_DURATION), ease: easeOut, stagger: s(DETAIL_STAGGER) }, "C4");
+  }
+
+  // ---- 2. Scroll reveals
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    const easeOut = cssEase("--ease-out-strong");
+    const remPx = parseFloat(getComputedStyle(root).fontSize) || 16;
+    const rise = (parseFloat(getComputedStyle(root).getPropertyValue("--spacing-medium")) || 1.5) * remPx;
+    const items = gsap.utils.toArray<HTMLElement>(".contact-form_cell, .contact-faq_item");
+    gsap.set(items, { y: rise, opacity: 0 });
+    // Items that enter together (e.g. a row of two fields) come in one after another
+    ScrollTrigger.batch(items, {
+      start: `${REVEAL_START.split(" ")[0]}-=${rise} ${REVEAL_START.split(" ")[1]}`, // measured without the start offset
+      once: true,
+      onEnter: (batch) =>
+        gsap.to(batch, { y: 0, opacity: 1, duration: s(REVEAL_DURATION), ease: easeOut, stagger: s(REVEAL_STAGGER) }),
+    });
+    return () => gsap.set(items, { clearProps: "all" });
+  });
+
+  // ---- 3. Questions accordion: each question opens / closes its own answer; several can be
+  // open at once, all start closed. Height animation and closed state are in the CSS.
+  const faq = document.querySelector<HTMLElement>(".contact-faq_component");
+  if (faq) {
+    faq.querySelectorAll<HTMLButtonElement>(".contact-faq_button").forEach((button) => {
+      const panel = document.getElementById(button.getAttribute("aria-controls")!)!;
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") !== "true";
+        button.setAttribute("aria-expanded", String(open));
+        panel.classList.toggle("is-open", open);
+      });
+    });
+    faq.classList.add("is-ready");
+  }
+
+  // ---- 4. Form: not connected to a sending service yet. The browser checks the required
+  // fields first; then nothing is sent and a message with the email address appears.
+  const contactForm = document.querySelector<HTMLFormElement>(".contact-form_form[data-not-connected]");
+  contactForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const status = contactForm.querySelector<HTMLElement>(".contact-form_status");
+    if (status) status.hidden = false;
+  });
+</script>
