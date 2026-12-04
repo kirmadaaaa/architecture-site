@@ -156,7 +156,7 @@ Inverse mode = class `theme-inverse` on a section. Contrast note: `accent-primar
 | display | `--font-size-display` | 9rem | 7rem | 5rem | 3.75rem |
 | hero | `--font-size-hero` | clamp(2.75rem, 11vw - 1.3rem, 10.5rem) | clamp(2.75rem, 11vw + 1.2rem, 10.5rem) | clamp(2.75rem, 11vw - 0.5rem, 10.5rem) | — |
 | page-title | `--font-size-page-title` | clamp(3.5rem, 11.25vw + 1.125rem, 16rem) | — | — | — |
-| footer-wordmark | `--font-size-footer-wordmark` | 0.142 × (100vw − 2 × padding-global) | — | — | 0.13 × (100vw − 2 × padding-global) |
+| footer-wordmark | `--font-size-footer-wordmark` | 0.1238 × the footer's content width (`100cqw`) | — | — | — |
 | h1 | `--font-size-h1` | 5.5rem | 4.25rem | 3.25rem | 2.75rem |
 | h2 | `--font-size-h2` | 4rem | 3.25rem | 2.75rem | 2.25rem |
 | h3 | `--font-size-h3` | 3rem | 2.5rem | 2.125rem | 1.875rem |
@@ -186,7 +186,7 @@ Notes on the changes:
 - **hero** and **page-title** were pure `vw` values per breakpoint. They are now fluid `clamp()` values, so they grow with user font settings. **page-title** is one value with no breakpoint overrides; **hero** has its own Tablet and Mobile landscape overrides (see below).
   - **page-title** is fitted to hit the original sizes at 375 / 480 / 768 / 992 / 1440px.
   - **hero** was changed by the owner for the home hero grid (Hartwell / & / Kessler): `clamp(2.75rem, 11vw - 1.3rem, 10.5rem)`, i.e. 44px (min) up to ~590px, ~5.5rem (88px) just above the tablet breakpoint (992px), ~138px at 1440px, 168px (max) from ~1720px up. Tablet (768–991px) is 2.5rem larger (`11vw + 1.2rem`: ~104px at 768px, ~128px at 991px); phones (≤ 767px) use `11vw - 0.5rem`: ~76px at 767px, 44px (min) below ~473px. The size steps at 991 → 992 and 768 → 767.
-- **footer-wordmark** is sized to fill the content width (viewport minus page padding on both sides). The template's `calc(14.2vw - 0.72rem)` was exactly this formula with the gutter baked in; it now reads `--padding-global` directly, so it stays correct if the gutter changes.
+- **footer-wordmark** is sized so "Hartwell & Kessler" fills the footer's content width. It uses container units (`100cqw` = the width of the nearest element with `container-type: inline-size`, the footer's `.footer_padding`), so the scrollbar and the `--container-large` cap are already accounted for (`100vw` includes the scrollbar and overflowed by ~15px on Windows). The name is split into letter boxes for its reveal (no kerning) and is then 8.053em wide in Bricolage medium with `--letter-spacing-tighter` (measured), so the ratio is just under 1 ÷ 8.053 ≈ 0.1242: 0.1238 (fills ~99.7%, ~1px spare on phones), the same at every breakpoint. **If the studio name, the wordmark's weight or its letter spacing changes, re-measure and update the ratio.**
 
 ### Optical
 | Variable | CSS | Value |
@@ -392,8 +392,8 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
   --font-size-display: 9rem;
   --font-size-hero: clamp(2.75rem, 11vw - 1.3rem, 10.5rem);
   --font-size-page-title: clamp(3.5rem, 11.25vw + 1.125rem, 16rem);
-  --footer-wordmark-ratio: 0.142;
-  --font-size-footer-wordmark: calc(var(--footer-wordmark-ratio) * (100vw - 2 * var(--padding-global)));
+  --footer-wordmark-ratio: 0.1238; /* just under 1 ÷ the name's width in em (8.053, measured, no kerning) */
+  --font-size-footer-wordmark: calc(var(--footer-wordmark-ratio) * 100cqw);
   --font-size-h1: 5.5rem;
   --font-size-h2: 4rem;
   --font-size-h3: 3rem;
@@ -471,7 +471,6 @@ Runtime values changed by scroll/JS animations. Don't use them for styling decis
     --font-size-h3: 1.875rem;
     --font-size-h4: 1.5rem;
     --font-size-h5: 1.375rem;
-    --footer-wordmark-ratio: 0.13;
     --spacing-xxlarge: 3.5rem;
     --padding-global: 1.25rem;
     --padding-section-large: 6rem;

@@ -1,0 +1,75 @@
+---
+// COMPONENT: TextSwap — a link/button label that swaps on hover.
+// Place it inside a link or button (e.g. "Start a project" in .button.is-icon).
+// Hover / keyboard focus on that link: the text moves up out of view letter by letter
+// (left to right) while an identical copy slides up from below into its place, letter by
+// letter (same order). Mouse out: both slide back the same way.
+// CSS only: each letter has its index (--i) and waits --i × the stagger before moving.
+// Screen readers read the plain text once; the letters are hidden from them.
+//
+// Properties:
+//   text – the label, e.g. "Start a project"
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+const letters = [...text];
+---
+
+<span class="text-swap_component">
+  <span class="text-swap_sr-text">{text}</span>
+  {
+    ["", " is-copy"].map((variant) => (
+      <span class={`text-swap_line${variant}`} aria-hidden="true">
+        {letters.map((letter, i) =>
+          letter === " " ? " " : <span class="text-swap_letter" style={`--i: ${i}`}>{letter}</span>,
+        )}
+      </span>
+    ))
+  }
+</span>
+
+<style is:global>
+  /* The component is one line high and clips the copy waiting below it */
+  .text-swap_component {
+    --text-swap-stagger: 20ms; /* delay between letters (component-specific, no token) */
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+  .text-swap_line {
+    display: block;
+    white-space: pre;
+  }
+  /* The copy sits exactly one line below the original */
+  .text-swap_line.is-copy {
+    position: absolute;
+    top: 100%;
+    left: 0;
+  }
+  .text-swap_letter {
+    display: inline-block;
+    transition: transform var(--duration-medium) var(--ease-out-strong);
+    transition-delay: calc(var(--i) * var(--text-swap-stagger));
+  }
+  /* Hover / focus on the link or button around it: every letter moves up one line
+     (originals out of view, copies into place) */
+  :is(a, button):is(:hover, :focus-visible) .text-swap_letter {
+    transform: translateY(-100%);
+  }
+  /* Read by screen readers, invisible on screen */
+  .text-swap_sr-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(a, button):is(:hover, :focus-visible) .text-swap_letter {
+      transform: none;
+    }
+  }
+</style>

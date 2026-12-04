@@ -106,13 +106,21 @@ Text that appears on every page lives in `cms/pages/global.json`:
 | `site` | `name` | Studio name: footer wordmark, copyright line, browser tab titles, and the logo link's screen-reader label |
 | `site` | `logo_text` | The text shown as the logo in the navbar (placeholder until the real logo exists) |
 | `site` | `description` | Default description for search engines (pages without their own) |
-| `navigation` | `links` | Navbar links, in order. The same list feeds the mobile menu (numbered 01, 02… automatically) and the footer's first column. Each link is `{ "label": "Work", "href": "/projects" }`. Add `"accent": true` to the link that gets the highlighted call-to-action style (blue text + arrow; currently Contact). |
+| `navigation` | `links` | Navbar links, in order. The same list feeds the mobile menu (numbered 01, 02… automatically) and the footer's Pages column. Each link is `{ "label": "Work", "href": "/projects" }`. Add `"accent": true` to the link that gets the highlighted call-to-action style (blue text + arrow; currently Contact). |
 | `contact` | `email_label` | The small label above the email address ("Email"; shown in capitals automatically) |
-| `contact` | `email` | The studio's email address, shown in the mobile menu (and later the footer). Clicking it opens the visitor's mail app. |
-| `contact` | `socials` | Social media links, in order, same format as navigation links: `{ "label": "Instagram", "href": "https://instagram.com/…" }`. Labels are shown in capitals automatically. They open in a new tab. Currently `#` (placeholders). |
-| `footer` | `pages_heading` | Heading above the footer's first column |
-| `footer` | `utility_heading` | Heading above the footer's second column |
-| `footer` | `utility_links` | Links in the footer's second column, same format as navigation links |
+| `contact` | `email` | The studio's email address, shown in the mobile menu and the footer (next to "Start a project" and under Studio office). Clicking it opens the visitor's mail app. |
+| `contact` | `phone` | Phone number in the footer's Studio office column, shown as written. Clicking it calls the number on phones. |
+| `contact` | `address` | The office address, one `"…"` per line: `["12 Lavelle Road, Ashok Nagar", "Bangalore 560001, India"]` |
+| `contact` | `socials` | Social media links, in order, same format as navigation links: `{ "label": "Instagram", "href": "https://instagram.com/…" }`. Shown in the mobile menu and the footer's Follow column. They open in a new tab. Currently `#` (placeholders). |
+| `footer` | `cta` | The Contact block at the top of the footer: `label` ("Contact"), `heading`, `text` (the grey line under it) and `button` (`label` + `href`) |
+| `footer` | `studio_heading`, `studio_text` | Footer column 1: its label and the short description of the studio |
+| `footer` | `pages_heading`, `home_link` | Footer column 2: its label and the first link ("Home"); the other links are the navigation links |
+| `footer` | `office_heading` | Footer column 3's label (the address, phone and email come from `contact`) |
+| `footer` | `follow_heading` | Footer column 4's label (the links come from `contact` › `socials`) |
+| `footer` | `back_to_top` | Text of the "Back to top" link |
+| `footer` | `legal_links` | The small links at the bottom right (Privacy Policy, Licenses…), same format as navigation links |
+
+The footer's wordmark is the studio name (`site` › `name`), sized to fill the page width. If you change the name, ask Claude to re-measure the wordmark size (design-tokens.md › footer-wordmark).
 
 - To **rename a link**, change its `label`. Only change `href` if the page's URL changes too.
 - To **reorder** links, move the whole `{ … }` line up or down (and keep the commas right).

@@ -1,55 +1,273 @@
 ---
-// COMPONENT: Footer — used on every page via BaseLayout.
-// Dark section: the theme-inverse class flips every Theme color token inside it.
-import { globalText } from "../../lib/global"; // text from cms/pages/global.json
+// COMPONENT: Footer — on every page via BaseLayout (like a Webflow Component in the page shell).
+// Dark section: theme-inverse flips every Theme color token inside it.
+// All text comes from cms/pages/global.json (footer + contact).
+//
+// Properties:
+//   number – optional section number for the Contact label, e.g. "06" → "[06]" on the right.
+//            Only the home page passes one (its sections are numbered); other pages show none.
+//
+// Structure, top to bottom:
+//   1. CTA: "Contact" label | heading, line, "Start a project" button + email
+//   2. Grid: Studio | Pages | Studio office | Follow (desktop 4 columns, tablet 2 × 2, mobile 1)
+//   3. "Back to top" (smooth scroll; instant with reduced motion)
+//   4. Wordmark on a line, full content width
+//   5. Bottom bar: © | legal links
+import SectionHeader from "./SectionHeader.astro";
+import IconArrow from "./IconArrow.astro";
+import TextSwap from "./TextSwap.astro";
+import { globalText } from "../../lib/global";
+
+interface Props {
+  number?: string;
+}
+const { number } = Astro.props;
+
+const { site, navigation, contact, footer } = globalText;
 const year = new Date().getFullYear();
+const pageLinks = [footer.home_link, ...navigation.links];
+const phoneHref = `tel:${contact.phone.replace(/[^\d+]/g, "")}`;
 ---
 
 <footer class="footer_component theme-inverse">
   <div class="padding-global">
     <div class="container-large">
-      <div class="padding-section-medium">
-        <div class="footer_top-wrapper">
-          <div class="footer_link-list">
-            <div class="text-size-caption text-style-allcaps text-color-muted">{globalText.footer.pages_heading}</div>
-            {globalText.navigation.links.map((link) => <a href={link.href} class="footer_link">{link.label}</a>)}
+      <div class="footer_padding">
+        {/* 1. CTA */}
+        <div class="footer_cta">
+          <div class="footer_cta-label">
+            <SectionHeader label={footer.cta.label} number={number} />
           </div>
-          <div class="footer_link-list">
-            <div class="text-size-caption text-style-allcaps text-color-muted">{globalText.footer.utility_heading}</div>
-            {globalText.footer.utility_links.map((link) => <a href={link.href} class="footer_link">{link.label}</a>)}
+          <div class="footer_cta-content">
+            <p class="footer_cta-heading heading-style-section">{footer.cta.heading}</p>
+            <p class="footer_cta-text">{footer.cta.text}</p>
+            <div class="footer_cta-actions">
+              <a href={footer.cta.button.href} class="button is-icon">
+                <TextSwap text={footer.cta.button.label} />
+                <IconArrow class="button-icon icon-1x1-small" />
+              </a>
+              <a href={`mailto:${contact.email}`} class="footer_cta-email">{contact.email}</a>
+            </div>
           </div>
         </div>
 
-        <a href="/" class="footer_wordmark" aria-label="Home">{globalText.site.name}</a>
+        {/* 2. Grid */}
+        <div class="footer_grid">
+          <div class="footer_column">
+            <h2 class="footer_column-label text-style-eyebrow">{footer.studio_heading}</h2>
+            <div class="footer_column-content">
+              <p>{footer.studio_text}</p>
+            </div>
+          </div>
+          <nav class="footer_column" aria-label={footer.pages_heading}>
+            <h2 class="footer_column-label text-style-eyebrow">{footer.pages_heading}</h2>
+            <ul class="footer_column-content footer_link-list" role="list">
+              {pageLinks.map((link) => <li><a href={link.href} class="footer_link">{link.label}</a></li>)}
+            </ul>
+          </nav>
+          <div class="footer_column">
+            <h2 class="footer_column-label text-style-eyebrow">{footer.office_heading}</h2>
+            <div class="footer_column-content footer_link-list">
+              <address class="footer_address">
+                {contact.address.map((line) => <span>{line}</span>)}
+              </address>
+              <a href={phoneHref} class="footer_link">{contact.phone}</a>
+              <a href={`mailto:${contact.email}`} class="footer_link">{contact.email}</a>
+            </div>
+          </div>
+          <div class="footer_column">
+            <h2 class="footer_column-label text-style-eyebrow">{footer.follow_heading}</h2>
+            <ul class="footer_column-content footer_link-list" role="list">
+              {
+                contact.socials.map((link) => (
+                  <li>
+                    <a href={link.href} class="footer_link" target="_blank" rel="noopener">
+                      {link.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
 
-        <div class="footer_bottom-wrapper">
-          <div class="text-size-small text-color-muted">© {year} {globalText.site.name}</div>
+        {/* 3. Back to top */}
+        <div class="footer_back-to-top-wrapper">
+          <a href="#top" class="footer_back-to-top text-link text-style-eyebrow">
+            <span>{footer.back_to_top}</span>
+            <IconArrow class="footer_back-to-top-icon icon-1x1-small" />
+          </a>
+        </div>
+
+        {/* 4. Wordmark */}
+        {/* One box per letter (a mask + a letter) for the reveal; the "&" is marked for the
+            hand-off. Screen readers get the name from aria-label. The line is its own element
+            so it can draw across. */}
+        <a href="/" class="footer_wordmark" aria-label={`${site.name}, home`}>
+          <span class="footer_wordmark-text" aria-hidden="true">
+            {
+              [...site.name].map((letter) =>
+                letter === " " ? (
+                  " "
+                ) : (
+                  <span class={`footer_wordmark-letter-mask${letter === "&" ? " is-ampersand" : ""}`}>
+                    <span class="footer_wordmark-letter">{letter}</span>
+                  </span>
+                ),
+              )
+            }
+          </span>
+          <span class="footer_wordmark-line" aria-hidden="true"></span>
+        </a>
+
+        {/* 5. Bottom bar */}
+        <div class="footer_bottom">
+          <p class="footer_copyright text-style-eyebrow">© {year} {site.name}</p>
+          <ul class="footer_legal-list" role="list">
+            {
+              footer.legal_links.map((link) => (
+                <li>
+                  <a href={link.href} class="footer_legal-link text-style-eyebrow">
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
         </div>
       </div>
     </div>
   </div>
+  {/* Invisible marker just above the footer's bottom edge: the wordmark animation starts
+      when it comes into view (= the page is scrolled to the very end) */}
+  <div class="footer_end-marker" aria-hidden="true"></div>
 </footer>
 
 <style is:global>
-  .footer_top-wrapper {
+  /* position: relative = the area the end marker is placed in */
+  .footer_component {
+    position: relative;
+  }
+  /* 1px marker, 2px above the bottom edge (so rounding at the very end of the page can't
+     keep it out of view) */
+  .footer_end-marker {
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+    left: 0;
+    height: 1px;
+    pointer-events: none;
+  }
+  /* container-type: the wordmark's size (100cqw in --font-size-footer-wordmark) = this box's
+     content width */
+  .footer_padding {
+    container-type: inline-size;
+    padding-top: var(--spacing-xxlarge);
+    padding-bottom: var(--spacing-large);
+  }
+
+  /* ---- 1. CTA: label | content, same 5 : 7 split as the home Journal section ---- */
+  .footer_cta {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .footer_cta-label {
+    padding-right: var(--spacing-large);
+  }
+  /* 12em = about two lines on desktop, like the template (component-specific value) */
+  .footer_cta-heading {
+    max-width: 12em;
+  }
+  .footer_cta-text {
+    margin-top: var(--spacing-large);
+    color: var(--text-muted);
+    font-size: var(--font-size-body-large);
+  }
+  /* Button and email side by side; the email wraps under the button when there is no room */
+  .footer_cta-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--spacing-xlarge);
+    align-items: center;
+    gap: var(--spacing-medium) var(--spacing-large);
+    margin-top: var(--spacing-large);
+  }
+  .footer_cta-email {
+    color: var(--text-primary);
+    font-size: var(--font-size-h6);
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  /* ---- 2. Grid: solid lines above and below, thin vertical lines between columns ---- */
+  .footer_grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: var(--padding-section-large);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .footer_column + .footer_column {
+    border-left: var(--border-width-hairline) solid var(--border-primary);
+  }
+  /* The dashed lines of the four labels meet into one line across the grid */
+  .footer_column-label {
+    padding: var(--spacing-small) var(--spacing-medium);
+    border-bottom: var(--border-width-hairline) dashed var(--border-primary);
+    color: var(--text-muted);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-normal);
+  }
+  .footer_column-content {
+    padding: var(--spacing-medium) var(--spacing-medium) var(--spacing-large);
+    font-size: var(--font-size-body-large);
+  }
+  .footer_link-list,
+  .footer_legal-list {
+    margin: 0;
+    list-style: none;
+  }
+  .footer_legal-list {
+    padding: 0;
   }
   .footer_link-list {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: var(--spacing-xxsmall);
+  }
+  .footer_address {
+    display: flex;
+    flex-direction: column;
+    font-style: normal;
   }
   .footer_link {
     color: var(--text-primary);
+    transition: color var(--duration-fast) var(--ease-standard);
   }
-  .footer_link:hover {
+  .footer_link:hover,
+  .footer_link:focus-visible,
+  .footer_cta-email:hover,
+  .footer_cta-email:focus-visible {
     color: var(--accent-primary);
   }
+
+  /* ---- 3. Back to top ---- */
+  .footer_back-to-top-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--spacing-large);
+  }
+  /* The right arrow turned to point up */
+  .footer_back-to-top-icon {
+    flex: none;
+    transform: rotate(-90deg);
+  }
+
+  /* ---- 4. Wordmark: fills the content width (see --font-size-footer-wordmark), on a line ---- */
   .footer_wordmark {
+    position: relative;
     display: block;
     margin-top: var(--spacing-xxlarge);
+    padding-bottom: var(--border-width-hairline); /* room for the line */
     color: var(--text-primary);
     font-size: var(--font-size-footer-wordmark);
     font-weight: var(--font-weight-medium);
@@ -57,9 +275,263 @@ const year = new Date().getFullYear();
     letter-spacing: var(--letter-spacing-tighter);
     white-space: nowrap;
   }
-  .footer_bottom-wrapper {
-    margin-top: var(--spacing-large);
-    padding-top: var(--spacing-medium);
-    border-top: var(--border-width-hairline) solid var(--border-primary);
+  /* Letter boxes don't kern (the ratio in --footer-wordmark-ratio is measured this way) */
+  .footer_wordmark-text {
+    display: block;
+    font-kerning: none;
+  }
+  .footer_wordmark-letter-mask,
+  .footer_wordmark-letter {
+    display: inline-block;
+  }
+  .footer_wordmark-line {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: var(--border-width-hairline);
+    background-color: var(--text-primary);
+    transform-origin: left center;
+  }
+
+  /* Start state of the reveal (class added by the script; never with reduced motion).
+     Each mask clips its letter at its bottom edge (just above the line), with room above for
+     the "&"'s bounce; the letters wait below it, the line is not drawn yet, and "Back to top"
+     is hidden until the "&" hand-off. */
+  .footer_component.is-wordmark-intro .footer_wordmark-letter-mask {
+    clip-path: inset(-0.5em -0.2em 0 -0.2em);
+  }
+  .footer_component.is-wordmark-intro .footer_wordmark-letter {
+    transform: translateY(100%);
+  }
+  .footer_component.is-wordmark-intro .footer_wordmark-line {
+    transform: scaleX(0);
+  }
+  .footer_component.is-wordmark-intro .footer_back-to-top {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  /* ---- 5. Bottom bar: © left, legal links right ---- */
+  .footer_bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--spacing-small) var(--spacing-large);
+    margin-top: var(--spacing-medium);
+  }
+  .footer_copyright,
+  .footer_legal-link {
+    color: var(--text-muted);
+  }
+  .footer_legal-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-small) var(--spacing-medium);
+  }
+  .footer_legal-link {
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+  .footer_legal-link:hover,
+  .footer_legal-link:focus-visible {
+    color: var(--accent-primary);
+  }
+
+  /* ---- Tablet: CTA stacks (label row above); grid 2 × 2 ---- */
+  @media (max-width: 991px) {
+    .footer_cta {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .footer_cta-label {
+      padding-right: 0;
+      padding-bottom: var(--spacing-large);
+    }
+    .footer_grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* Column 3 starts row 2: no line on its left, a solid line above row 2 */
+    .footer_column:nth-child(3) {
+      border-left: 0;
+    }
+    .footer_column:nth-child(n + 3) {
+      border-top: var(--border-width-hairline) solid var(--border-primary);
+    }
+  }
+
+  /* ---- Mobile landscape and below: one column, no indent; bottom bar stacks ---- */
+  @media (max-width: 767px) {
+    .footer_grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .footer_column + .footer_column {
+      border-left: 0;
+      border-top: var(--border-width-hairline) solid var(--border-primary);
+    }
+    .footer_column-label {
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .footer_column-content {
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .footer_bottom {
+      flex-direction: column;
+    }
+    .footer_legal-list {
+      flex-direction: column;
+      gap: var(--spacing-tiny);
+    }
   }
 </style>
+
+<script>
+  // ============ Footer interactions ============
+  // 1. "Back to top": smooth scroll to the top; instant with reduced motion.
+  //    Without JavaScript the #top link still jumps there.
+  // 2. Wordmark reveal + "&" hand-off, once, when the end marker (just above the footer's
+  //    bottom edge) comes into view, i.e. the page is scrolled to the very end. No reduced motion.
+  //    W1 · Line draws from the left (fast, then slowing down)
+  //    W2 · Letters slide up from behind the line, left to right; starts at 80% of the line
+  //    W3 · Pause
+  //    W4 · "&" hand-off (mirror of the home hero intro): a new "&" rises from below into its
+  //         place with a small bounce, pushing the old one up; the old "&" shrinks while it
+  //         travels up to "Back to top" and fades away as it arrives
+  //    W5 · "Back to top" fades in, in place, as the old "&" fades out
+  //    Only transform and opacity are animated.
+  import { gsap, cssEase } from "../../lib/gsap";
+
+  // ---- Timing (ms) ----
+  const LINE_DURATION = 500; // W1, --ease-out-strong
+  const LETTERS_AT_LINE = 0.8; // W2 starts at this share of the line
+  const LETTER_DURATION = 600; // W2 (same as the hero's tablet/mobile letters)
+  const LETTER_STAGGER = 50;
+  const PAUSE_BEFORE_HANDOFF = 300; // W3
+  // W4, same values as the home hero's "&" hand-off
+  const SMALL_AMP_DURATION = 500; // the move up
+  const SMALL_AMP_SCALE = 0.4;
+  const SMALL_AMP_FADE_DURATION = 200;
+  const SMALL_AMP_FADE_OVERLAP = 100; // the fade starts this long before the move ends
+  const BIG_AMP_DELAY = 100; // after the old "&" starts moving
+  const BIG_AMP_DURATION = 400;
+  const BIG_AMP_OVERSHOOT = 1.4; // back.out bounce
+  // W5 starts when the old "&" has faded to this opacity
+  const BUTTON_AT_AMP_OPACITY = 0.5;
+  const BUTTON_DURATION = 300;
+  const s = (ms: number) => ms / 1000; // GSAP counts in seconds
+
+  document.querySelectorAll<HTMLAnchorElement>(".footer_back-to-top").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      history.replaceState(null, "", location.pathname + location.search);
+    });
+  });
+
+  const footer = document.querySelector<HTMLElement>(".footer_component");
+  if (footer && matchMedia("(prefers-reduced-motion: no-preference)").matches) setUpWordmark(footer);
+
+  function setUpWordmark(footer: HTMLElement) {
+    footer.classList.add("is-wordmark-intro"); // start state (see the CSS)
+    // The browser reports when the marker enters the screen, wherever the footer is at that
+    // moment, so content above it changing the page height (pinned sections, lazy images)
+    // can't make it start early or late.
+    const marker = footer.querySelector<HTMLElement>(".footer_end-marker")!;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      document.fonts.ready.then(() => playWordmark(footer));
+    });
+    observer.observe(marker);
+  }
+
+  function playWordmark(footer: HTMLElement) {
+    const text = footer.querySelector<HTMLElement>(".footer_wordmark-text")!;
+    const line = footer.querySelector<HTMLElement>(".footer_wordmark-line")!;
+    const letters = footer.querySelectorAll<HTMLElement>(".footer_wordmark-letter");
+    const smallAmp = footer.querySelector<HTMLElement>(".footer_wordmark-letter-mask.is-ampersand")!;
+    const backToTop = footer.querySelector<HTMLElement>(".footer_back-to-top")!;
+    const easeOut = cssEase("--ease-out-strong");
+    const easeIn = cssEase("--ease-in-standard", "power2.in");
+
+    // New "&": a copy of the "&" placed exactly over it (taken out of the flow, so nothing
+    // moves). Removed at the end, when the original is back in the same place.
+    const bigAmp = smallAmp.cloneNode(true) as HTMLElement;
+    text.style.position = "relative";
+    Object.assign(bigAmp.style, { position: "absolute", left: `${smallAmp.offsetLeft}px`, top: `${smallAmp.offsetTop}px` });
+    text.append(bigAmp);
+    const bigAmpLetter = bigAmp.querySelector<HTMLElement>(".footer_wordmark-letter")!;
+
+    // ---- Timeline positions (ms)
+    const lettersStart = LETTERS_AT_LINE * LINE_DURATION;
+    const lettersEnd = lettersStart + (letters.length - 1) * LETTER_STAGGER + LETTER_DURATION;
+    const handoffStart = lettersEnd + PAUSE_BEFORE_HANDOFF;
+    const fadeStart = handoffStart + SMALL_AMP_DURATION - SMALL_AMP_FADE_OVERLAP;
+    // W5 start: the moment in the fade when the old "&"'s opacity reaches BUTTON_AT_AMP_OPACITY
+    // (fade progress 1 − opacity), found by bisection on the fade's ease
+    const fadeEase = gsap.parseEase(easeIn);
+    let lo = 0;
+    let hi = 1;
+    for (let i = 0; i < 30; i++) {
+      const mid = (lo + hi) / 2;
+      if (fadeEase(mid) < 1 - BUTTON_AT_AMP_OPACITY) lo = mid;
+      else hi = mid;
+    }
+    const buttonStart = fadeStart + lo * SMALL_AMP_FADE_DURATION;
+
+    // Final state: clear everything, then drop the start-state class (same frame)
+    const finish = () => {
+      gsap.set([...letters, line, smallAmp, backToTop], { clearProps: "all" });
+      bigAmp.remove();
+      text.style.position = "";
+      footer.classList.remove("is-wordmark-intro");
+    };
+
+    const below = { y: 0, yPercent: 100 }; // y: 0 = ignore the CSS start transform, use yPercent only
+    const tl = gsap.timeline({ onComplete: finish });
+    tl.addLabel("W1", 0)
+      .addLabel("W2", s(lettersStart))
+      .addLabel("W4", s(handoffStart))
+      .addLabel("W5", s(buttonStart));
+
+    // W1 · Line
+    tl.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: s(LINE_DURATION), ease: easeOut }, "W1");
+
+    // W2 · Letters, left to right
+    tl.fromTo(letters, below, { yPercent: 0, duration: s(LETTER_DURATION), ease: easeOut, stagger: s(LETTER_STAGGER) }, "W2");
+
+    // W4 · Old "&" (its mask, so it stays whole): shrinks while it moves up to just below
+    // "Back to top"'s centre, fading as it arrives. Measured when W4 starts.
+    const smallRect = () => smallAmp.getBoundingClientRect();
+    tl.to(
+      smallAmp,
+      {
+        x: () => {
+          const a = smallRect();
+          const b = backToTop.getBoundingClientRect();
+          return b.left + b.width / 2 - (a.left + a.width / 2);
+        },
+        y: () => {
+          const a = smallRect();
+          return backToTop.getBoundingClientRect().bottom + (a.height * SMALL_AMP_SCALE) / 2 - (a.top + a.height / 2);
+        },
+        scale: SMALL_AMP_SCALE,
+        duration: s(SMALL_AMP_DURATION),
+        ease: easeIn,
+      },
+      "W4",
+    )
+      .to(smallAmp, { opacity: 0, duration: s(SMALL_AMP_FADE_DURATION), ease: easeIn }, s(fadeStart))
+      // New "&" rises from below into the original's place with a small bounce
+      .fromTo(
+        bigAmpLetter,
+        below,
+        { yPercent: 0, duration: s(BIG_AMP_DURATION), ease: `back.out(${BIG_AMP_OVERSHOOT})` },
+        `W4+=${s(BIG_AMP_DELAY)}`,
+      );
+
+    // W5 · "Back to top", in place
+    tl.fromTo(backToTop, { autoAlpha: 0 }, { autoAlpha: 1, duration: s(BUTTON_DURATION), ease: easeOut }, "W5");
+  }
+</script>

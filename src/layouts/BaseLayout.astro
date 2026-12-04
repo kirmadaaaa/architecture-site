@@ -12,9 +12,10 @@ import { globalText } from "../lib/global";
 interface Props {
   title: string; // Page title (SEO title)
   description?: string; // Meta description
+  footerNumber?: string; // Footer Contact label number, e.g. "06" (home only)
 }
 
-const { title, description = globalText.site.description } = Astro.props;
+const { title, description = globalText.site.description, footerNumber } = Astro.props;
 const fullTitle = title === globalText.site.name ? title : `${title} | ${globalText.site.name}`;
 ---
 
@@ -28,12 +29,12 @@ const fullTitle = title === globalText.site.name ? title : `${title} | ${globalT
     <meta name="description" content={description} />
   </head>
   <body>
-    <div class="page-wrapper">
+    <div class="page-wrapper" id="top">
       <Navbar />
       <main class="main-wrapper">
         <slot />
       </main>
-      <Footer />
+      <Footer number={footerNumber} />
     </div>
   </body>
 </html>

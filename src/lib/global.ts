@@ -24,12 +24,25 @@ const schema = z.object({
   contact: z.object({
     email_label: z.string(), // label above the address (shown in capitals by CSS)
     email: z.string(), // shown as written, linked with mailto:
+    phone: z.string(), // shown as written, linked with tel: (spaces removed)
+    address: z.array(z.string()), // one entry per line
     socials: z.array(link), // open in a new tab
   }),
   footer: z.object({
+    cta: z.object({
+      label: z.string(), // small label above / beside the heading ("Contact")
+      heading: z.string(),
+      text: z.string(),
+      button: link,
+    }),
+    studio_heading: z.string(),
+    studio_text: z.string(),
     pages_heading: z.string(),
-    utility_heading: z.string(),
-    utility_links: z.array(link),
+    home_link: link, // first link of the Pages column, before the navigation links
+    office_heading: z.string(),
+    follow_heading: z.string(),
+    back_to_top: z.string(),
+    legal_links: z.array(link), // bottom bar, right (desktop)
   }),
 });
 

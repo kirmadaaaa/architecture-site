@@ -50,7 +50,8 @@ Template pages, Variables, combo classes).
 - Interactions/animations only when the owner asks for them (so far: navbar and button/link
   hovers incl. the 10px arrow slide, mobile menu, sticky navbar that hides on scroll down and shows on
   scroll up, Studio statement scroll reveal, Studio ticker, home hero page-load intro, home hero image
-  strip reveal on scroll on tablet/mobile). Use the motion tokens
+  strip reveal on scroll on tablet/mobile, "Start a project" letter text swap on hover (`TextSwap`), footer
+  wordmark reveal + "&" hand-off to "Back to top"). Use the motion tokens
   (in GSAP: `cssEase("--ease-out-strong")` from `src/lib/gsap.ts`). Movement and
   reveals animate only `transform` and `opacity`; hover/focus colour changes may transition
   colour (`--duration-fast` + `--ease-standard`). Exception approved by the owner: the home

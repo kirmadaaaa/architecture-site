@@ -16,6 +16,11 @@
   "contact": {
     "email_label": "Email",
     "email": "studio@hartwellkessler.com",
+    "phone": "+91 80 4000 0000",
+    "address": [
+      "12 Lavelle Road, Ashok Nagar",
+      "Bangalore 560001, India"
+    ],
     "socials": [
       { "label": "Instagram", "href": "#" },
       { "label": "LinkedIn", "href": "#" },
@@ -23,14 +28,24 @@
     ]
   },
   "footer": {
+    "cta": {
+      "label": "Contact",
+      "heading": "Have a site, a house or just an idea? Let’s talk.",
+      "text": "We take on a small number of new projects each year, in Bangalore and beyond.",
+      "button": { "label": "Start a project", "href": "/contact" }
+    },
+    "studio_heading": "Studio",
+    "studio_text": "An architecture and interiors studio in Bangalore, designing calm, lasting homes.",
     "pages_heading": "Pages",
-    "utility_heading": "Template",
-    "utility_links": [
-      { "label": "Style Guide", "href": "/style-guide" },
-      { "label": "Instructions", "href": "/instructions" },
-      { "label": "Changelog", "href": "/changelog" },
+    "home_link": { "label": "Home", "href": "/" },
+    "office_heading": "Studio office",
+    "follow_heading": "Follow",
+    "back_to_top": "Back to top",
+    "legal_links": [
+      { "label": "Privacy Policy", "href": "/privacy-policy" },
       { "label": "Licenses", "href": "/licenses" },
-      { "label": "Privacy Policy", "href": "/privacy-policy" }
+      { "label": "Style Guide", "href": "/style-guide" },
+      { "label": "Changelog", "href": "/changelog" }
     ]
   }
 }

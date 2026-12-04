@@ -3,6 +3,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import IconArrow from "../components/global/IconArrow.astro";
 import SectionHeader from "../components/global/SectionHeader.astro";
+import TextSwap from "../components/global/TextSwap.astro";
 import { Image } from "astro:assets";
 // Static images: src/assets/images/ (list + alt texts: src/assets/images/images.md)
 import heroImage from "../assets/images/two-storey-house-pine-forest-cedar-cantilever-glass.jpg";
@@ -125,7 +126,7 @@ const approachStages = [
 const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."Kessler"] };
 ---
 
-<BaseLayout title={globalText.site.name}>
+<BaseLayout title={globalText.site.name} footerNumber="06">
   {/* Hero intro start state. Runs before the hero is parsed, so the hidden elements never
       flash. Every width, without reduced motion only (desktop and tablet/mobile hide different
       things, see the CSS). If the intro script fails, the fallback timer removes the class
@@ -194,7 +195,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
               <div class="home-hero_button-cell">
                 <div class="home-hero_button-wrapper">
                   <a href="/contact" class="button is-icon">
-                    <span>Start a project</span>
+                    <TextSwap text="Start a project" />
                     <IconArrow class="button-icon icon-1x1-small" />
                   </a>
                 </div>
