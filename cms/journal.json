@@ -15,8 +15,8 @@
     "name": "The Stone That Was Already There",
     "slug": "the-stone-that-was-already-there",
     "cover_image": {
-      "src": "@cms/journal/the-stone-that-was-already-there/cover.svg",
-      "alt": "The Stone That Was Already There"
+      "src": "@cms/journal/the-stone-that-was-already-there/cover.jpg",
+      "alt": "A two-storey house with deep timber roof overhangs, floor-to-ceiling glass doors opening onto a lawn, and a stone-clad wall beside a path of stepping stones."
     },
     "category": "Materials",
     "date": "2026-09-02T09:00:00Z",
@@ -27,8 +27,8 @@
     "name": "Every House Is Built Twice",
     "slug": "every-house-is-built-twice",
     "cover_image": {
-      "src": "@cms/journal/every-house-is-built-twice/cover.svg",
-      "alt": "Every House Is Built Twice"
+      "src": "@cms/journal/every-house-is-built-twice/cover.jpg",
+      "alt": "Three architects lean over a white table to study a detailed plaster model of a domed building, lit by a black desk lamp, with plans pinned to the wall behind them."
     },
     "category": "Process",
     "date": "2026-07-21T09:00:00Z",
