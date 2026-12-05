@@ -18,12 +18,6 @@ export async function getCategories(): Promise<Category[]> {
   return items.sort((a, b) => listed.indexOf(a.id) - listed.indexOf(b.id));
 }
 
-/** Category slug → name, for showing a project's category on cards */
-export async function getCategoryNames(): Promise<Map<string, string>> {
-  const categories = await getCategories();
-  return new Map(categories.map((c) => [c.id, c.data.name]));
-}
-
 /** Projects sorted by `order` ascending (1 first). Optional filter. */
 export async function getProjects(filter?: (p: Project) => boolean): Promise<Project[]> {
   const items = await getCollection("projects", filter);
@@ -33,11 +27,6 @@ export async function getProjects(filter?: (p: Project) => boolean): Promise<Pro
 /** Projects with featured: true (shown on the home page) */
 export async function getFeaturedProjects(): Promise<Project[]> {
   return getProjects((p) => p.data.featured);
-}
-
-/** Projects in one category (Reference field filter) */
-export async function getProjectsInCategory(categoryId: string): Promise<Project[]> {
-  return getProjects((p) => p.data.category?.id === categoryId);
 }
 
 /** Journal entries sorted by `date` descending (newest first). Optional limit. */

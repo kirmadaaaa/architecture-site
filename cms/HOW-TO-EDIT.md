@@ -131,6 +131,12 @@ Other page text (headings, intros) still lives in the page code for now, except 
 
 ---
 
+## Work page text
+
+The Work page's own text lives in `cms/pages/work.json`: `header` › `title` ("Work") and `intro` (section [01]: `label`, the heading in `heading_lines`, one `"…"` per line, and the paragraph `text`). The projects come from the Projects collection, in `order`; the **first** one is shown full width with its **hero** image, the rest in two columns with their cover images. The category pages (`/categories/<slug>`) show the same list filtered to one category; the first project of that category gets the full-width hero spot.
+
+---
+
 ## Contact page text
 
 The Contact page's own text lives in `cms/pages/contact.json` (the address, email, phone and hours come from `global.json` above, so they stay the same as in the footer):

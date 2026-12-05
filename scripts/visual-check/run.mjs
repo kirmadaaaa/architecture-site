@@ -11,14 +11,15 @@
 //   npm run check:visual -- --list                show page and component names
 //
 // Needs the dev server running (npm run dev). Screenshots and report.json go to
-// screenshots/visual-check/ (ignored by git). Exit code 1 if any check fails.
+// screenshots/visual-check/ (ignored by git; emptied at the start of every run, so it holds
+// only the latest run). Exit code 1 if any check fails.
 // Dev-only: nothing here is imported by the site, and it uses no npm packages.
 import { parseArgs } from "node:util";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { launchBrowser } from "./lib/browser.mjs";
-import { pageList, pageName, checkPage } from "./targets/pages.mjs";
+import { pageList, checkPage } from "./targets/pages.mjs";
 import { checkNavbar } from "./targets/navbar.mjs";
 import { checkMobileMenu } from "./targets/mobile-menu.mjs";
 
@@ -116,8 +117,9 @@ const ctx = {
     writeFileSync(file, await capture());
   },
 };
-// Clear old screenshots only for what this run covers
-const clear = (sub) => rmSync(join(outRoot, sub), { recursive: true, force: true });
+// Each run starts with an empty output folder, so it only ever holds the latest run's
+// screenshots and report (it used to keep older runs and grew to over 1 GB).
+rmSync(outRoot, { recursive: true, force: true });
 
 console.log(`Visual check: ${pages.length} page(s), ${components.length} component(s), ${combos.length} width × scale combinations: ${combos.map((c) => `${c.width}@${c.scale}x`).join(" ")}`);
 const started = Date.now();
@@ -132,8 +134,7 @@ process.on("SIGINT", async () => {
 
 // One target at a time. If the browser crashes or hangs (usually out of memory at large
 // width × scale), record a failure naming the setting, restart the browser, carry on.
-async function runTarget(target, folder, run) {
-  clear(folder);
+async function runTarget(target, run) {
   process.stdout.write(`  ${target} … `);
   ctx.current = null;
   try {
@@ -150,10 +151,10 @@ async function runTarget(target, folder, run) {
 
 try {
   for (const path of pages) {
-    await runTarget(`page ${path}`, `pages/${pageName(path)}`, () => checkPage(ctx, path, combos));
+    await runTarget(`page ${path}`, () => checkPage(ctx, path, combos));
   }
   for (const name of components) {
-    await runTarget(name, name, () => COMPONENTS[name](ctx, combos));
+    await runTarget(name, () => COMPONENTS[name](ctx, combos));
   }
 } finally {
   await ctx.browser.close();

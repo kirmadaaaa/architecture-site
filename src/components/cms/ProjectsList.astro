@@ -1,0 +1,131 @@
+---
+// COMPONENT: ProjectsList — the Projects Collection List on the Work page and the category
+// pages. The first visible project spans the full width (featured card); the rest sit in two
+// columns (phones: one). Uses CollectionList for the wrapper / list.
+// Properties:
+//   projects  – the items, sorted
+//   current   – category page: that category's slug. Every project is still in the page (each
+//               item knows its category: data-category), but only this category's are shown,
+//               like Conditional Visibility on Collection Items. The category page's script
+//               switches category in place (no reload) and then dispatches
+//               "projects-list:change" so this component re-arranges the cards.
+//   emptyText – shown when no project is visible
+// Scroll interaction (every size, no reduced motion): in each visible card after the first,
+// the image starts tilted and straightens with the scroll, reaching straight when the card is
+// fully in view. It pivots on its outer top corner (left column: top-left, right column:
+// top-right), passes over its caption (which stays still), and whatever swings past the
+// container's side edges is cropped. Transform (rotation) only.
+import CollectionList from "./CollectionList.astro";
+import ProjectCard from "./ProjectCard.astro";
+import type { Project } from "../../lib/cms";
+
+interface Props {
+  projects: Project[];
+  current?: string;
+  emptyText?: string;
+}
+const { projects, current, emptyText = "No projects yet." } = Astro.props;
+const inCategory = (project: Project) => !current || project.data.category?.id === current;
+const firstVisible = projects.findIndex(inCategory);
+---
+
+<div class="projects-list_component">
+  <CollectionList name="projects-list" count={projects.length} columns={2} emptyText={emptyText}>
+    {
+      projects.map((project, i) => (
+        <div
+          class:list={["projects-list_item", { "is-featured": i === firstVisible }]}
+          data-category={project.data.category?.id}
+          hidden={!inCategory(project) || undefined}
+        >
+          <ProjectCard project={project} featured={i === firstVisible} />
+        </div>
+      ))
+    }
+  </CollectionList>
+  {/* Empty state for a category with no projects (CollectionList's own one covers an empty
+      collection) */}
+  {projects.length > 0 && <div class="collection-empty projects-list_empty" hidden={firstVisible !== -1 || undefined}>{emptyText}</div>}
+</div>
+
+<style is:global>
+  /* Rows far apart (component-specific: 10rem = --spacing-xxlarge + --spacing-xlarge), columns
+     --spacing-large apart */
+  /* overflow-x: tilted images are cropped at the container's left and right edges (not
+     top/bottom) */
+  .projects-list_list.collection-list {
+    gap: calc(var(--spacing-xxlarge) + var(--spacing-xlarge)) var(--spacing-large);
+    overflow-x: clip;
+  }
+  .projects-list_item.is-featured {
+    grid-column: 1 / -1;
+  }
+  .projects-list_item[hidden] {
+    display: none;
+  }
+  /* Phones: one column, rows closer */
+  @media (max-width: 767px) {
+    .projects-list_list.collection-list {
+      row-gap: var(--spacing-xxlarge);
+    }
+  }
+</style>
+
+<script>
+  // ============ Projects list: tilt-in on scroll + category changes ============
+  // Tilt: in each visible card after the first, the image starts tilted and straightens as the
+  // card scrolls in, 1:1 with the scroll: from the moment the card's top enters the screen
+  // until the card is fully in view. Left column: pivots on its top-left corner, clockwise
+  // (swings down to the right); right column: on its top-right corner, anticlockwise. On phones
+  // (one column) they alternate the same way. Only the image moves; the caption stays still.
+  // Category change ("projects-list:change", sent by the category page after it has shown /
+  // hidden the items): the first visible card becomes the featured one, the empty state shows
+  // if nothing is visible, and the tilt is rebuilt for the cards now visible.
+  import { gsap, ScrollTrigger } from "../../lib/gsap";
+
+  const TILT_DEG = 14; // starting tilt (owner: 14°)
+
+  const list = document.querySelector<HTMLElement>(".projects-list_component");
+  if (list) {
+    const items = [...list.querySelectorAll<HTMLElement>(".projects-list_item")];
+    const empty = list.querySelector<HTMLElement>(".projects-list_empty");
+    let tilt: gsap.Context | null = null;
+
+    const buildTilt = () => {
+      tilt?.revert(); // removes the old tweens, triggers and inline transforms
+      if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+      tilt = gsap.context(() => {
+        items
+          .filter((item) => !item.hidden && !item.classList.contains("is-featured"))
+          .forEach((item, i) => {
+            const image = item.querySelector<HTMLElement>(".projects-card_image-wrapper");
+            if (!image) return;
+            const left = i % 2 === 0;
+            gsap.set(image, { transformOrigin: left ? "left top" : "right top" });
+            gsap.fromTo(
+              image,
+              { rotation: left ? TILT_DEG : -TILT_DEG },
+              { rotation: 0, ease: "none", scrollTrigger: { trigger: item, start: "top bottom", end: "bottom bottom", scrub: true } },
+            );
+          });
+      });
+    };
+
+    // After the category page has shown / hidden items: re-pick the featured card, empty state
+    document.addEventListener("projects-list:change", () => {
+      const visible = items.filter((item) => !item.hidden);
+      items.forEach((item) => {
+        const featured = item === visible[0];
+        item.classList.toggle("is-featured", featured);
+        item.querySelector(".projects-card_component")?.classList.toggle("is-featured", featured);
+      });
+      if (empty) empty.hidden = visible.length > 0;
+      buildTilt();
+      ScrollTrigger.refresh(); // the page height changed
+    });
+
+    buildTilt();
+    // Rebuild if reduced motion is switched on/off while the page is open
+    matchMedia("(prefers-reduced-motion: no-preference)").addEventListener("change", buildTilt);
+  }
+</script>

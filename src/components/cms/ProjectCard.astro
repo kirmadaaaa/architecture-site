@@ -1,45 +1,105 @@
 ---
-// COMPONENT: ProjectCard — one Collection Item in a Projects Collection List.
-// Fields used: name, slug, cover_image, category (reference → name), location, year.
+// COMPONENT: ProjectCard — one Collection Item in a Projects Collection List (Work page,
+// category pages). The whole card is the link.
+// Fields used: name, slug, cover_image, hero_image, location, year.
+// Properties:
+//   project  – the Projects item
+//   featured – start as the full-width card (combo class is-featured)
+// Featured (is-featured): shows the hero image in a wide crop (21:9) on desktop and tablet,
+// 4:3 on phones like the other cards. The card holds both images and is-featured picks one,
+// so a category page can make any card the featured one when it switches category (the
+// hidden image isn't downloaded until it's shown: lazy loading).
+// Caption: a line under the image, the name on the left, "LOCATION  YEAR" on the right
+// (phones: under the name).
 import CmsImage from "./CmsImage.astro";
 import type { Project } from "../../lib/cms";
 
 interface Props {
   project: Project;
-  categoryName?: string; // pass the referenced category's name
+  featured?: boolean;
 }
-const { project, categoryName } = Astro.props;
-const { name, slug, cover_image, location, year } = project.data;
-const meta = [location, year].filter(Boolean).join(", ");
+const { project, featured = false } = Astro.props;
+const { name, slug, hero_image, cover_image, location, year } = project.data;
 ---
 
-<a href={`/projects/${slug}`} class="projects_card">
-  <div class="projects_card-image-wrapper">
-    <CmsImage image={cover_image} sizes="(min-width: 768px) 50vw, 100vw" />
+<a href={`/projects/${slug}`} class:list={["projects-card_component", { "is-featured": featured }]}>
+  <div class="projects-card_image-wrapper">
+    <div class="projects-card_image is-cover">
+      <CmsImage image={cover_image ?? hero_image} sizes="(min-width: 1680px) 800px, (min-width: 768px) 50vw, 100vw" />
+    </div>
+    <div class="projects-card_image is-hero">
+      <CmsImage image={hero_image ?? cover_image} sizes="(min-width: 1680px) 1600px, 100vw" />
+    </div>
   </div>
-  <div class="projects_card-content">
-    <h3 class="heading-style-h5">{name}</h3>
-    {categoryName && <div class="text-size-small text-color-muted">{categoryName}</div>}
+  <div class="projects-card_caption">
+    <h3 class="projects-card_name">{name}</h3>
+    {
+      (location || year) && (
+        <p class="projects-card_meta text-style-eyebrow">
+          {location && <span>{location}</span>}
+          {year && <span>{year}</span>}
+        </p>
+      )
+    }
   </div>
-  {meta && <div class="text-size-small text-color-muted">{meta}</div>}
 </a>
 
 <style is:global>
-  .projects_card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xxsmall);
+  .projects-card_component {
+    display: block;
     color: var(--text-primary);
   }
-  .projects_card-image-wrapper {
+  /* Positioned + z-index: when the image tilts (ProjectsList) it passes over the caption */
+  .projects-card_image-wrapper {
+    position: relative;
+    z-index: 1;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    margin-bottom: var(--spacing-xxsmall);
   }
-  .projects_card-content {
+  .projects-card_image {
+    height: 100%;
+  }
+  /* Cover by default; hero when featured */
+  .projects-card_image.is-hero,
+  .projects-card_component.is-featured .projects-card_image.is-cover {
+    display: none;
+  }
+  .projects-card_component.is-featured .projects-card_image.is-hero {
+    display: block;
+  }
+  .projects-card_component.is-featured .projects-card_image-wrapper {
+    aspect-ratio: 21 / 9;
+  }
+  /* Caption: line under the image, name | location + year */
+  .projects-card_caption {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: var(--spacing-small);
+    gap: var(--spacing-medium);
+    margin-top: var(--spacing-small);
+    padding-top: var(--spacing-small);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .projects-card_name {
+    font-size: var(--font-size-h5);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  .projects-card_meta {
+    display: flex;
+    flex: none;
+    gap: var(--spacing-medium);
+    color: var(--text-muted);
+  }
+  /* Phones: every image 4:3; location + year under the name */
+  @media (max-width: 767px) {
+    .projects-card_component.is-featured .projects-card_image-wrapper {
+      aspect-ratio: 4 / 3;
+    }
+    .projects-card_caption {
+      flex-direction: column;
+      gap: var(--spacing-tiny);
+    }
   }
 </style>

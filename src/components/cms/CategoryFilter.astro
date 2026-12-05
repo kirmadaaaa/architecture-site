@@ -1,6 +1,11 @@
 ---
 // COMPONENT: CategoryFilter — "All" + one link per category (Collection List: Categories).
 // Used on /projects (current = "All") and on each category page (current = that category).
+// Joined boxes with hairline borders; the current one is filled dark (w--current, like Webflow).
+// The boxes overlap their borders by one hairline, so they read as one strip and still wrap
+// cleanly on narrow screens.
+// "All" links to the Work page. On the Work page the category buttons link to the category
+// pages; on a category page the category page's script switches them in place (no reload).
 import { getCategories } from "../../lib/cms";
 
 interface Props {
@@ -10,31 +15,45 @@ const { current } = Astro.props;
 const categories = await getCategories();
 ---
 
-<div class="category-filter_component margin-bottom margin-large">
-  <a href="/projects" class:list={["category-filter_link", { "w--current": !current }]}>All</a>
+<nav class="category-filter_component" aria-label="Filter projects by category">
+  <a href="/projects" class:list={["category-filter_link text-style-eyebrow", { "w--current": !current }]} aria-current={!current ? "page" : undefined}>All</a>
   {
     categories.map((c) => (
-      <a href={`/categories/${c.id}`} class:list={["category-filter_link", { "w--current": c.id === current }]}>
+      <a
+        href={`/categories/${c.id}`}
+        data-category={c.id}
+        class:list={["category-filter_link text-style-eyebrow", { "w--current": c.id === current }]}
+        aria-current={c.id === current ? "page" : undefined}
+      >
         {c.data.name}
       </a>
     ))
   }
-</div>
+</nav>
 
 <style is:global>
   .category-filter_component {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--spacing-xxsmall) var(--spacing-medium);
+    padding: 0 0 var(--border-width-hairline) var(--border-width-hairline); /* room for the overlap */
   }
   .category-filter_link {
-    color: var(--text-muted);
-  }
-  .category-filter_link:hover,
-  .category-filter_link.w--current {
+    margin: 0 0 calc(-1 * var(--border-width-hairline)) calc(-1 * var(--border-width-hairline));
+    padding: var(--spacing-xsmall) var(--spacing-medium);
+    border: var(--border-width-hairline) solid var(--border-primary);
     color: var(--text-primary);
+    line-height: var(--line-height-normal);
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+  .category-filter_link:hover {
+    background-color: var(--background-hover);
   }
   .category-filter_link.w--current {
-    text-decoration: underline;
+    position: relative; /* its dark border sits above the neighbours' */
+    border-color: var(--text-primary);
+    background-color: var(--text-primary);
+    color: var(--background-primary);
   }
 </style>

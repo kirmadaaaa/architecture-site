@@ -1,33 +1,34 @@
 ---
-// PAGE: Work (URL /projects) — all projects (sorted by order) + category filter links
+// PAGE: Work (URL /projects) — all projects (sorted by order).
+// Sections: header ("Work", ink fill on load) · [01] All projects (ProjectsIntro: heading,
+// paragraph, category filter; plays the rest of the page load) · projects grid
+// (ProjectsList: first project full width, then two columns, tilt-in on scroll) · footer
+// Contact block numbered [02].
+// The category pages (/categories/[slug]) use the same header height, [01] section and grid,
+// so the filter bar stays in the same place when you switch between them.
+// Text: cms/pages/work.json (via src/lib/work.ts). Projects: the Projects collection.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/global/PageHeader.astro";
-import CollectionList from "../../components/cms/CollectionList.astro";
-import ProjectCard from "../../components/cms/ProjectCard.astro";
-import CategoryFilter from "../../components/cms/CategoryFilter.astro";
-import { getProjects, getCategoryNames } from "../../lib/cms";
+import ProjectsIntro from "../../components/cms/ProjectsIntro.astro";
+import ProjectsList from "../../components/cms/ProjectsList.astro";
+import { getProjects } from "../../lib/cms";
+import { workText } from "../../lib/work";
 
 const projects = await getProjects();
-const categoryNames = await getCategoryNames();
+const { header, intro } = workText;
 ---
 
-<BaseLayout title="Work">
-  <PageHeader heading="Work" subheading="Work page intro placeholder." />
+<BaseLayout title="Work" footerNumber="02">
+  <PageHeader heading={header.title} inkFill />
 
-  <section class="section_work">
+  <ProjectsIntro label={intro.label} />
+
+  {/* Projects grid */}
+  <section class="section_projects-list">
     <div class="padding-global">
       <div class="container-large">
-        <div class="padding-bottom padding-section">
-          <CategoryFilter />
-          <CollectionList name="work" count={projects.length} columns={2}>
-            {
-              projects.map((project) => (
-                <div class="work_item">
-                  <ProjectCard project={project} categoryName={categoryNames.get(project.data.category?.id ?? "")} />
-                </div>
-              ))
-            }
-          </CollectionList>
+        <div class="padding-bottom padding-section-large">
+          <ProjectsList projects={projects} />
         </div>
       </div>
     </div>

@@ -525,12 +525,11 @@ const details = [
   // 3. Questions accordion (click). 4. Form: not connected yet (message on send).
   // Only transform and opacity are animated (plus the accordion's approved height animation).
   import { gsap, ScrollTrigger, cssEase } from "../lib/gsap";
+  import { runPageIntro } from "../lib/page-intro";
 
   // ---- Timing (ms) ----
-  const OUTLINE_HOLD = 600; // the blue outline alone, before the fill starts
-  const FILL_DURATION = 1000; // C1, --ease-standard (gentle ease-out: an even rise)
-  const OUTLINE_FADE = 150; // C1, the outline fades out over the end of the fill
-  // C2–C4 are counted from the start of the fill (C1)
+  // C1 (title outline + fill) timing is shared by all inner pages: src/lib/page-intro.ts.
+  // C2–C4 are counted from the start of the fill (C1).
   const LINES_START = 350; // C2
   const LINE_DURATION = 600;
   const LINE_STAGGER = 100;
@@ -539,61 +538,29 @@ const details = [
   const DETAILS_START = 750; // C4
   const DETAIL_DURATION = 400;
   const DETAIL_STAGGER = 100;
-  const MAX_WAIT = 3000; // font taking longer: skip the intro, show everything
   // Scroll reveals
   const REVEAL_DURATION = 400;
   const REVEAL_STAGGER = 80;
   const REVEAL_START = "top 90%"; // an item's top reaches 90% of the screen height
   const s = (ms: number) => ms / 1000;
 
-  declare global {
-    interface Window {
-      pageIntroFallback?: number;
-    }
-  }
-
   const root = document.documentElement;
 
-  // ---- 1. Page load
-  if (root.classList.contains("is-page-intro")) runIntro();
-
-  async function runIntro() {
-    const mask = document.querySelector<HTMLElement>(".page-header_fill-mask")!;
-    const fill = document.querySelector<HTMLElement>(".page-header_fill")!;
-    const outline = document.querySelector<HTMLElement>(".page-header_heading-outline")!;
+  // ---- 1. Page load: C1 from the shared page intro, then this page's own steps
+  runPageIntro((tl, at) => {
+    const easeOut = cssEase("--ease-out-strong");
     const lines = document.querySelectorAll<HTMLElement>(".contact-intro_heading-line");
     const text = document.querySelector<HTMLElement>(".contact-intro_text")!;
     const details = document.querySelectorAll<HTMLElement>(".contact-intro_detail");
-
-    const finish = () => {
-      gsap.set([mask, fill, outline, ...lines, text, ...details], { clearProps: "all" });
-      root.classList.remove("is-page-intro");
-    };
-    const inTime = await Promise.race([
-      document.fonts.ready.then(() => true),
-      new Promise<boolean>((r) => setTimeout(() => r(false), MAX_WAIT)),
-    ]);
-    clearTimeout(window.pageIntroFallback);
-    if (!inTime) return finish();
-
-    const easeOut = cssEase("--ease-out-strong");
-    const fillEase = cssEase("--ease-standard"); // CSS "ease-out" → GSAP power2.out
-    const tl = gsap.timeline({ onComplete: finish });
-    const at = (ms: number) => s(OUTLINE_HOLD + ms); // timeline position of a time counted from C1
-    tl.addLabel("C1", at(0)).addLabel("C2", at(LINES_START)).addLabel("C3", at(TEXT_START)).addLabel("C4", at(DETAILS_START));
     // y: 0 = ignore the CSS start transform (html.is-page-intro), use yPercent only
-    // C1 · mask slides up while its text slides down by the same amount: the fill rises in place
-    tl.fromTo(mask, { y: 0, yPercent: 100 }, { yPercent: 0, duration: s(FILL_DURATION), ease: fillEase }, "C1")
-      .fromTo(fill, { y: 0, yPercent: -100 }, { yPercent: 0, duration: s(FILL_DURATION), ease: fillEase }, "C1")
-      // the outline's thin rim around the fill fades out as the fill completes
-      .to(outline, { opacity: 0, duration: s(OUTLINE_FADE), ease: "none" }, at(FILL_DURATION - OUTLINE_FADE))
-      // C2
-      .fromTo(lines, { y: 0, yPercent: 125 }, { yPercent: 0, duration: s(LINE_DURATION), ease: easeOut, stagger: s(LINE_STAGGER) }, "C2")
+    // C2
+    tl.fromTo(lines, { y: 0, yPercent: 125 }, { yPercent: 0, duration: s(LINE_DURATION), ease: easeOut, stagger: s(LINE_STAGGER) }, at(LINES_START))
       // C3
-      .fromTo(text, { opacity: 0 }, { opacity: 1, duration: s(TEXT_DURATION), ease: easeOut }, "C3")
+      .fromTo(text, { opacity: 0 }, { opacity: 1, duration: s(TEXT_DURATION), ease: easeOut }, at(TEXT_START))
       // C4
-      .fromTo(details, { opacity: 0 }, { opacity: 1, duration: s(DETAIL_DURATION), ease: easeOut, stagger: s(DETAIL_STAGGER) }, "C4");
-  }
+      .fromTo(details, { opacity: 0 }, { opacity: 1, duration: s(DETAIL_DURATION), ease: easeOut, stagger: s(DETAIL_STAGGER) }, at(DETAILS_START));
+    return [...lines, text, ...details];
+  });
 
   // ---- 2. Scroll reveals
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {

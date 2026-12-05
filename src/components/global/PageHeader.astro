@@ -6,14 +6,17 @@
 //     the bottom up on page load (combo class is-ink-fill). The page's own script plays the
 //     fill (it's part of the page's load sequence, e.g. contact.astro) and removes
 //     html.is-page-intro when done. Without JavaScript or with reduced motion: filled at once.
+//   small (optional) – title at 90% of the Page Title size (combo class is-small), e.g. the
+//     category pages.
 // The heading uses the Page Title token (large, viewport-based size).
 interface Props {
   heading: string;
   subheading?: string;
   eyebrow?: string;
   inkFill?: boolean;
+  small?: boolean;
 }
-const { heading, subheading, eyebrow, inkFill = false } = Astro.props;
+const { heading, subheading, eyebrow, inkFill = false, small = false } = Astro.props;
 ---
 
 {
@@ -40,14 +43,14 @@ const { heading, subheading, eyebrow, inkFill = false } = Astro.props;
               // Outline = the real text (read by screen readers). The filled copy sits inside a
               // mask over it; the fill rises by sliding the mask up while its text slides down
               // by the same amount (stays in place). Transform only.
-              <h1 class="page-header_heading is-ink-fill">
+              <h1 class:list={["page-header_heading is-ink-fill", { "is-small": small }]}>
                 <span class="page-header_heading-outline text-style-outline">{heading}</span>
                 <span class="page-header_fill-mask" aria-hidden="true">
                   <span class="page-header_fill">{heading}</span>
                 </span>
               </h1>
             ) : (
-              <h1 class="page-header_heading">{heading}</h1>
+              <h1 class:list={["page-header_heading", { "is-small": small }]}>{heading}</h1>
             )
           }
           {subheading && (
@@ -75,6 +78,11 @@ const { heading, subheading, eyebrow, inkFill = false } = Astro.props;
     margin-left: calc(-1 * var(--glyph-overhang));
   }
 
+  /* ---- is-small: 90% of the Page Title size ---- */
+  .page-header_heading.is-small {
+    font-size: calc(var(--font-size-page-title) * 0.9);
+  }
+
   /* ---- is-ink-fill ---- */
   .page-header_heading.is-ink-fill {
     position: relative;
@@ -100,9 +108,12 @@ const { heading, subheading, eyebrow, inkFill = false } = Astro.props;
   /* Start state (html.is-page-intro): outline visible (1px, accent: the fill's colour),
      fill parked below (mask down, its text up by the same amount, so nothing of it is inside
      the title yet) */
-  .is-page-intro .page-header_heading.is-ink-fill .page-header_heading-outline {
+  .is-page-intro .page-header_heading.is-ink-fill .page-header_heading-outline,
+  .page-header_heading.is-ink-fill.is-filling .page-header_heading-outline {
     -webkit-text-stroke: var(--border-width-hairline) var(--accent-primary);
   }
+  /* is-filling: the same outline, while the fill replays without a page load (e.g. switching
+     category in place; replayTitleFill() in src/lib/page-intro.ts sets the fill's start) */
   .is-page-intro .page-header_fill-mask {
     transform: translateY(100%);
   }

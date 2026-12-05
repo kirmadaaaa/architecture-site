@@ -1,12 +1,19 @@
 ---
-// CMS TEMPLATE PAGE: Categories — one page per category in cms/categories.json,
-// listing the projects whose Category reference points to it.
+// CMS TEMPLATE PAGE: Categories — one page per category in cms/categories.json
+// (/categories/renovation, /interiors, /residential).
+// Every one of these pages is the same page: it holds ALL projects and shows only those of
+// its category (ProjectsList current: like Conditional Visibility on Collection Items).
+// Clicking another category button switches in place, without loading a page: the cards
+// change instantly, the title replays its outline → fill, the label, the dark button, the
+// browser tab title and the address bar update (so links, bookmarks and Back still work).
+// Nothing else moves. "All" is a normal link to the Work page.
+// Layout like the Work page: header with the category name at 90% size (PageHeader small),
+// the shared [01] section (label = the category's name), the grid, footer [02].
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/global/PageHeader.astro";
-import CollectionList from "../../components/cms/CollectionList.astro";
-import ProjectCard from "../../components/cms/ProjectCard.astro";
-import CategoryFilter from "../../components/cms/CategoryFilter.astro";
-import { getCategories, getProjectsInCategory } from "../../lib/cms";
+import ProjectsIntro from "../../components/cms/ProjectsIntro.astro";
+import ProjectsList from "../../components/cms/ProjectsList.astro";
+import { getCategories, getProjects } from "../../lib/cms";
 
 export async function getStaticPaths() {
   const categories = await getCategories();
@@ -14,29 +21,74 @@ export async function getStaticPaths() {
 }
 
 const { category } = Astro.props;
-// Collection List: Projects, filter "Category equals Current Category", sorted by order
-const projects = await getProjectsInCategory(category.id);
+// All projects, sorted by order; ProjectsList shows this category's ("Category equals Current
+// Category") and hides the rest until the visitor switches category
+const projects = await getProjects();
 ---
 
-<BaseLayout title={category.data.name}>
-  <PageHeader eyebrow="Category" heading={category.data.name} />
+<BaseLayout title={category.data.name} footerNumber="02">
+  <PageHeader heading={category.data.name} inkFill small />
 
-  <section class="section_category">
+  <ProjectsIntro label={category.data.name} current={category.id} />
+
+  {/* Projects grid */}
+  <section class="section_projects-list">
     <div class="padding-global">
       <div class="container-large">
-        <div class="padding-bottom padding-section">
-          <CategoryFilter current={category.id} />
-          <CollectionList name="category" count={projects.length} columns={2} emptyText="No projects in this category yet.">
-            {
-              projects.map((project) => (
-                <div class="category_item">
-                  <ProjectCard project={project} categoryName={category.data.name} />
-                </div>
-              ))
-            }
-          </CollectionList>
+        <div class="padding-bottom padding-section-large">
+          <ProjectsList projects={projects} current={category.id} emptyText="No projects in this category yet." />
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  // ============ Category page: switch category in place ============
+  // A click on another category button (not "All", not Ctrl/Cmd/Shift/middle click) doesn't
+  // load a page: the items of the chosen category are shown and the rest hidden (instant),
+  // ProjectsList re-arranges the grid ("projects-list:change"), the title replays its outline →
+  // fill (shared: src/lib/page-intro.ts), and the label, current button, tab title and address
+  // bar update. Back / Forward switch the same way.
+  import { replayTitleFill } from "../../lib/page-intro";
+
+  const intro = document.querySelector<HTMLElement>(".projects-intro_component");
+  const buttons = [...document.querySelectorAll<HTMLAnchorElement>(".projects-intro_filter .category-filter_link[data-category]")];
+  const label = intro?.querySelector<HTMLElement>(".section-header_label");
+  const items = [...document.querySelectorAll<HTMLElement>(".projects-list_item")];
+  const titleSuffix = document.title.includes(" | ") ? document.title.slice(document.title.indexOf(" | ")) : "";
+
+  const show = (slug: string, addToHistory: boolean) => {
+    const button = buttons.find((b) => b.dataset.category === slug);
+    if (!button || button.classList.contains("w--current")) return;
+    const name = button.textContent!.trim();
+
+    buttons.forEach((b) => {
+      const current = b === button;
+      b.classList.toggle("w--current", current);
+      if (current) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
+    items.forEach((item) => (item.hidden = item.dataset.category !== slug));
+    document.dispatchEvent(new Event("projects-list:change"));
+
+    if (label) label.textContent = name;
+    replayTitleFill(name);
+    document.title = name + titleSuffix;
+    if (addToHistory) history.pushState({ category: slug }, "", button.href);
+  };
+
+  buttons.forEach((button) =>
+    button.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      show(button.dataset.category!, true);
+    }),
+  );
+
+  // Back / Forward between categories visited on this page
+  addEventListener("popstate", () => {
+    const slug = location.pathname.match(/^\/categories\/([^/]+)/)?.[1];
+    if (slug) show(slug, false);
+  });
+</script>

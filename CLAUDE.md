@@ -53,7 +53,8 @@ Template pages, Variables, combo classes).
   strip reveal on scroll on tablet/mobile, "Start a project" letter text swap on hover (`TextSwap`), footer
   wordmark reveal + "&" hand-off to "Back to top", Contact page load sequence (title ink fill, heading
   lines, paragraph, detail rows), Contact scroll reveals (form fields, questions), Contact questions
-  accordion). Use the motion tokens
+  accordion, Work page load sequence, Work project cards tilt-in on scroll, category pages switching
+  category in place with the title fill replay). Use the motion tokens
   (in GSAP: `cssEase("--ease-out-strong")` from `src/lib/gsap.ts`). Movement and
   reveals animate only `transform` and `opacity`; hover/focus colour changes may transition
   colour (`--duration-fast` + `--ease-standard`). Exception approved by the owner: the home
@@ -187,7 +188,8 @@ Template pages, Variables, combo classes).
   `-- --component mobile-menu`, `-- --quick` (scales 1, 1.5, 2 only), `-- --widths 375,991`,
   `-- --scales 1,2`, `-- --no-screenshots`, `-- --list`. Options only narrow the matrix
   (it's the tool's default, in `run.mjs`); a width outside it is refused.
-  Output: `screenshots/visual-check/` (git-ignored) + `report.json`; exit code 1 on failure.
+  Output: `screenshots/visual-check/` (git-ignored, emptied at the start of every run: only the
+  latest run) + `report.json`; exit code 1 on failure.
   Code: `scripts/visual-check/` (dev-only, no npm packages, never part of the site).
   Add a check there when building a component with layout or animation risks.
 

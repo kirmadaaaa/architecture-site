@@ -1,0 +1,183 @@
+---
+// COMPONENT: ProjectsIntro — section [01] of the Work page and the category pages: label,
+// heading, paragraph | category filter. Same text and markup on every one of these pages
+// (only the label changes, one line), so the filter bar sits in exactly the same place on
+// all of them and doesn't jump when you click from one to the next.
+// Page load, after the header's title fill (shared: src/lib/page-intro.ts): heading lines
+// slide up, paragraph fades in, filter buttons fade in one by one. Only when arriving from
+// outside the group of Work + category pages (Home, Studio, a project page…). Moving between
+// Work and the category pages plays only the title fill; this section is simply there, so
+// nothing in it moves (html.is-intro-skip, set by the inline script below).
+// Properties:
+//   label    – the section label: "All projects" (Work) or the category's name
+//   current  – the category's slug on a category page (its filter button is filled dark)
+// Text: cms/pages/work.json › intro.
+import SectionHeader from "../global/SectionHeader.astro";
+import CategoryFilter from "./CategoryFilter.astro";
+import { workText } from "../../lib/work";
+
+interface Props {
+  label: string;
+  current?: string;
+}
+const { label, current } = Astro.props;
+const { intro } = workText;
+---
+
+{/* Coming from Work or a category page (same site)? Then skip this section's load animation.
+    Runs before the section is drawn, so nothing flashes. Project pages (/projects/<slug>)
+    count as outside. */}
+<script is:inline>
+  (() => {
+    try {
+      const from = new URL(document.referrer);
+      if (from.origin === location.origin && /^\/(projects\/?|categories\/[^/]+\/?)$/.test(from.pathname)) {
+        document.documentElement.classList.add("is-intro-skip");
+      }
+    } catch {}
+  })();
+</script>
+
+<section class="section_projects-intro">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-bottom padding-section-large">
+        <div class="projects-intro_component">
+          <div class="projects-intro_content">
+            <SectionHeader label={label} number="01" />
+            {/* One mask per line: each line slides up on its own on page load */}
+            <p class="projects-intro_heading" aria-label={intro.heading_lines.join(" ")}>
+              {
+                intro.heading_lines.map((line) => (
+                  <span class="projects-intro_heading-mask" aria-hidden="true">
+                    <span class="projects-intro_heading-line">{line}</span>
+                  </span>
+                ))
+              }
+            </p>
+            <p class="projects-intro_text">{intro.text}</p>
+          </div>
+          <div class="projects-intro_filter">
+            <CategoryFilter current={current} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /* ---- Label + heading + paragraph (≈ 5/12) | filter (≈ 7/12), line above ---- */
+  .projects-intro_component {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-top: var(--spacing-xlarge);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .projects-intro_content {
+    padding-right: var(--spacing-large);
+  }
+  .projects-intro_heading {
+    margin-top: var(--spacing-large);
+    font-size: var(--font-size-h4);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  /* Each line is a mask for its text (slides up on load); the clip reaches a little past the
+     box (descenders) without changing the layout */
+  .projects-intro_heading-mask {
+    display: block;
+    clip-path: inset(-0.1em -0.1em -0.25em -0.1em);
+  }
+  .projects-intro_heading-line {
+    display: block;
+  }
+  .projects-intro_text {
+    margin-top: var(--spacing-large);
+    color: var(--text-muted);
+    font-size: var(--font-size-body-large);
+  }
+  /* Desktop: the filter lines up with the bottom of the paragraph */
+  .projects-intro_filter {
+    align-self: end;
+  }
+
+  /* Page-load start state (html.is-page-intro, see PageHeader), unless arriving from Work or a
+     category page (html.is-intro-skip): heading lines below their masks, paragraph and filter
+     buttons hidden */
+  .is-page-intro:not(.is-intro-skip) .projects-intro_heading-line {
+    transform: translateY(125%);
+  }
+  .is-page-intro:not(.is-intro-skip) .projects-intro_text,
+  .is-page-intro:not(.is-intro-skip) .projects-intro_component .category-filter_link {
+    opacity: 0;
+  }
+
+  /* ---- Tablet and below: one column, filter under the paragraph ---- */
+  @media (max-width: 991px) {
+    .projects-intro_component {
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: var(--spacing-medium);
+    }
+    .projects-intro_content {
+      padding-right: 0;
+    }
+    /* The line masks sit side by side (a word space apart) and wrap as whole lines when the
+       row is too narrow */
+    .projects-intro_heading-mask {
+      display: inline-block;
+    }
+    .projects-intro_heading-mask:not(:last-child) {
+      margin-right: 0.25em;
+    }
+    .projects-intro_filter {
+      margin-top: var(--spacing-large);
+    }
+  }
+  /* Phones: the heading keeps its two lines */
+  @media (max-width: 767px) {
+    .projects-intro_heading-mask {
+      display: block;
+    }
+    .projects-intro_heading-mask:not(:last-child) {
+      margin-right: 0;
+    }
+  }
+</style>
+
+<script>
+  // ============ Work / category pages: page load ============
+  // P1 · Title: blue outline, then the fill rises (shared: src/lib/page-intro.ts)
+  // P2–P4 only when arriving from outside Work + the category pages (no html.is-intro-skip):
+  // P2 · [01] heading lines slide up out of their masks, one after another
+  // P3 · Paragraph fades in
+  // P4 · Filter buttons fade in one by one, left to right
+  import { cssEase } from "../../lib/gsap";
+  import { runPageIntro } from "../../lib/page-intro";
+
+  // ---- Timing (ms), counted from the start of the fill (P1), same as Contact ----
+  const LINES_START = 350; // P2
+  const LINE_DURATION = 600;
+  const LINE_STAGGER = 100;
+  const TEXT_START = 650; // P3
+  const TEXT_DURATION = 400;
+  const FILTER_START = 750; // P4
+  const FILTER_DURATION = 400;
+  const FILTER_STAGGER = 100;
+  const s = (ms: number) => ms / 1000;
+
+  runPageIntro((tl, at) => {
+    const intro = document.querySelector<HTMLElement>(".projects-intro_component");
+    if (!intro || document.documentElement.classList.contains("is-intro-skip")) return; // title fill only
+    const easeOut = cssEase("--ease-out-strong");
+    const lines = intro.querySelectorAll<HTMLElement>(".projects-intro_heading-line");
+    const text = intro.querySelector<HTMLElement>(".projects-intro_text")!;
+    const buttons = intro.querySelectorAll<HTMLElement>(".category-filter_link");
+    // y: 0 = ignore the CSS start transform (html.is-page-intro), use yPercent only
+    tl.fromTo(lines, { y: 0, yPercent: 125 }, { yPercent: 0, duration: s(LINE_DURATION), ease: easeOut, stagger: s(LINE_STAGGER) }, at(LINES_START))
+      .fromTo(text, { opacity: 0 }, { opacity: 1, duration: s(TEXT_DURATION), ease: easeOut }, at(TEXT_START))
+      .fromTo(buttons, { opacity: 0 }, { opacity: 1, duration: s(FILTER_DURATION), ease: easeOut, stagger: s(FILTER_STAGGER) }, at(FILTER_START));
+    return [...lines, text, ...buttons];
+  });
+</script>
