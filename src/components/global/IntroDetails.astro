@@ -1,0 +1,190 @@
+---
+// COMPONENT: IntroDetails — section [01] of the Contact and Journal pages: label + heading +
+// paragraph (≈ 5/12) | label / value rows with lines between (≈ 7/12), line above. Tablet and
+// phones: the rows under the text; small phones: each label above its value.
+// Also plays the rest of the page load after the header's title fill (shared:
+// src/lib/page-intro.ts): the heading lines slide up out of their masks one after another, then
+// the paragraph rises a little and fades in, and then the whole right side (rows and their
+// lines) rises and fades in the same way; the label and number stay still.
+// Reduced motion: no animation. Use it once per page, right after <PageHeader inkFill />; the
+// page doesn't call runPageIntro itself.
+// Properties:
+//   label, number – the section label ("Get in touch", "01")
+//   headingLines  – the heading, one entry per line (each line slides up on its own)
+//   text          – the muted paragraph
+//   details       – the rows: { label, value, href? } (href = the value is a link)
+import SectionHeader from "./SectionHeader.astro";
+
+interface Props {
+  label: string;
+  number: string;
+  headingLines: string[];
+  text: string;
+  details: { label: string; value: string; href?: string }[];
+}
+const { label, number, headingLines, text, details } = Astro.props;
+---
+
+<section class="section_intro-details">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-bottom padding-section-medium">
+        <div class="intro-details_component">
+          <div class="intro-details_content">
+            <SectionHeader label={label} number={number} />
+            {/* One mask per line: each line slides up on its own on page load */}
+            <p class="intro-details_heading" aria-label={headingLines.join(" ")}>
+              {
+                headingLines.map((line) => (
+                  <span class="intro-details_heading-mask" aria-hidden="true">
+                    <span class="intro-details_heading-line">{line}</span>
+                  </span>
+                ))
+              }
+            </p>
+            <p class="intro-details_text">{text}</p>
+          </div>
+          <dl class="intro-details_list">
+            {
+              details.map((detail) => (
+                <div class="intro-details_row">
+                  <dt class="intro-details_row-label text-style-eyebrow">{detail.label}</dt>
+                  <dd class="intro-details_row-value">
+                    {detail.href ? (
+                      <a href={detail.href} class="intro-details_row-link">
+                        {detail.value}
+                      </a>
+                    ) : (
+                      detail.value
+                    )}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .intro-details_component {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-top: var(--spacing-xlarge);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .intro-details_content {
+    padding-right: var(--spacing-large);
+  }
+  .intro-details_heading {
+    margin-top: var(--spacing-large);
+    font-size: var(--font-size-h4);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  /* Each line is a mask for its text (slides up on load); the clip reaches a little past the
+     box (descenders) without changing the layout */
+  .intro-details_heading-mask {
+    display: block;
+    clip-path: inset(-0.1em -0.1em -0.25em -0.1em);
+  }
+  .intro-details_heading-line {
+    display: block;
+  }
+  .intro-details_text {
+    margin-top: var(--spacing-large);
+    color: var(--text-muted);
+    font-size: var(--font-size-body-large);
+  }
+  /* Rows: label | value with lines between, aligned with the label row */
+  .intro-details_list {
+    margin: 0;
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .intro-details_row {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+    gap: var(--spacing-medium);
+    align-items: baseline;
+    padding-top: var(--spacing-small);
+    padding-bottom: var(--spacing-small);
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .intro-details_row-label {
+    color: var(--text-muted);
+  }
+  .intro-details_row-value {
+    margin: 0;
+    font-size: var(--font-size-body-large);
+  }
+  .intro-details_row-link {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+  .intro-details_row-link:hover,
+  .intro-details_row-link:focus-visible {
+    color: var(--accent-primary);
+  }
+  /* Page-load start state (html.is-page-intro, see PageHeader): heading lines below their
+     masks, paragraph and the whole right side (rows + lines) hidden */
+  .is-page-intro .intro-details_heading-line {
+    transform: translateY(125%);
+  }
+  .is-page-intro .intro-details_text,
+  .is-page-intro .intro-details_list {
+    opacity: 0;
+    transform: translateY(var(--spacing-medium));
+  }
+  @media (max-width: 991px) {
+    .intro-details_component {
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: var(--spacing-medium);
+    }
+    .intro-details_content {
+      padding-right: 0;
+    }
+    .intro-details_list {
+      margin-top: var(--spacing-xlarge);
+    }
+  }
+  @media (max-width: 479px) {
+    .intro-details_row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--spacing-tiny);
+    }
+  }
+</style>
+
+<script>
+  import { cssEase } from "../../lib/gsap";
+  import { runPageIntro } from "../../lib/page-intro";
+
+  // ---- Timing (ms), counted from the start of the title fill (same as every inner page) ----
+  const LINES_START = 350;
+  const LINE_DURATION = 600;
+  const LINE_STAGGER = 100;
+  const TEXT_START = 650;
+  const TEXT_DURATION = 400;
+  const LIST_START = 750; // the right side, just after the paragraph
+  const LIST_DURATION = 400; // same rise + fade as the paragraph
+  const s = (ms: number) => ms / 1000;
+
+  runPageIntro((tl, at) => {
+    const easeOut = cssEase("--ease-out-strong");
+    const root = document.documentElement;
+    const rise = (parseFloat(getComputedStyle(root).getPropertyValue("--spacing-medium")) || 1.5) * (parseFloat(getComputedStyle(root).fontSize) || 16);
+    const lines = document.querySelectorAll<HTMLElement>(".intro-details_heading-line");
+    const text = document.querySelector<HTMLElement>(".intro-details_text")!;
+    const list = document.querySelector<HTMLElement>(".intro-details_list")!;
+    // y: 0 = ignore the CSS start transform (html.is-page-intro), use yPercent only
+    tl.fromTo(lines, { y: 0, yPercent: 125 }, { yPercent: 0, duration: s(LINE_DURATION), ease: easeOut, stagger: s(LINE_STAGGER) }, at(LINES_START))
+      // paragraph, then the right side: rise --spacing-medium and fade in (y: the CSS start)
+      .fromTo(text, { opacity: 0, y: rise }, { opacity: 1, y: 0, duration: s(TEXT_DURATION), ease: easeOut }, at(TEXT_START))
+      .fromTo(list, { opacity: 0, y: rise }, { opacity: 1, y: 0, duration: s(LIST_DURATION), ease: easeOut }, at(LIST_START));
+    return [...lines, text, list];
+  });
+</script>

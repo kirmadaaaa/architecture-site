@@ -137,6 +137,14 @@ The Work page's own text lives in `cms/pages/work.json`: `header` › `title` ("
 
 ---
 
+## Journal page text
+
+The Journal page's own text lives in `cms/pages/journal.json`: `header` › `title`, `intro` (section [01]: `label`, the heading in `heading_lines`, one `"…"` per line, the paragraph `text`, the row labels `topics_label` and `author_label`, and `author`) and `list` (section [02]: `label`, the link text `read_label`, and `empty_text` shown when there are no articles). The articles themselves are the Journal collection (`cms/journal.json`, above).
+
+**Topics** isn't typed anywhere: the page lists the categories your articles use, in the order of the category list. Add an article with a new category and it appears; when no article uses a category any more, it disappears.
+
+---
+
 ## Services page text
 
 The Services page's text lives in `cms/pages/services.json`:

@@ -1,0 +1,18 @@
+{
+  "header": {
+    "title": "Journal"
+  },
+  "intro": {
+    "label": "Studio notes",
+    "heading_lines": ["Notes from the drawing table."],
+    "text": "Short essays on light, material and the way we work, written by the people who design the houses.",
+    "topics_label": "Topics",
+    "author_label": "Written by",
+    "author": "The studio team"
+  },
+  "list": {
+    "label": "All articles",
+    "read_label": "Read",
+    "empty_text": "No articles yet."
+  }
+}

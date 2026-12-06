@@ -62,13 +62,17 @@ const projects = defineCollection({
   }),
 });
 
+// Journal › category options (schema.json), in this order; also the order of the Journal
+// page's "Topics" (src/lib/cms.ts › getJournalTopics)
+export const journalCategories = ["Process", "Materials", "Light", "Essay"] as const;
+
 const journal = defineCollection({
   loader: file("cms/journal.json", { parser: bySlug }),
   schema: ({ image }) => z.object({
     name: plainText,
     slug: z.string(),
     cover_image: cmsImage(image).optional(),
-    category: z.enum(["Process", "Materials", "Light", "Essay"]).optional(),
+    category: z.enum(journalCategories).optional(),
     date: z.coerce.date().optional(),
     summary: plainText.optional(),
     body: richText.optional(),

@@ -1,36 +1,117 @@
 ---
-// COMPONENT: JournalCard — one Collection Item in a Journal Collection List.
+// COMPONENT: JournalCard — one article row in the Journal page list (Collection Item of the
+// Journal collection): small cover photo | category + date, title, summary, "Read →".
+// The whole row (between its lines) links to the article: an invisible overlay link covers it,
+// like an empty Link Block over a card. "Read →" sits above the overlay and is the only part
+// that reacts to hover (darker blue, arrow slides). Phones: the photo on top, full width.
 // Fields used: name, slug, cover_image, category (option), date, summary.
+// Properties:
+//   entry     – the Journal item
+//   readLabel – the link text ("Read")
 import CmsImage from "./CmsImage.astro";
+import IconArrow from "../global/IconArrow.astro";
 import { formatDate, type JournalEntry } from "../../lib/cms";
 
 interface Props {
   entry: JournalEntry;
+  readLabel: string;
 }
-const { entry } = Astro.props;
+const { entry, readLabel } = Astro.props;
 const { name, slug, cover_image, category, date, summary } = entry.data;
-const meta = [category, formatDate(date)].filter(Boolean).join(" · ");
+const href = `/journal/${slug}`;
 ---
 
-<a href={`/journal/${slug}`} class="journal_card">
-  <div class="journal_card-image-wrapper">
-    <CmsImage image={cover_image} sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw" />
+<article class="journal-card_component">
+  <div class="journal-card_image-wrapper">
+    <CmsImage image={cover_image} sizes="(min-width: 768px) 20vw, 100vw" />
   </div>
-  {meta && <div class="text-size-caption text-style-allcaps text-color-muted">{meta}</div>}
-  <h3 class="heading-style-h5">{name}</h3>
-  {summary && <p class="text-size-small text-color-muted">{summary}</p>}
-</a>
+  <div class="journal-card_content">
+    <p class="journal-card_meta text-size-caption text-style-allcaps">
+      {category && <span class="journal-card_category">{category}</span>}
+      {date && <time datetime={date.toISOString()}>{formatDate(date)}</time>}
+    </p>
+    <h3 class="journal-card_title">{name}</h3>
+    {summary && <p class="journal-card_summary">{summary}</p>}
+    <a href={href} class="journal-card_link text-size-caption text-style-allcaps" aria-label={`${readLabel}: ${name}`}>
+      {readLabel}
+      <IconArrow class="journal-card_link-icon icon-1x1-small" />
+    </a>
+  </div>
+  {/* Click area for the whole row. Hidden from keyboard and screen readers: "Read" is the
+      accessible link. */}
+  <a href={href} class="journal-card_overlay" aria-hidden="true" tabindex="-1"></a>
+</article>
 
 <style is:global>
-  .journal_card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xxsmall);
-    color: var(--text-primary);
+  /* Small photo (≈ 2/7) | text (≈ 5/7). position: relative = the area the overlay link covers. */
+  .journal-card_component {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    gap: var(--spacing-medium);
+    align-items: start;
+    padding: var(--spacing-medium) 0;
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
   }
-  .journal_card-image-wrapper {
-    aspect-ratio: 3 / 2;
+  .journal-card_image-wrapper {
+    aspect-ratio: 4 / 3;
     overflow: hidden;
-    margin-bottom: var(--spacing-xxsmall);
+  }
+  .journal-card_meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-tiny) var(--spacing-medium);
+    color: var(--text-muted);
+  }
+  .journal-card_category {
+    color: var(--accent-primary);
+  }
+  .journal-card_title {
+    margin-top: var(--spacing-small);
+    font-size: var(--font-size-h5);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  .journal-card_summary {
+    margin-top: var(--spacing-small);
+    color: var(--text-muted);
+  }
+  /* "Read →": above the overlay (position + z-index), so only hovering it changes it */
+  .journal-card_link {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xxsmall);
+    margin-top: var(--spacing-small);
+    color: var(--accent-primary);
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+  .journal-card_link-icon {
+    transition: transform var(--duration-medium) var(--ease-out-strong);
+  }
+  .journal-card_link:hover,
+  .journal-card_link:focus-visible {
+    color: var(--accent-hover);
+  }
+  .journal-card_link:hover .journal-card_link-icon,
+  .journal-card_link:focus-visible .journal-card_link-icon {
+    transform: translateX(0.625rem); /* 10px, same as the other arrows */
+  }
+  .journal-card_overlay {
+    position: absolute;
+    inset: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .journal-card_link-icon {
+      transition: none;
+    }
+  }
+  /* Phones: photo on top, full width */
+  @media (max-width: 767px) {
+    .journal-card_component {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

@@ -9,6 +9,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/global/PageHeader.astro";
 import SectionHeader from "../components/global/SectionHeader.astro";
+import IntroDetails from "../components/global/IntroDetails.astro";
 import { globalText } from "../lib/global";
 import { contactText } from "../lib/contact";
 
@@ -27,43 +28,7 @@ const details = [
 <BaseLayout title="Contact" footerNumber="04">
   <PageHeader heading={header.title} inkFill />
 
-  {/* [01] Get in touch */}
-  <section class="section_contact-intro">
-    <div class="padding-global">
-      <div class="container-large">
-        <div class="padding-bottom padding-section-medium">
-          <div class="contact-intro_component">
-            <div class="contact-intro_content">
-              <SectionHeader label={intro.label} number="01" />
-              {/* One mask per line: each line slides up on its own on page load */}
-              <p class="contact-intro_heading" aria-label={intro.heading_lines.join(" ")}>
-                {
-                  intro.heading_lines.map((line) => (
-                    <span class="contact-intro_heading-mask" aria-hidden="true">
-                      <span class="contact-intro_heading-line">{line}</span>
-                    </span>
-                  ))
-                }
-              </p>
-              <p class="contact-intro_text">{intro.text}</p>
-            </div>
-            <dl class="contact-intro_details">
-              {
-                details.map((detail) => (
-                  <div class="contact-intro_detail">
-                    <dt class="contact-intro_detail-label text-style-eyebrow">{detail.label}</dt>
-                    <dd class="contact-intro_detail-value">
-                      {detail.href ? <a href={detail.href} class="contact-intro_detail-link">{detail.value}</a> : detail.value}
-                    </dd>
-                  </div>
-                ))
-              }
-            </dl>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <IntroDetails label={intro.label} number="01" headingLines={intro.heading_lines} text={intro.text} details={details} />
 
   {/* [02] Start a project: the form. Not connected to a sending service yet (no hosting):
       on send, the script checks the required fields and shows a message with the email
@@ -189,8 +154,7 @@ const details = [
 </BaseLayout>
 
 <style is:global>
-  /* ---- Shared by the three sections: label (5) | content (7), line above ---- */
-  .contact-intro_component,
+  /* ---- Shared by [02] and [03]: label (5) | content (7), line above. [01] = IntroDetails. ---- */
   .contact-form_component,
   .contact-faq_component {
     display: grid;
@@ -201,75 +165,6 @@ const details = [
   .contact-faq_label {
     padding-top: var(--spacing-medium);
     padding-right: var(--spacing-large);
-  }
-
-  /* ---- [01] Get in touch ---- */
-  .contact-intro_component {
-    padding-top: var(--spacing-xlarge);
-  }
-  .contact-intro_content {
-    padding-right: var(--spacing-large);
-  }
-  .contact-intro_heading {
-    margin-top: var(--spacing-large);
-    font-size: var(--font-size-h4);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
-  }
-  /* Each line is a mask for its text (slides up on load); the clip reaches a little past
-     the box (descenders) without changing the layout */
-  .contact-intro_heading-mask {
-    display: block;
-    clip-path: inset(-0.1em -0.1em -0.25em -0.1em);
-  }
-  .contact-intro_heading-line {
-    display: block;
-  }
-  .contact-intro_text {
-    margin-top: var(--spacing-large);
-    color: var(--text-muted);
-    font-size: var(--font-size-body-large);
-  }
-  /* Details: label | value rows with lines between, aligned with the label row */
-  .contact-intro_details {
-    margin: 0;
-    border-top: var(--border-width-hairline) solid var(--border-primary);
-  }
-  .contact-intro_detail {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
-    gap: var(--spacing-medium);
-    align-items: baseline;
-    padding-top: var(--spacing-small);
-    padding-bottom: var(--spacing-small);
-    border-bottom: var(--border-width-hairline) solid var(--border-primary);
-  }
-  .contact-intro_detail-label {
-    color: var(--text-muted);
-  }
-  .contact-intro_detail-value {
-    margin: 0;
-    font-size: var(--font-size-body-large);
-  }
-  .contact-intro_detail-link {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-    transition: color var(--duration-fast) var(--ease-standard);
-  }
-  .contact-intro_detail-link:hover,
-  .contact-intro_detail-link:focus-visible {
-    color: var(--accent-primary);
-  }
-
-  /* Page-load start state (html.is-page-intro, see PageHeader): heading lines below their
-     masks, paragraph and detail rows hidden */
-  .is-page-intro .contact-intro_heading-line {
-    transform: translateY(125%);
-  }
-  .is-page-intro .contact-intro_text,
-  .is-page-intro .contact-intro_detail {
-    opacity: 0;
   }
 
   /* ---- [02] Start a project: a grid of boxed fields ---- */
@@ -462,21 +357,13 @@ const details = [
 
   /* ---- Tablet and below: label row above the content ---- */
   @media (max-width: 991px) {
-    .contact-intro_component,
     .contact-form_component,
     .contact-faq_component {
       grid-template-columns: minmax(0, 1fr);
     }
-    .contact-intro_component {
-      padding-top: var(--spacing-medium);
-    }
-    .contact-intro_content,
     .contact-form_label,
     .contact-faq_label {
       padding-right: 0;
-    }
-    .contact-intro_details {
-      margin-top: var(--spacing-xlarge);
     }
     .contact-form_label,
     .contact-faq_label {
@@ -503,81 +390,23 @@ const details = [
       font-size: var(--font-size-body-large);
     }
   }
-  /* Small phones: detail label above its value */
-  @media (max-width: 479px) {
-    .contact-intro_detail {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--spacing-tiny);
-    }
-  }
 </style>
 
 <script>
   // ============ Contact page interactions ============
-  // 1. Page load (html.is-page-intro, no reduced motion), one GSAP timeline:
-  //    C1 · Title: blue outline alone for a moment, then the fill rises from the bottom
-  //         (PageHeader is-ink-fill)
-  //    C2 · [01] heading lines slide up out of their masks, one after another
-  //    C3 · Paragraph fades in
-  //    C4 · Detail rows fade in one by one, top to bottom
+  // 1. Page load: title fill, then the [01] heading lines, paragraph and detail rows (all in
+  //    the IntroDetails component).
   // 2. Scroll (once, no reduced motion): form fields and question rows rise and fade in, one
-  //    after another, as they come into view.
+  //    after another, as they come into view (shared: src/lib/reveal.ts).
   // 3. Questions accordion (click). 4. Form: not connected yet (message on send).
   // Only transform and opacity are animated (plus the accordion's approved height animation).
-  import { gsap, ScrollTrigger, cssEase } from "../lib/gsap";
-  import { runPageIntro } from "../lib/page-intro";
-
-  // ---- Timing (ms) ----
-  // C1 (title outline + fill) timing is shared by all inner pages: src/lib/page-intro.ts.
-  // C2–C4 are counted from the start of the fill (C1).
-  const LINES_START = 350; // C2
-  const LINE_DURATION = 600;
-  const LINE_STAGGER = 100;
-  const TEXT_START = 650; // C3
-  const TEXT_DURATION = 400;
-  const DETAILS_START = 750; // C4
-  const DETAIL_DURATION = 400;
-  const DETAIL_STAGGER = 100;
-  // Scroll reveals
-  const REVEAL_DURATION = 400;
-  const REVEAL_STAGGER = 80;
-  const REVEAL_START = "top 90%"; // an item's top reaches 90% of the screen height
-  const s = (ms: number) => ms / 1000;
-
-  const root = document.documentElement;
-
-  // ---- 1. Page load: C1 from the shared page intro, then this page's own steps
-  runPageIntro((tl, at) => {
-    const easeOut = cssEase("--ease-out-strong");
-    const lines = document.querySelectorAll<HTMLElement>(".contact-intro_heading-line");
-    const text = document.querySelector<HTMLElement>(".contact-intro_text")!;
-    const details = document.querySelectorAll<HTMLElement>(".contact-intro_detail");
-    // y: 0 = ignore the CSS start transform (html.is-page-intro), use yPercent only
-    // C2
-    tl.fromTo(lines, { y: 0, yPercent: 125 }, { yPercent: 0, duration: s(LINE_DURATION), ease: easeOut, stagger: s(LINE_STAGGER) }, at(LINES_START))
-      // C3
-      .fromTo(text, { opacity: 0 }, { opacity: 1, duration: s(TEXT_DURATION), ease: easeOut }, at(TEXT_START))
-      // C4
-      .fromTo(details, { opacity: 0 }, { opacity: 1, duration: s(DETAIL_DURATION), ease: easeOut, stagger: s(DETAIL_STAGGER) }, at(DETAILS_START));
-    return [...lines, text, ...details];
-  });
+  import { gsap } from "../lib/gsap";
+  import { revealOnScroll } from "../lib/reveal";
 
   // ---- 2. Scroll reveals
-  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-    const easeOut = cssEase("--ease-out-strong");
-    const remPx = parseFloat(getComputedStyle(root).fontSize) || 16;
-    const rise = (parseFloat(getComputedStyle(root).getPropertyValue("--spacing-medium")) || 1.5) * remPx;
-    const items = gsap.utils.toArray<HTMLElement>(".contact-form_cell, .contact-faq_item");
-    gsap.set(items, { y: rise, opacity: 0 });
-    // Items that enter together (e.g. a row of two fields) come in one after another
-    ScrollTrigger.batch(items, {
-      start: `${REVEAL_START.split(" ")[0]}-=${rise} ${REVEAL_START.split(" ")[1]}`, // measured without the start offset
-      once: true,
-      onEnter: (batch) =>
-        gsap.to(batch, { y: 0, opacity: 1, duration: s(REVEAL_DURATION), ease: easeOut, stagger: s(REVEAL_STAGGER) }),
-    });
-    return () => gsap.set(items, { clearProps: "all" });
-  });
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () =>
+    revealOnScroll(gsap.utils.toArray<HTMLElement>(".contact-form_cell, .contact-faq_item")),
+  );
 
   // ---- 3. Questions accordion: each question opens / closes its own answer; several can be
   // open at once, all start closed. Height animation and closed state are in the CSS.

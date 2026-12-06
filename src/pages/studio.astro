@@ -531,6 +531,7 @@ const teamPhotos = await Promise.all(
   // Reduced motion: no animation anywhere; the drawings show finished (--draw-progress
   // defaults to 1), the team + button and hover still reveal the line, instantly.
   import { gsap, ScrollTrigger, cssEase } from "../lib/gsap";
+  import { revealOnScroll } from "../lib/reveal";
 
   // ---- Timing (ms) ----
   // Partners
@@ -553,19 +554,12 @@ const teamPhotos = await Promise.all(
   // flip once by itself (slats away, text, back to the photo), so visitors see what the +
   // button does. TEAM_DEMO_HOLD = how long the text stays before the slats flip back.
   const TEAM_DEMO_HOLD = 0;
-  // Recognition rows
-  const ROW_DURATION = 400;
-  const ROW_STAGGER = 80;
-  const ROW_START = "top 90%";
   const s = (ms: number) => ms / 1000;
 
-  const root = document.documentElement;
   const motion = () => matchMedia("(prefers-reduced-motion: no-preference)").matches;
 
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     const easeOut = cssEase("--ease-out-strong");
-    const remPx = parseFloat(getComputedStyle(root).fontSize) || 16;
-    const rise = (parseFloat(getComputedStyle(root).getPropertyValue("--spacing-medium")) || 1.5) * remPx;
 
     // ---- Partners: each portrait opens from the centre (its two curtains slide out to the
     // sides, transform only; the image box clips them), then its text fades in
@@ -621,15 +615,13 @@ const teamPhotos = await Promise.all(
     });
 
     // ---- Recognition: rows rise and fade in, one after another, as they come into view
-    const rows = gsap.utils.toArray<HTMLElement>(".studio-recognition_row");
-    gsap.set(rows, { y: rise, opacity: 0 });
-    ScrollTrigger.batch(rows, {
-      start: `top-=${rise} ${ROW_START.split(" ")[1]}`, // measured without the start offset
-      once: true,
-      onEnter: (batch) => gsap.to(batch, { y: 0, opacity: 1, duration: s(ROW_DURATION), ease: easeOut, stagger: s(ROW_STAGGER) }),
-    });
+    // (shared: src/lib/reveal.ts)
+    const undoRows = revealOnScroll(gsap.utils.toArray<HTMLElement>(".studio-recognition_row"));
 
-    return () => gsap.set([...rows, ...drawings, ...partnerCurtains, ...partnerTexts], { clearProps: "all" });
+    return () => {
+      undoRows();
+      gsap.set([...drawings, ...partnerCurtains, ...partnerTexts], { clearProps: "all" });
+    };
   });
 
   // ---- Team: slats flip away (hover on desktop with a mouse; the + button on tablet / phone

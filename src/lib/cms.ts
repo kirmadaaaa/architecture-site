@@ -6,6 +6,7 @@
 import { getCollection, getEntry, type CollectionEntry } from "astro:content";
 // Only used to read the order items are listed in (Astro's store sorts by slug)
 import categoriesJson from "../../cms/categories.json";
+import { journalCategories } from "../content.config";
 
 export type Project = CollectionEntry<"projects">;
 export type JournalEntry = CollectionEntry<"journal">;
@@ -37,6 +38,13 @@ export async function getJournal(limit?: number): Promise<JournalEntry[]> {
 }
 
 /** Follow a project's Category reference → the category entry (or undefined) */
+/** The journal categories actually used by an entry, once each, in the CMS order
+ *  (Journal page "Topics"): add an article with a new category and it appears here */
+export async function getJournalTopics(): Promise<string[]> {
+  const used = new Set((await getCollection("journal")).map((e) => e.data.category).filter(Boolean));
+  return journalCategories.filter((c) => used.has(c));
+}
+
 export async function getProjectCategory(project: Project): Promise<Category | undefined> {
   return project.data.category ? getEntry(project.data.category) : undefined;
 }

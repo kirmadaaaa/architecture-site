@@ -1,32 +1,98 @@
 ---
-// PAGE: Journal — all entries, newest first
+// PAGE: Journal — all articles, newest first.
+// Sections: header ("Journal", ink fill on load) · [01] Studio notes (IntroDetails: heading,
+// paragraph | Topics + Written by; plays the rest of the page load) · [02] All articles
+// (label | article rows, each fading and rising in as it scrolls into view) · footer Contact
+// block numbered [03].
+// Text: cms/pages/journal.json (via src/lib/journal-page.ts). Articles: the Journal collection
+// (cms/journal.json). Topics = the categories the articles use (getJournalTopics).
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/global/PageHeader.astro";
-import CollectionList from "../../components/cms/CollectionList.astro";
+import SectionHeader from "../../components/global/SectionHeader.astro";
+import IntroDetails from "../../components/global/IntroDetails.astro";
 import JournalCard from "../../components/cms/JournalCard.astro";
-import { getJournal } from "../../lib/cms";
+import { getJournal, getJournalTopics } from "../../lib/cms";
+import { journalPageText } from "../../lib/journal-page";
 
 const entries = await getJournal();
+const topics = await getJournalTopics();
+const { header, intro, list } = journalPageText;
+const details = [
+  { label: intro.topics_label, value: topics.join(", ") },
+  { label: intro.author_label, value: intro.author },
+].filter((detail) => detail.value);
 ---
 
-<BaseLayout title="Journal">
-  <PageHeader heading="Journal" subheading="Journal page intro placeholder." />
+<BaseLayout title="Journal" footerNumber="03">
+  <PageHeader heading={header.title} inkFill />
 
-  <section class="section_journal">
+  <IntroDetails label={intro.label} number="01" headingLines={intro.heading_lines} text={intro.text} details={details} />
+
+  {/* [02] All articles */}
+  <section class="section_journal-list">
     <div class="padding-global">
       <div class="container-large">
-        <div class="padding-bottom padding-section">
-          <CollectionList name="journal" count={entries.length}>
+        <div class="padding-section-medium">
+          <div class="journal-list_component">
+            <div class="journal-list_label">
+              <SectionHeader label={list.label} number="02" />
+            </div>
             {
-              entries.map((entry) => (
-                <div class="journal_item">
-                  <JournalCard entry={entry} />
+              entries.length > 0 ? (
+                <div class="journal-list_list" role="list">
+                  {entries.map((entry) => (
+                    <div class="journal-list_item" role="listitem">
+                      <JournalCard entry={entry} readLabel={list.read_label} />
+                    </div>
+                  ))}
                 </div>
-              ))
+              ) : (
+                <div class="collection-empty">{list.empty_text}</div>
+              )
             }
-          </CollectionList>
+          </div>
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style is:global>
+  /* Label (≈ 5/12) | articles (≈ 7/12), line above. The articles have a line above the first
+     and under each. */
+  .journal-list_component {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-top: var(--spacing-medium);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .journal-list_label {
+    padding-right: var(--spacing-large);
+  }
+  .journal-list_list {
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  /* Tablet and below: the label above the articles */
+  @media (max-width: 991px) {
+    .journal-list_component {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .journal-list_label {
+      padding-right: 0;
+      padding-bottom: var(--spacing-large);
+    }
+  }
+</style>
+
+<script>
+  // ============ Journal page ============
+  // Page load: title fill, then the [01] heading, paragraph and rows (IntroDetails).
+  // Scroll: each article row rises and fades in as it comes into view, once (shared:
+  // src/lib/reveal.ts, same as the Studio Recognition rows and the Contact form fields).
+  import { gsap } from "../../lib/gsap";
+  import { revealOnScroll } from "../../lib/reveal";
+
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () =>
+    revealOnScroll(gsap.utils.toArray<HTMLElement>(".journal-list_item")),
+  );
+</script>
