@@ -1,0 +1,157 @@
+---
+// COMPONENT: IntroSplit — section [01] of the Studio and Services pages: label + heading +
+// paragraph (≈ 5/12) | large photo with an optional caption (≈ 7/12), line above. Tablet and
+// phones: the photo under the text.
+// Also plays the rest of the page load after the header's title fill (shared:
+// src/lib/page-intro.ts): the heading slides up line by line (src/lib/split-lines.ts) and the
+// paragraph fades in; the label and number stay still. The photo starts at 120% and zooms out
+// as you scroll (src/lib/zoom-out.ts). Reduced motion: no animation.
+// Use it once per page, right after <PageHeader inkFill />; the page doesn't call
+// runPageIntro itself.
+// Properties:
+//   label, number – the section label ("About the studio", "01")
+//   heading, text – the bold heading and the muted paragraph
+//   image, imageAlt – the photo (undefined = grey placeholder)
+//   caption – optional small caption under the photo
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import SectionHeader from "./SectionHeader.astro";
+import { imageWidths } from "../../lib/static-images";
+
+interface Props {
+  label: string;
+  number: string;
+  heading: string;
+  text: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  caption?: string;
+}
+const { label, number, heading, text, image, imageAlt = "", caption } = Astro.props;
+---
+
+<section class="section_intro-split">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-bottom padding-section-large">
+        <div class="intro-split_component">
+          <div class="intro-split_content">
+            <SectionHeader label={label} number={number} />
+            <p class="intro-split_heading">{heading}</p>
+            <p class="intro-split_text">{text}</p>
+          </div>
+          <figure class="intro-split_figure">
+            <div class="intro-split_image-wrapper">
+              {
+                image ? (
+                  <Image src={image} alt={imageAlt} widths={imageWidths(image)} sizes="(min-width: 992px) 58vw, 100vw" class="image-cover" loading="eager" />
+                ) : (
+                  <div class="image-placeholder" />
+                )
+              }
+            </div>
+            {caption && <figcaption class="intro-split_caption text-size-caption text-style-allcaps">{caption}</figcaption>}
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .intro-split_component {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-top: var(--spacing-xlarge);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .intro-split_content {
+    padding-right: var(--spacing-large);
+  }
+  .intro-split_heading {
+    margin-top: var(--spacing-large);
+    font-size: var(--font-size-h4);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  /* Lines made by the page-load script: each line is a mask for its text; the clip reaches a
+     little past the box (descenders) without changing the layout */
+  .intro-split_heading-mask {
+    display: block;
+    clip-path: inset(-0.1em -0.1em -0.25em -0.1em);
+  }
+  .intro-split_heading-line {
+    display: block;
+  }
+  .intro-split_text {
+    margin-top: var(--spacing-large);
+    color: var(--text-muted);
+    font-size: var(--font-size-body-large);
+  }
+  .intro-split_figure {
+    margin: 0;
+  }
+  .intro-split_image-wrapper {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  .intro-split_caption {
+    margin-top: var(--spacing-small);
+    color: var(--text-muted);
+  }
+  /* Page-load start state (html.is-page-intro, see PageHeader): heading hidden until the
+     script has split it into lines, paragraph hidden */
+  .is-page-intro .intro-split_heading {
+    visibility: hidden;
+  }
+  .is-page-intro .intro-split_text {
+    opacity: 0;
+  }
+  @media (max-width: 991px) {
+    .intro-split_component {
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: var(--spacing-medium);
+    }
+    .intro-split_content {
+      padding-right: 0;
+    }
+    .intro-split_figure {
+      margin-top: var(--spacing-xlarge);
+    }
+  }
+</style>
+
+<script>
+  import { gsap, cssEase } from "../../lib/gsap";
+  import { runPageIntro } from "../../lib/page-intro";
+  import { splitLines } from "../../lib/split-lines";
+  import { zoomOutOnScroll } from "../../lib/zoom-out";
+
+  // ---- Timing (ms), counted from the start of the title fill (same as Contact / Work) ----
+  const LINES_START = 350;
+  const LINE_DURATION = 600;
+  const LINE_STAGGER = 100;
+  const TEXT_START = 650;
+  const TEXT_DURATION = 400;
+  const s = (ms: number) => ms / 1000;
+
+  // Page load: title fill, then the heading lines slide up and the paragraph fades in
+  runPageIntro((tl, at) => {
+    const easeOut = cssEase("--ease-out-strong");
+    const heading = document.querySelector<HTMLElement>(".intro-split_heading")!;
+    const text = document.querySelector<HTMLElement>(".intro-split_text")!;
+    const lines = splitLines(heading, "intro-split_heading-mask", "intro-split_heading-line");
+    gsap.set(heading, { visibility: "visible" });
+    tl.fromTo(lines, { yPercent: 125 }, { yPercent: 0, duration: s(LINE_DURATION), ease: easeOut, stagger: s(LINE_STAGGER) }, at(LINES_START))
+      .fromTo(text, { opacity: 0 }, { opacity: 1, duration: s(TEXT_DURATION), ease: easeOut }, at(TEXT_START));
+    return [heading, ...lines, text];
+  });
+
+  // Photo: 120% → 100% with the scroll
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    const box = document.querySelector<HTMLElement>(".intro-split_image-wrapper");
+    const image = box?.querySelector("img");
+    if (box && image) zoomOutOnScroll(image, box);
+  });
+</script>

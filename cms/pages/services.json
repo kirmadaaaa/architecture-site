@@ -1,0 +1,82 @@
+{
+  "header": {
+    "title": "Services"
+  },
+  "intro": {
+    "label": "What we do",
+    "heading": "Architecture and interiors from one studio, from the first site visit to the last chair.",
+    "text": "Most studios design the house and leave the inside to someone else. We do both, so the walls, the light and the furniture are decided together, by the same people. Every project is led by both partners from start to finish.",
+    "image": "bright-bedroom-red-padded-headboard-marble-floor.jpg",
+    "image_alt": "A bright bedroom with a red padded headboard and a white marble floor, opening through tall sliding glass doors onto a balcony with two green armchairs and a coffee table, overlooking trees and distant hills."
+  },
+  "services": {
+    "label": "Services",
+    "heading": "One studio for the house and everything inside it.",
+    "includes_label": "Includes",
+    "before_label": "Before",
+    "after_label": "After",
+    "items": [
+      {
+        "title": "New houses",
+        "before_after": false,
+        "text": "We start on the site, before any drawing: where the sun falls, how the land slopes, what the neighbours see. From there we develop the concept, prepare the planning application and produce the full set of construction drawings. Once building starts, we are on site every week until handover, so nothing is decided without us.",
+        "includes": ["Site analysis", "Concept design", "Planning application", "Construction drawings", "Contractor selection", "Site supervision"],
+        "image": "modern-house-timber-clad-walls-infinity-pool-stone-terrace.jpg",
+        "image_alt": "A modern house with timber-clad walls and full-height glass, opening onto a stone terrace with an infinity pool, set in a forest at golden hour.",
+        "after_image": "",
+        "after_image_alt": ""
+      },
+      {
+        "title": "Renovation",
+        "before_after": true,
+        "text": "Old houses come with history, limits and surprises. We survey the building first, decide what is worth keeping and handle the approvals that older buildings need. Then we design the changes, from a new kitchen to a full extension, so that the new parts sit naturally next to the old.",
+        "includes": ["Building survey", "Heritage approvals", "Extension design", "Structural coordination", "Site supervision"],
+        "image": "living-room-before-renovation-old-grey-sofa-bare-floor.jpg",
+        "image_alt": "A living room before renovation, bare and dated, with an old grey sofa and a low table on plain floorboards beside glass doors to an overgrown garden.",
+        "after_image": "renovated-living-room-light-grey-sofa-woven-rug.jpg",
+        "after_image_alt": "A renovated living room with a light grey sofa, a woven rug, linen curtains and lit shelves in a wall niche, opening through glass doors onto a timber deck."
+      },
+      {
+        "title": "Interior design",
+        "before_after": false,
+        "text": "Interiors are half of our practice, not an add-on. We have no house style: from quiet and natural to bold and full of colour, every interior is shaped around the people who live in it. We work on houses we designed and on homes designed by others, from a single room to the whole house. We plan how every room is used, choose materials and finishes, design the lighting and draw custom joinery, from kitchens and wardrobes to built-in seating. We also source furniture, art and objects, often from small workshops across India, and stay until the last piece is in place.",
+        "includes": ["Space planning", "Materials & finishes", "Lighting design", "Kitchens & bathrooms", "Custom joinery", "Furniture & art sourcing", "Styling & installation"],
+        "image": "colourful-open-plan-living-dining-room-teal-sofa.jpg",
+        "image_alt": "A colourful open-plan living and dining room with a teal sofa, a bright patterned rug, a coral wall with framed pictures, mismatched dining chairs and a rainbow staircase.",
+        "after_image": "",
+        "after_image_alt": ""
+      }
+    ]
+  },
+  "process": {
+    "label": "How we work",
+    "heading": "What working with us looks like.",
+    "text": "No surprises in scope, fee or who you deal with. Every project starts the same way.",
+    "time_label": "Time",
+    "outcome_label": "Outcome",
+    "fee_label": "Fee",
+    "steps": [
+      {
+        "title": "First conversation",
+        "text": "A free meeting on site or online to understand the house you want and the place it will stand.",
+        "time": "About an hour",
+        "outcome": "Site notes and first ideas",
+        "fee": "Free"
+      },
+      {
+        "title": "Clear proposal",
+        "text": "A written proposal with scope, timeline and a fixed fee for each stage, before any work begins.",
+        "time": "Within two weeks",
+        "outcome": "Scope, timeline and fee per stage",
+        "fee": "Free"
+      },
+      {
+        "title": "One team",
+        "text": "The same partners and project architect from the first sketch to the final walkthrough.",
+        "time": "The whole project",
+        "outcome": "Both partners and a named team",
+        "fee": "Fixed fee per stage"
+      }
+    ]
+  }
+}

@@ -137,6 +137,20 @@ The Work page's own text lives in `cms/pages/work.json`: `header` › `title` ("
 
 ---
 
+## Services page text
+
+The Services page's text lives in `cms/pages/services.json`:
+
+| Section | What it changes |
+|---|---|
+| `intro` | Section [01]: `label`, `heading`, `text`, and the photo (`image` = a file name from `src/assets/images/`, `image_alt` = its alt text) |
+| `services` | Section [02]: `label`, `heading`, the small labels (`includes_label`, `before_label`, `after_label`) and the services in order: `title`, `text`, `includes` (the tags, one `"…"` each), the photo (`image`, `image_alt`). Set `before_after` to `true` to show two photos side by side labelled Before (`image`) and After (`after_image`, `after_image_alt`). |
+| `process` | Section [03]: `label`, `heading`, `text`, the table labels (`time_label`, `outcome_label`, `fee_label`) and the steps in order (`title`, `text`, `time`, `outcome`, `fee`). Numbers 01, 02, 03 are added automatically. |
+
+A photo name that doesn't exist stops the build with an error naming it. `""` shows a grey placeholder.
+
+---
+
 ## Studio page text
 
 The Studio page's text lives in `cms/pages/studio.json`:

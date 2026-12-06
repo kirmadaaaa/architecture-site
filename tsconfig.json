@@ -8,10 +8,13 @@
     "dist"
   ],
   "compilerOptions": {
-    "baseUrl": ".",
+    // Path alias: "@cms/…" is short for "src/assets/cms/…" (the CMS image folders). The CMS JSON
+    // files use it for every image ("@cms/projects/stone-house/hero.jpg"), and Astro reads this
+    // setting to find those files when it builds. The path is relative to this file. (It used to
+    // rely on "baseUrl": ".", which newer TypeScript marks as deprecated; "./" does the same job.)
     "paths": {
       "@cms/*": [
-        "src/assets/cms/*"
+        "./src/assets/cms/*"
       ]
     }
   }

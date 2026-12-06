@@ -1628,6 +1628,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   // caption are simply there, the image has its own scroll reveal. Starts once the font has loaded.
   // The page stays scrollable. Only transform and opacity are animated; the navbar is never touched.
   import { gsap, ScrollTrigger, cssEase } from "../lib/gsap";
+  import { splitLines } from "../lib/split-lines";
 
   // ---- Timing (ms) ----
   // A1 · Name drop: each letter falls from one line above into place
@@ -1969,33 +1970,9 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
       const text = studioHeading.textContent!.trim();
       let played = false;
       let lines: HTMLElement[] = [];
-      // Wrap each word, group the words by their top position (= rendered line), rebuild as lines
+      // Split into its rendered lines (shared: src/lib/split-lines.ts), then park them below their masks
       const split = () => {
-        const words = text.split(/\s+/);
-        studioHeading.replaceChildren(
-          ...words.flatMap((word, i) => {
-            const span = document.createElement("span");
-            span.textContent = word;
-            return i ? [" ", span] : [span];
-          }),
-        );
-        const groups: string[][] = [];
-        let lastTop = NaN;
-        studioHeading.querySelectorAll("span").forEach((span) => {
-          if (span.offsetTop !== lastTop) groups.push([]);
-          lastTop = span.offsetTop;
-          groups[groups.length - 1].push(span.textContent!);
-        });
-        lines = groups.map((group) => {
-          const mask = document.createElement("span");
-          mask.className = "home-studio_line-mask";
-          const line = document.createElement("span");
-          line.className = "home-studio_line";
-          line.textContent = group.join(" ");
-          mask.append(line);
-          return line;
-        });
-        studioHeading.replaceChildren(...lines.map((line) => line.parentElement!));
+        lines = splitLines(studioHeading, "home-studio_line-mask", "home-studio_line");
         park(lines);
       };
       split();

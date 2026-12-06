@@ -6,21 +6,26 @@
 //   label   – the section's name (SectionHeader, shown as an eyebrow)
 //   number  – optional, e.g. "02" → "[02]"
 //   heading – the large heading (heading-style-section)
+//   text    – optional short paragraph under the heading (muted)
 import SectionHeader from "./SectionHeader.astro";
 
 interface Props {
   label: string;
   number?: string;
   heading: string;
+  text?: string;
 }
-const { label, number, heading } = Astro.props;
+const { label, number, heading, text } = Astro.props;
 ---
 
 <div class="section-heading_component">
   <div class="section-heading_label">
     <SectionHeader label={label} number={number} />
   </div>
-  <p class="section-heading_heading heading-style-section">{heading}</p>
+  <div class="section-heading_content">
+    <p class="section-heading_heading heading-style-section">{heading}</p>
+    {text && <p class="section-heading_text">{text}</p>}
+  </div>
 </div>
 
 <style is:global>
@@ -32,6 +37,12 @@ const { label, number, heading } = Astro.props;
   }
   .section-heading_label {
     padding-right: var(--spacing-large);
+  }
+  .section-heading_text {
+    max-width: var(--max-width-text);
+    margin-top: var(--spacing-large);
+    color: var(--text-muted);
+    font-size: var(--font-size-body-large);
   }
   @media (max-width: 991px) {
     .section-heading_component {

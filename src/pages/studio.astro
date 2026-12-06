@@ -8,8 +8,8 @@
 // Text: cms/pages/studio.json (via src/lib/studio.ts). Drawings: src/assets/art/. Photos:
 // static images in src/assets/images/, named in studio.json ("" = grey placeholder).
 // Interactions (script at the bottom; none with reduced motion, everything simply shown):
-//   page load: title fill, then the [01] heading lines slide up and the paragraph fades in
-//   [01] photo: starts at 120% and zooms out to fit as you scroll
+//   [01] (IntroSplit component): page load = title fill, then the heading lines slide up and the
+//     paragraph fades in; the photo zooms out from 120% with the scroll
 //   partners: each portrait opens from the centre (two page-coloured blocks slide out to the
 //     sides), then its text fades in (once, on scroll)
 //   principles: each drawing draws itself in with the scroll, once (--draw-progress, approved)
@@ -19,11 +19,11 @@
 //     on screen
 //   recognition: the rows fade and rise in as they scroll into view
 import { Image, getImage } from "astro:assets";
-import type { ImageMetadata } from "astro";
+import { staticImage, imageWidths } from "../lib/static-images";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/global/PageHeader.astro";
-import SectionHeader from "../components/global/SectionHeader.astro";
 import SectionHeading from "../components/global/SectionHeading.astro";
+import IntroSplit from "../components/global/IntroSplit.astro";
 import PrincipleArt from "../components/studio/PrincipleArt.astro";
 import { studioText } from "../lib/studio";
 
@@ -34,17 +34,10 @@ const lists = [
   { label: recognition.publications_label, items: recognition.publications },
 ];
 
-// Static images named in studio.json. A name that doesn't exist stops the build.
-const staticImages = import.meta.glob<{ default: ImageMetadata }>("../assets/images/*.{jpg,jpeg,png,webp}", { eager: true });
-const photo = (name: string) => {
-  if (!name) return undefined;
-  const found = staticImages[`../assets/images/${name}`]?.default;
-  if (!found) throw new Error(`studio.json: image "${name}" is not in src/assets/images/`);
-  return found;
-};
-const widthsFor = (img: ImageMetadata) => [...[480, 800, 1200, 1600].filter((w) => w < img.width), Math.min(img.width, 2400)];
+// Static images named in studio.json (shared lookup: src/lib/static-images.ts)
+const photo = (name: string) => staticImage(name, "studio.json");
+const widthsFor = imageWidths;
 
-const aboutImage = photo(about.image);
 // Team portraits are cut into slats: each slat shows its band of one image (CSS background),
 // so the photo is made once at 800px wide (WebP) and reused by all slats.
 const TEAM_SLATS = 8;
@@ -59,34 +52,15 @@ const teamPhotos = await Promise.all(
 <BaseLayout title="Studio" footerNumber="06">
   <PageHeader heading={header.title} inkFill />
 
-  {/* [01] About the studio */}
-  <section class="section_studio-about">
-    <div class="padding-global">
-      <div class="container-large">
-        <div class="padding-bottom padding-section-large">
-          <div class="studio-about_component">
-            <div class="studio-about_content">
-              <SectionHeader label={about.label} number="01" />
-              <p class="studio-about_heading">{about.heading}</p>
-              <p class="studio-about_text">{about.text}</p>
-            </div>
-            <figure class="studio-about_figure">
-              <div class="studio-about_image-wrapper">
-                {
-                  aboutImage ? (
-                    <Image src={aboutImage} alt={about.image_alt} widths={widthsFor(aboutImage)} sizes="(min-width: 992px) 58vw, 100vw" class="image-cover" loading="eager" />
-                  ) : (
-                    <div class="image-placeholder" />
-                  )
-                }
-              </div>
-              <figcaption class="studio-about_caption text-size-caption text-style-allcaps">{about.image_caption}</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <IntroSplit
+    label={about.label}
+    number="01"
+    heading={about.heading}
+    text={about.text}
+    image={photo(about.image)}
+    imageAlt={about.image_alt}
+    caption={about.image_caption}
+  />
 
   {/* [02] Partners */}
   <section class="section_studio-partners">
@@ -238,57 +212,6 @@ const teamPhotos = await Promise.all(
 </BaseLayout>
 
 <style is:global>
-  /* ---- [01] About: label + heading + paragraph (≈ 5/12) | photo (≈ 7/12), line above ---- */
-  .studio-about_component {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    padding-top: var(--spacing-xlarge);
-    border-top: var(--border-width-hairline) solid var(--border-primary);
-  }
-  .studio-about_content {
-    padding-right: var(--spacing-large);
-  }
-  .studio-about_heading {
-    margin-top: var(--spacing-large);
-    font-size: var(--font-size-h4);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
-  }
-  /* Lines made by the page-load script (src/lib/split-lines.ts): each line is a mask for its
-     text; the clip reaches a little past the box (descenders) without changing the layout */
-  .studio-about_heading-mask {
-    display: block;
-    clip-path: inset(-0.1em -0.1em -0.25em -0.1em);
-  }
-  .studio-about_heading-line {
-    display: block;
-  }
-  .studio-about_text {
-    margin-top: var(--spacing-large);
-    color: var(--text-muted);
-    font-size: var(--font-size-body-large);
-  }
-  .studio-about_figure {
-    margin: 0;
-  }
-  .studio-about_image-wrapper {
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-  }
-  .studio-about_caption {
-    margin-top: var(--spacing-small);
-    color: var(--text-muted);
-  }
-  /* Page-load start state (html.is-page-intro, see PageHeader): heading hidden until the
-     script has split it into lines, paragraph hidden */
-  .is-page-intro .studio-about_heading {
-    visibility: hidden;
-  }
-  .is-page-intro .studio-about_text {
-    opacity: 0;
-  }
-
   /* ---- [02] Partners: two cards side by side, lines above and below, a line between;
      each card: portrait (4:5) | discipline, name, bio ---- */
   .studio-partners_list {
@@ -542,17 +465,6 @@ const teamPhotos = await Promise.all(
 
   /* ---- Tablet ---- */
   @media (max-width: 991px) {
-    /* [01]: photo under the text, full width */
-    .studio-about_component {
-      grid-template-columns: minmax(0, 1fr);
-      padding-top: var(--spacing-medium);
-    }
-    .studio-about_content {
-      padding-right: 0;
-    }
-    .studio-about_figure {
-      margin-top: var(--spacing-xlarge);
-    }
     /* [02]: portrait above the text in each card */
     .studio-partners_item {
       grid-template-columns: minmax(0, 1fr);
@@ -619,17 +531,8 @@ const teamPhotos = await Promise.all(
   // Reduced motion: no animation anywhere; the drawings show finished (--draw-progress
   // defaults to 1), the team + button and hover still reveal the line, instantly.
   import { gsap, ScrollTrigger, cssEase } from "../lib/gsap";
-  import { runPageIntro } from "../lib/page-intro";
-  import { splitLines } from "../lib/split-lines";
-  import { zoomOutOnScroll } from "../lib/zoom-out";
 
   // ---- Timing (ms) ----
-  // Page load, counted from the start of the title fill (same as Contact / Work)
-  const LINES_START = 350;
-  const LINE_DURATION = 600;
-  const LINE_STAGGER = 100;
-  const TEXT_START = 650;
-  const TEXT_DURATION = 400;
   // Partners
   const WIPE_DURATION = 900; // portrait reveal: curtains slide from the centre to the sides
   const PARTNER_TEXT_AT = 400; // text fades in this long after its reveal starts
@@ -659,27 +562,10 @@ const teamPhotos = await Promise.all(
   const root = document.documentElement;
   const motion = () => matchMedia("(prefers-reduced-motion: no-preference)").matches;
 
-  // ---- Page load: title fill, then the [01] heading lines and paragraph
-  runPageIntro((tl, at) => {
-    const easeOut = cssEase("--ease-out-strong");
-    const heading = document.querySelector<HTMLElement>(".studio-about_heading")!;
-    const text = document.querySelector<HTMLElement>(".studio-about_text")!;
-    const lines = splitLines(heading, "studio-about_heading-mask", "studio-about_heading-line");
-    gsap.set(heading, { visibility: "visible" });
-    tl.fromTo(lines, { yPercent: 125 }, { yPercent: 0, duration: s(LINE_DURATION), ease: easeOut, stagger: s(LINE_STAGGER) }, at(LINES_START))
-      .fromTo(text, { opacity: 0 }, { opacity: 1, duration: s(TEXT_DURATION), ease: easeOut }, at(TEXT_START));
-    return [heading, ...lines, text];
-  });
-
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     const easeOut = cssEase("--ease-out-strong");
     const remPx = parseFloat(getComputedStyle(root).fontSize) || 16;
     const rise = (parseFloat(getComputedStyle(root).getPropertyValue("--spacing-medium")) || 1.5) * remPx;
-
-    // ---- [01] photo: starts at 120% and zooms out to fit as you scroll (shared: zoom-out.ts)
-    const aboutBox = document.querySelector<HTMLElement>(".studio-about_image-wrapper");
-    const aboutImage = aboutBox?.querySelector("img");
-    if (aboutBox && aboutImage) zoomOutOnScroll(aboutImage, aboutBox);
 
     // ---- Partners: each portrait opens from the centre (its two curtains slide out to the
     // sides, transform only; the image box clips them), then its text fades in

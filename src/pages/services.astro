@@ -1,21 +1,428 @@
 ---
 // PAGE: Services
+// Sections: header ("Services", ink fill on load) · [01] What we do (heading, paragraph |
+// photo) · [02] Services (three rows: photo or before / after pair | title, text, "Includes"
+// tags) · [03] How we work (label | heading, line, three step cards with a Time / Outcome /
+// Fee table) · footer Contact block numbered [04].
+// Text and photo names: cms/pages/services.json (via src/lib/services.ts). Photos: static images
+// in src/assets/images/ ("" = grey placeholder).
+// Step 1 = layout and content + the title fill. Step 2 adds: [01] reveal + photo zoom-out,
+// card numbers filling with blue, pinned "How we work" label on desktop.
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/global/PageHeader.astro";
+import SectionHeader from "../components/global/SectionHeader.astro";
+import SectionHeading from "../components/global/SectionHeading.astro";
+import IntroSplit from "../components/global/IntroSplit.astro";
+import { servicesText } from "../lib/services";
+import { staticImage, imageWidths } from "../lib/static-images";
+
+const { header, intro, services, process } = servicesText;
+const photo = (name: string) => staticImage(name, "services.json");
+const two = (n: number) => String(n).padStart(2, "0");
 ---
 
-<BaseLayout title="Services">
-  <PageHeader heading="Services" subheading="Services page intro placeholder." />
+<BaseLayout title="Services" footerNumber="04">
+  <PageHeader heading={header.title} inkFill />
 
-  <section class="section_services">
+  <IntroSplit
+    label={intro.label}
+    number="01"
+    heading={intro.heading}
+    text={intro.text}
+    image={photo(intro.image)}
+    imageAlt={intro.image_alt}
+  />
+
+  {/* [02] Services */}
+  <section class="section_services-list">
     <div class="padding-global">
       <div class="container-large">
-        <div class="padding-bottom padding-section">
-          <div class="text-rich-text max-width-text align-center">
-            <p>Services content placeholder.</p>
+        <div class="padding-bottom padding-section-large">
+          <div class="services-list_component">
+            <SectionHeading label={services.label} number="02" heading={services.heading} />
+            <ul class="services-list_list" role="list">
+              {
+                services.items.map((service) => {
+                  const before = photo(service.image);
+                  const after = photo(service.after_image);
+                  const sizesHalf = "(min-width: 992px) 25vw, 50vw";
+                  return (
+                    <li class="services-list_item">
+                      <div class="services-list_media">
+                      {service.before_after ? (
+                        <div class="services-list_image-wrapper is-compare">
+                          {[
+                            { img: before, alt: service.image_alt, label: services.before_label },
+                            { img: after, alt: service.after_image_alt, label: services.after_label },
+                          ].map((half) => (
+                            <div class="services-list_compare-half">
+                              {half.img ? (
+                                <Image src={half.img} alt={half.alt} widths={imageWidths(half.img, 1200)} sizes={sizesHalf} class="image-cover" />
+                              ) : (
+                                <div class="image-placeholder" />
+                              )}
+                              <span class="services-list_compare-label text-size-caption text-style-allcaps">{half.label}</span>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div class="services-list_image-wrapper">
+                          {before ? (
+                            <Image src={before} alt={service.image_alt} widths={imageWidths(before, 1600)} sizes="(min-width: 992px) 50vw, 100vw" class="image-cover" />
+                          ) : (
+                            <div class="image-placeholder" />
+                          )}
+                        </div>
+                      )}
+                      </div>
+                      <div class="services-list_content">
+                        <h3 class="services-list_title">{service.title}</h3>
+                        <p class="services-list_text">{service.text}</p>
+                        <p class="services-list_includes text-style-eyebrow">{services.includes_label}</p>
+                        <ul class="services-list_tags" role="list">
+                          {service.includes.map((tag) => (
+                            <li class="services-list_tag text-size-caption text-style-allcaps">{tag}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </li>
+                  );
+                })
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* [03] How we work */}
+  <section class="section_services-process">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-bottom padding-section-large">
+          <div class="services-process_component">
+            <div class="services-process_label">
+              <SectionHeader label={process.label} number="03" />
+            </div>
+            <div class="services-process_content">
+              <p class="heading-style-section">{process.heading}</p>
+              <p class="services-process_text">{process.text}</p>
+              <ol class="services-process_list" role="list">
+                {
+                  process.steps.map((step, i) => (
+                    <li class="services-process_card">
+                      {/* Number: blue outline with a filled copy in a mask over it; the fill
+                          rises once the whole card is in view (script) */}
+                      <span class="services-process_number" aria-hidden="true">
+                        <span class="services-process_number-outline">{two(i + 1)}</span>
+                        <span class="services-process_number-mask">
+                          <span class="services-process_number-fill">{two(i + 1)}</span>
+                        </span>
+                      </span>
+                      <h3 class="services-process_title">{step.title}</h3>
+                      <p class="services-process_card-text">{step.text}</p>
+                      <dl class="services-process_facts">
+                        {[
+                          { label: process.time_label, value: step.time },
+                          { label: process.outcome_label, value: step.outcome },
+                          { label: process.fee_label, value: step.fee },
+                        ].map((fact) => (
+                          <div class="services-process_fact">
+                            <dt class="services-process_fact-label text-size-caption text-style-allcaps">{fact.label}</dt>
+                            <dd class="services-process_fact-value">{fact.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </li>
+                  ))
+                }
+              </ol>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style is:global>
+  /* ---- [02] Services: rows of photo (half) | text (half), lines between ---- */
+  .services-list_list {
+    margin: var(--spacing-xxlarge) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .services-list_item {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-large);
+    align-items: start;
+    padding: var(--spacing-large) 0;
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
+  }
+  /* The photo's cell spans the row's full height. The photo is 4:3, but when the text is
+     taller it grows to the full height of the row (min-height), cropping to fill. */
+  .services-list_media {
+    align-self: stretch;
+  }
+  /* width: 100% keeps the box to its column: without it, a taller box (min-height) would also
+     grow wider to keep its 4:3 shape and run over the text */
+  .services-list_image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    min-height: 100%;
+    overflow: hidden;
+  }
+  /* When the photo is taller, the text stays in view while the photo scrolls past (sticky,
+     desktop only: tablet and phone stack them) */
+  @media (min-width: 992px) {
+    .services-list_content {
+      position: sticky;
+      top: var(--spacing-xxlarge);
+    }
+  }
+  /* Before / after: two photos side by side, a thin page-coloured line between, a small label
+     in each top-left corner */
+  .services-list_image-wrapper.is-compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .services-list_compare-half {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .services-list_compare-half + .services-list_compare-half {
+    border-left: var(--border-width-thick) solid var(--background-primary);
+  }
+  .services-list_compare-label {
+    position: absolute;
+    top: var(--spacing-small);
+    left: var(--spacing-small);
+    padding: var(--spacing-tiny) var(--spacing-xsmall);
+    background-color: var(--background-primary);
+    color: var(--text-primary);
+  }
+  .services-list_title {
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  .services-list_text {
+    margin-top: var(--spacing-medium);
+    color: var(--text-muted);
+    font-size: var(--font-size-body-large);
+  }
+  .services-list_includes {
+    margin-top: var(--spacing-large);
+    color: var(--text-muted);
+  }
+  /* Tags: joined boxes (like the Work filter, smaller and not clickable); they overlap their
+     borders by a hairline so they read as one strip and wrap cleanly */
+  .services-list_tags {
+    display: flex;
+    flex-wrap: wrap;
+    margin: var(--spacing-small) 0 0;
+    padding: 0 0 var(--border-width-hairline) var(--border-width-hairline);
+    list-style: none;
+  }
+  .services-list_tag {
+    margin: 0 0 calc(-1 * var(--border-width-hairline)) calc(-1 * var(--border-width-hairline));
+    padding: var(--spacing-xsmall) var(--spacing-small);
+    border: var(--border-width-hairline) solid var(--border-primary);
+    line-height: var(--line-height-normal);
+  }
+
+  /* ---- [03] How we work: label (≈ 5/12) | heading, line, cards (≈ 7/12), line above ---- */
+  .services-process_component {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-top: var(--spacing-medium);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .services-process_label {
+    padding-right: var(--spacing-large);
+  }
+  /* Desktop: the label stays at the top while the cards scroll (sticky, same height as the
+     cards stick at) */
+  @media (min-width: 992px) {
+    .services-process_label {
+      align-self: start;
+      position: sticky;
+      top: var(--spacing-xxlarge);
+    }
+  }
+  .services-process_text {
+    max-width: var(--max-width-text);
+    margin-top: var(--spacing-large);
+    color: var(--text-muted);
+    font-size: var(--font-size-body-large);
+  }
+  /* Cards: all the same height (grid rows 1fr = the tallest card's height); each sticks at the
+     same height near the top and the next one slides up over it (page-coloured background) */
+  .services-process_list {
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: var(--spacing-medium);
+    max-width: var(--max-width-medium);
+    margin: var(--spacing-xxlarge) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .services-process_card {
+    position: sticky;
+    top: var(--spacing-xxlarge);
+    padding: var(--spacing-medium);
+    border: var(--border-width-hairline) solid var(--border-primary);
+    background-color: var(--background-primary);
+  }
+  .services-process_number {
+    position: relative;
+    display: block;
+    width: fit-content;
+    color: var(--accent-primary);
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-solid);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  /* Outline = the number's text with a 1px blue stroke and no fill (shown while the fill waits);
+     the filled copy sits in a mask over it. The mask slides up while its text slides down by
+     the same amount, so the fill rises in place (transform only). Mask and copy are the same
+     height, so their opposite slides cancel out exactly. At rest (no JavaScript, reduced
+     motion) the number is simply filled. */
+  .services-process_number-outline {
+    display: block;
+    color: transparent;
+    -webkit-text-stroke: var(--border-width-hairline) var(--accent-primary);
+  }
+  .services-process_number-mask {
+    position: absolute;
+    inset: -0.15em -0.1em;
+    overflow: hidden;
+  }
+  .services-process_number-fill {
+    display: block;
+    padding: 0.15em 0.1em;
+  }
+  .services-process_title {
+    margin-top: var(--spacing-medium);
+    font-size: var(--font-size-h5);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  .services-process_card-text {
+    margin-top: var(--spacing-small);
+    color: var(--text-muted);
+    font-size: var(--font-size-body-large);
+  }
+  /* Time | Outcome | Fee: a small table of three boxes */
+  .services-process_facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: var(--spacing-medium) 0 0;
+    border: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .services-process_fact {
+    padding: var(--spacing-small);
+  }
+  .services-process_fact + .services-process_fact {
+    border-left: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .services-process_fact-label {
+    color: var(--text-muted);
+  }
+  .services-process_fact-value {
+    margin: var(--spacing-xxsmall) 0 0;
+  }
+
+  /* ---- Tablet: [01] photo under the text; [02] photo above the text; [03] label above ---- */
+  @media (max-width: 991px) {
+    .services-list_item,
+    .services-process_component {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .services-process_label {
+      padding-right: 0;
+    }
+    .services-process_label {
+      padding-bottom: var(--spacing-large);
+    }
+    .services-process_list {
+      max-width: none;
+    }
+  }
+  /* ---- Phones: tags one per line, the fact table stacked ---- */
+  @media (max-width: 767px) {
+    .services-list_tags {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .services-process_facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .services-process_fact + .services-process_fact {
+      border-left: 0;
+      border-top: var(--border-width-hairline) solid var(--border-primary);
+    }
+  }
+</style>
+
+<script>
+  // ============ Services page interactions ============
+  // [01] (IntroSplit component): page load = title fill, then the heading lines slide up and the
+  //   paragraph fades in (the label stays still); its photo zooms out with the scroll.
+  // Photos: every one starts at 120% and zooms out to fit as you scroll (shared: zoom-out.ts),
+//   including each half of the before / after.
+  // Services rows (desktop): the text column is sticky while a taller photo scrolls past (CSS).
+  // How we work: the label and the cards are sticky, the cards stack (CSS); each card's number
+  //   starts as a blue outline and fills (rising, like the page titles) once, when the whole
+  //   card is in view.
+  // Reduced motion: no animation; the numbers are simply filled.
+  import { gsap, ScrollTrigger, cssEase } from "../lib/gsap";
+  import { zoomOutOnScroll } from "../lib/zoom-out";
+
+  // ---- Timing (ms) ----
+  // Card numbers
+  const NUMBER_FILL_DURATION = 600; // --ease-standard, like the title fill
+  const NUMBER_FILL_START = "bottom bottom"; // the card's bottom edge reaches the bottom of the screen
+  const s = (ms: number) => ms / 1000;
+
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    // ---- Service photos zoom out from 120% as you scroll: each photo, and each half of the
+    // before / after (each in its own box). The [01] photo zooms in IntroSplit.
+    document
+      .querySelectorAll<HTMLElement>(".services-list_image-wrapper:not(.is-compare), .services-list_compare-half")
+      .forEach((box) => {
+        const image = box.querySelector("img");
+        if (image) zoomOutOnScroll(image, box);
+      });
+
+    // ---- Card numbers: outline until the whole card is in view, then the fill rises (once)
+    const fillEase = cssEase("--ease-standard");
+    const parts: HTMLElement[] = [];
+    document.querySelectorAll<HTMLElement>(".services-process_card").forEach((card) => {
+      const mask = card.querySelector<HTMLElement>(".services-process_number-mask")!;
+      const fill = card.querySelector<HTMLElement>(".services-process_number-fill")!;
+      parts.push(mask, fill);
+      gsap.set(mask, { yPercent: 100 }); // mask parked below, its text up by the same amount
+      gsap.set(fill, { yPercent: -100 });
+      ScrollTrigger.create({
+        trigger: card,
+        start: NUMBER_FILL_START,
+        once: true,
+        onEnter: () => {
+          gsap.to(mask, { yPercent: 0, duration: s(NUMBER_FILL_DURATION), ease: fillEase });
+          gsap.to(fill, { yPercent: 0, duration: s(NUMBER_FILL_DURATION), ease: fillEase });
+        },
+      });
+    });
+    return () => gsap.set(parts, { clearProps: "all" });
+  });
+</script>
