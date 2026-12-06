@@ -1,0 +1,74 @@
+{
+  "header": {
+    "title": "Studio"
+  },
+  "about": {
+    "label": "About the studio",
+    "heading": "Two disciplines, one practice. We founded the studio in 2012 to design the house and everything inside it as a single piece of work.",
+    "text": "Today we are a small team of architects and interior designers working from Bangalore on homes across India. Every project is led by both partners, from the first site visit to the last detail.",
+    "image": "bright-bedroom-red-padded-headboard-marble-floor.jpg",
+    "image_alt": "A bright bedroom with a red padded headboard and a white marble floor, opening through tall sliding glass doors onto a balcony with two green armchairs and a coffee table, overlooking trees and distant hills.",
+    "image_caption": "The studio, Bangalore"
+  },
+  "partners": {
+    "label": "Partners",
+    "heading": "Two partners, two disciplines, one table.",
+    "items": [
+      {
+        "discipline": "Architecture",
+        "name": "Thomas Hartwell",
+        "bio": "Trained in London and Basel, Thomas spent eight years designing residential projects before co-founding the studio. He leads the architecture of every house, from site analysis to construction drawings.",
+        "image": "man-glasses-black-shirt-bright-office-window.jpg"
+      },
+      {
+        "discipline": "Interiors",
+        "name": "Anna Kessler",
+        "bio": "Anna came to interiors through furniture design and spent six years in Copenhagen. She shapes how each house is lived in, from the plan of the rooms to the materials, light and objects.",
+        "image": "woman-grey-blazer-seated-window-ledge-laptop.jpg"
+      }
+    ]
+  },
+  "principles": {
+    "label": "Principles",
+    "heading": "What guides every project.",
+    "items": [
+      { "art": "ruler", "title": "No drawing before a visit", "text": "We don't start a design until we've stood on the site, at least twice, at different times of day." },
+      { "art": "compass", "title": "Four houses a year", "text": "We take on four new houses a year. When the year is full, we start a waiting list." },
+      { "art": "plumb-bob", "title": "Nothing we wouldn't touch", "text": "If a material only looks good from a distance, we don't use it. Every surface is chosen by hand." },
+      { "art": "house-model", "title": "The client lives there, not us", "text": "We design around how people actually live, even when it makes a less photogenic house." }
+    ]
+  },
+  "team": {
+    "label": "Team",
+    "heading": "The people behind every drawing.",
+    "items": [
+      { "name": "Meera Iyer", "role": "Associate Architect", "bio": "Walks every site first and knows each plot before the first sketch.", "image": "woman-long-brown-hair-chin-resting-hand.jpg" },
+      { "name": "Arjun Rao", "role": "Senior Architect", "bio": "Turns early sketches into drawings that can actually be built.", "image": "man-glasses-blue-suit-desk-laptop-phone.jpg" },
+      { "name": "Kavya Menon", "role": "Interior Designer", "bio": "Starts every room with the light, then the materials.", "image": "smiling-woman-braided-hair-plaid-shirt-grey-wall.jpg" },
+      { "name": "Rohan Shetty", "role": "Architect", "bio": "Models every house in 3D before the first meeting.", "image": "man-white-shirt-tie-tattooed-arms-crossed.jpg" },
+      { "name": "Ananya Gowda", "role": "Interior Designer", "bio": "Finds the stone, wood and fabrics, often straight from the maker.", "image": "woman-wavy-hair-teal-dress-black-blazer-street.jpg" },
+      { "name": "Vikram Nair", "role": "Project Manager", "bio": "Keeps budgets, schedules and clients calm at the same time.", "image": "man-grey-blazer-hands-pockets-painted-wall.jpg" },
+      { "name": "Priya Hegde", "role": "Junior Architect", "bio": "Draws the details nobody sees and everybody notices.", "image": "woman-navy-dress-white-garden-chair-notebook.jpg" },
+      { "name": "Karthik Reddy", "role": "Studio Manager", "bio": "Runs the studio, so the rest of us can draw.", "image": "man-dark-suit-arms-crossed-concrete-column.jpg" }
+    ]
+  },
+  "recognition": {
+    "label": "Recognition",
+    "heading": "Awards and publications.",
+    "awards_label": "Awards",
+    "awards": [
+      { "year": 2025, "title": "Residential Architecture Award, Shortlist", "project": "Stone House" },
+      { "year": 2024, "title": "Interior Design of the Year, Private Homes", "project": "Terrace House" },
+      { "year": 2023, "title": "Sustainable Building Prize", "project": "Pavilion House" },
+      { "year": 2022, "title": "Young Practice Award", "project": "Brick House" },
+      { "year": 2019, "title": "Residential Architecture Award, Winner", "project": "Alberto Apartment" }
+    ],
+    "publications_label": "Publications",
+    "publications": [
+      { "year": 2025, "title": "Casa Journal, “A House Built Around the Light”", "project": "Stone House" },
+      { "year": 2024, "title": "Form & Field, “Material Honesty”", "project": "Terrace House" },
+      { "year": 2023, "title": "Atelier Review, Studio profile", "project": "Hartwell & Kessler" },
+      { "year": 2022, "title": "Home & Design India, “Living in the Pavilion”", "project": "Pavilion House" }
+    ]
+  }
+}

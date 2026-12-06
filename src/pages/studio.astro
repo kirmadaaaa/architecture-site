@@ -1,21 +1,797 @@
 ---
 // PAGE: Studio
+// Sections: header ("Studio", ink fill on load) · [01] About the studio (heading, paragraph |
+// studio photo + caption) · [02] Partners (two cards: portrait | discipline, name, bio) ·
+// [03] Principles (four columns: number, line drawing, title, text) · [04] Team (eight
+// portraits with name and role) · [05] Recognition (awards and publications lists) · footer
+// Contact block numbered [06].
+// Text: cms/pages/studio.json (via src/lib/studio.ts). Drawings: src/assets/art/. Photos:
+// static images in src/assets/images/, named in studio.json ("" = grey placeholder).
+// Interactions (script at the bottom; none with reduced motion, everything simply shown):
+//   page load: title fill, then the [01] heading lines slide up and the paragraph fades in
+//   [01] photo: starts at 120% and zooms out to fit as you scroll
+//   partners: each portrait opens from the centre (two page-coloured blocks slide out to the
+//     sides), then its text fades in (once, on scroll)
+//   principles: each drawing draws itself in with the scroll, once (--draw-progress, approved)
+//   team: hover a portrait (tablet / phone / touch screens: its + button) → it splits into
+//     horizontal slats that flip away top → bottom, revealing a light-blue panel with a line
+//     about the person; on tablet / phone each card plays it once by itself when first fully
+//     on screen
+//   recognition: the rows fade and rise in as they scroll into view
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/global/PageHeader.astro";
+import SectionHeader from "../components/global/SectionHeader.astro";
+import SectionHeading from "../components/global/SectionHeading.astro";
+import PrincipleArt from "../components/studio/PrincipleArt.astro";
+import { studioText } from "../lib/studio";
+
+const { header, about, partners, principles, team, recognition } = studioText;
+const two = (n: number) => String(n).padStart(2, "0");
+const lists = [
+  { label: recognition.awards_label, items: recognition.awards },
+  { label: recognition.publications_label, items: recognition.publications },
+];
+
+// Static images named in studio.json. A name that doesn't exist stops the build.
+const staticImages = import.meta.glob<{ default: ImageMetadata }>("../assets/images/*.{jpg,jpeg,png,webp}", { eager: true });
+const photo = (name: string) => {
+  if (!name) return undefined;
+  const found = staticImages[`../assets/images/${name}`]?.default;
+  if (!found) throw new Error(`studio.json: image "${name}" is not in src/assets/images/`);
+  return found;
+};
+const widthsFor = (img: ImageMetadata) => [...[480, 800, 1200, 1600].filter((w) => w < img.width), Math.min(img.width, 2400)];
+
+const aboutImage = photo(about.image);
+// Team portraits are cut into slats: each slat shows its band of one image (CSS background),
+// so the photo is made once at 800px wide (WebP) and reused by all slats.
+const TEAM_SLATS = 8;
+const teamPhotos = await Promise.all(
+  team.items.map(async (member) => {
+    const img = photo(member.image);
+    return img ? (await getImage({ src: img, width: Math.min(img.width, 800), format: "webp" })).src : undefined;
+  }),
+);
 ---
 
-<BaseLayout title="Studio">
-  <PageHeader heading="Studio" subheading="Studio page intro placeholder." />
+<BaseLayout title="Studio" footerNumber="06">
+  <PageHeader heading={header.title} inkFill />
 
-  <section class="section_studio">
+  {/* [01] About the studio */}
+  <section class="section_studio-about">
     <div class="padding-global">
       <div class="container-large">
-        <div class="padding-bottom padding-section">
-          <div class="text-rich-text max-width-text align-center">
-            <p>Studio content placeholder.</p>
+        <div class="padding-bottom padding-section-large">
+          <div class="studio-about_component">
+            <div class="studio-about_content">
+              <SectionHeader label={about.label} number="01" />
+              <p class="studio-about_heading">{about.heading}</p>
+              <p class="studio-about_text">{about.text}</p>
+            </div>
+            <figure class="studio-about_figure">
+              <div class="studio-about_image-wrapper">
+                {
+                  aboutImage ? (
+                    <Image src={aboutImage} alt={about.image_alt} widths={widthsFor(aboutImage)} sizes="(min-width: 992px) 58vw, 100vw" class="image-cover" loading="eager" />
+                  ) : (
+                    <div class="image-placeholder" />
+                  )
+                }
+              </div>
+              <figcaption class="studio-about_caption text-size-caption text-style-allcaps">{about.image_caption}</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* [02] Partners */}
+  <section class="section_studio-partners">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-bottom padding-section-large">
+          <div class="studio-partners_component">
+            <SectionHeading label={partners.label} number="02" heading={partners.heading} />
+            <div class="studio-partners_list">
+              {
+                partners.items.map((partner) => {
+                  const img = photo(partner.image);
+                  return (
+                    <article class="studio-partners_item">
+                      <div class="studio-partners_image-wrapper">
+                        {/* Two blocks in the page colour over the portrait, meeting in the middle;
+                            they slide out to the sides to reveal it (script) */}
+                        <span class="studio-partners_curtain is-left" aria-hidden="true" />
+                        <span class="studio-partners_curtain is-right" aria-hidden="true" />
+                        {img ? (
+                          <Image src={img} alt={`Portrait of ${partner.name}`} widths={widthsFor(img).filter((w) => w <= 1200)} sizes="(min-width: 992px) 22vw, (min-width: 768px) 45vw, 100vw" class="image-cover" />
+                        ) : (
+                          <div class="image-placeholder" />
+                        )}
+                      </div>
+                      <div class="studio-partners_content">
+                        <p class="studio-partners_discipline text-style-eyebrow">{partner.discipline}</p>
+                        <h3 class="studio-partners_name">{partner.name}</h3>
+                        <p class="studio-partners_bio">{partner.bio}</p>
+                      </div>
+                    </article>
+                  );
+                })
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* [03] Principles */}
+  <section class="section_studio-principles">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-bottom padding-section-large">
+          <div class="studio-principles_component">
+            <SectionHeading label={principles.label} number="03" heading={principles.heading} />
+            <ol class="studio-principles_list" role="list">
+              {
+                principles.items.map((principle, i) => (
+                  <li class="studio-principles_item">
+                    <span class="studio-principles_number text-size-caption" aria-hidden="true">{two(i + 1)}</span>
+                    <div class="studio-principles_art">
+                      <PrincipleArt name={principle.art} />
+                    </div>
+                    <h3 class="studio-principles_title">{principle.title}</h3>
+                    <p class="studio-principles_text">{principle.text}</p>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* [04] Team. Each portrait: the light-blue panel with the person's line underneath, the
+      photo on top cut into slats (they flip away to reveal the panel), and a + button for touch
+      screens and keyboards. */}
+  <section class="section_studio-team">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-bottom padding-section-large">
+          <div class="studio-team_component">
+            <SectionHeading label={team.label} number="04" heading={team.heading} />
+            <ul class="studio-team_list" role="list">
+              {
+                team.items.map((member, i) => (
+                  <li class="studio-team_item">
+                    <div
+                      class:list={["studio-team_visual", { "is-placeholder": !teamPhotos[i] }]}
+                      style={teamPhotos[i] ? `--photo: url("${teamPhotos[i]}")` : undefined}
+                    >
+                      <p class="studio-team_bio" id={`studio-team-bio-${i + 1}`}>{member.bio}</p>
+                      <div class="studio-team_slats" aria-hidden="true">
+                        {Array.from({ length: TEAM_SLATS }, (_, s) => (
+                          <span class="studio-team_slat" style={`--slat: ${s}`} />
+                        ))}
+                      </div>
+                      <div
+                        class="studio-team_photo"
+                        role={teamPhotos[i] ? "img" : undefined}
+                        aria-label={teamPhotos[i] ? `Portrait of ${member.name}` : undefined}
+                      />
+                      <button
+                        class="studio-team_toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls={`studio-team-bio-${i + 1}`}
+                        aria-label={`About ${member.name}`}
+                      >
+                        <svg class="studio-team_toggle-icon" viewBox="0 0 12 12" aria-hidden="true">
+                          <path d="M6 0v12M0 6h12" fill="none" stroke="currentColor" stroke-width="1.5" />
+                        </svg>
+                      </button>
+                    </div>
+                    <h3 class="studio-team_name">{member.name}</h3>
+                    <p class="studio-team_role">{member.role}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* [05] Recognition */}
+  <section class="section_studio-recognition">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="padding-bottom padding-section-large">
+          <div class="studio-recognition_component">
+            <SectionHeading label={recognition.label} number="05" heading={recognition.heading} />
+            {
+              lists.map((list) => (
+                <div class="studio-recognition_group">
+                  <h3 class="studio-recognition_label text-style-eyebrow">{list.label}</h3>
+                  <ol class="studio-recognition_list" role="list">
+                    {list.items.map((item) => (
+                      <li class="studio-recognition_row">
+                        <span class="studio-recognition_year">{item.year}</span>
+                        <span class="studio-recognition_title">{item.title}</span>
+                        <span class="studio-recognition_project">{item.project}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))
+            }
           </div>
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style is:global>
+  /* ---- [01] About: label + heading + paragraph (≈ 5/12) | photo (≈ 7/12), line above ---- */
+  .studio-about_component {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-top: var(--spacing-xlarge);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .studio-about_content {
+    padding-right: var(--spacing-large);
+  }
+  .studio-about_heading {
+    margin-top: var(--spacing-large);
+    font-size: var(--font-size-h4);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  /* Lines made by the page-load script (src/lib/split-lines.ts): each line is a mask for its
+     text; the clip reaches a little past the box (descenders) without changing the layout */
+  .studio-about_heading-mask {
+    display: block;
+    clip-path: inset(-0.1em -0.1em -0.25em -0.1em);
+  }
+  .studio-about_heading-line {
+    display: block;
+  }
+  .studio-about_text {
+    margin-top: var(--spacing-large);
+    color: var(--text-muted);
+    font-size: var(--font-size-body-large);
+  }
+  .studio-about_figure {
+    margin: 0;
+  }
+  .studio-about_image-wrapper {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  .studio-about_caption {
+    margin-top: var(--spacing-small);
+    color: var(--text-muted);
+  }
+  /* Page-load start state (html.is-page-intro, see PageHeader): heading hidden until the
+     script has split it into lines, paragraph hidden */
+  .is-page-intro .studio-about_heading {
+    visibility: hidden;
+  }
+  .is-page-intro .studio-about_text {
+    opacity: 0;
+  }
+
+  /* ---- [02] Partners: two cards side by side, lines above and below, a line between;
+     each card: portrait (4:5) | discipline, name, bio ---- */
+  .studio-partners_list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: var(--spacing-xxlarge);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .studio-partners_item {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-medium);
+    align-items: start;
+    padding: var(--spacing-medium);
+  }
+  .studio-partners_item + .studio-partners_item {
+    border-left: var(--border-width-hairline) solid var(--border-primary);
+  }
+  /* position + overflow: the curtains sit over the portrait and are clipped as they slide out */
+  .studio-partners_image-wrapper {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: var(--border-width-hairline) solid var(--border-primary);
+  }
+  /* Reveal curtains: each covers half the portrait (overlapping a hairline in the middle, so
+     no line shows between them). At rest they're slid out of the box (portrait visible), so
+     without JavaScript or with reduced motion nothing covers it; the script moves them in
+     before the reveal. */
+  .studio-partners_curtain {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: calc(50% + var(--border-width-hairline));
+    background-color: var(--background-primary);
+  }
+  .studio-partners_curtain.is-left {
+    left: 0;
+    transform: translateX(-100%);
+  }
+  .studio-partners_curtain.is-right {
+    right: 0;
+    transform: translateX(100%);
+  }
+  .studio-partners_discipline {
+    color: var(--text-muted);
+  }
+  .studio-partners_name {
+    margin-top: var(--spacing-medium);
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  .studio-partners_bio {
+    margin-top: var(--spacing-medium);
+    font-size: var(--font-size-body-large);
+  }
+
+  /* ---- [03] Principles: four columns with lines between, above and below; each: number,
+     drawing (centred), title, text ---- */
+  .studio-principles_list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: var(--spacing-xxlarge) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .studio-principles_item {
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-medium) var(--spacing-medium) var(--spacing-large);
+  }
+  .studio-principles_item + .studio-principles_item {
+    border-left: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .studio-principles_number {
+    color: var(--text-muted);
+  }
+  .studio-principles_art {
+    display: flex;
+    justify-content: center;
+    margin: var(--spacing-large) 0 var(--spacing-xlarge);
+  }
+  .studio-principles_title {
+    font-size: var(--font-size-h6);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-snug);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  .studio-principles_text {
+    margin-top: var(--spacing-small);
+    color: var(--text-muted);
+  }
+
+  /* ---- [04] Team: four columns, lines between and under each row; each: portrait (4:5),
+     name, role ---- */
+  .studio-team_list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: var(--spacing-xxlarge) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .studio-team_item {
+    padding: var(--spacing-medium) var(--spacing-medium) var(--spacing-large);
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
+    border-left: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .studio-team_item:nth-child(4n + 1) {
+    border-left: 0;
+  }
+  .studio-team_visual {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+  /* Underneath: the person's line, bottom-left, on light blue */
+  .studio-team_bio {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: var(--spacing-medium);
+    background-color: var(--accent-subtle);
+    font-size: var(--font-size-body-large);
+    line-height: var(--line-height-snug);
+  }
+  /* On top: the photo as 8 slats, each showing its band of the photo (background 8× as tall,
+     shifted by the slat's index). The slats overlap by a hairline so no seam shows between
+     them. perspective = the depth for the flip. */
+  .studio-team_slats {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: repeat(8, minmax(0, 1fr));
+    perspective: 60rem;
+  }
+  .studio-team_slat {
+    margin-bottom: calc(-1 * var(--border-width-hairline));
+    background-image: var(--photo);
+    background-size: 100% 800%;
+    background-position: 0 calc(var(--slat) * 100% / 7);
+    backface-visibility: hidden;
+  }
+  /* At rest: the whole photo in one piece on top (cut into slats it can show hairline seams
+     at some screen scalings); the flip hides it and uses the slats, the way back shows it
+     again. Both scale the photo the same way (it's cropped to the box's 4:5). */
+  .studio-team_photo {
+    position: absolute;
+    inset: 0;
+    background-image: var(--photo);
+    background-size: 100% 100%;
+  }
+  .studio-team_visual.is-placeholder .studio-team_slat,
+  .studio-team_visual.is-placeholder .studio-team_photo {
+    background-color: var(--border-primary);
+  }
+  /* + button: shown on tablet and phone sizes (≤ 991px) and on touch screens (no hover) at any
+     size, and when reached with the keyboard. On desktop with a mouse, hover does the job. */
+  .studio-team_toggle {
+    position: absolute;
+    top: var(--spacing-xsmall);
+    right: var(--spacing-xsmall);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--spacing-large);
+    height: var(--spacing-large);
+    border: var(--border-width-hairline) solid var(--border-primary);
+    background-color: var(--background-primary);
+    color: var(--text-primary);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .studio-team_toggle:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+    outline: var(--border-width-thick) solid var(--accent-primary);
+    outline-offset: var(--spacing-tiny);
+  }
+  @media (hover: none), (max-width: 991px) {
+    .studio-team_toggle {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+  .studio-team_toggle-icon {
+    width: var(--spacing-xsmall);
+    transition: transform var(--duration-medium) var(--ease-out-strong);
+  }
+  .studio-team_toggle[aria-expanded="true"] .studio-team_toggle-icon {
+    transform: rotate(45deg);
+  }
+  .studio-team_name {
+    margin-top: var(--spacing-medium);
+    font-size: var(--font-size-body-large);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-snug);
+  }
+  .studio-team_role {
+    margin-top: var(--spacing-tiny);
+    color: var(--text-muted);
+  }
+
+  /* ---- [05] Recognition: per list, label (≈ 5/12) | rows (≈ 7/12), line above;
+     each row: year | title | project ---- */
+  .studio-recognition_group {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    margin-top: var(--spacing-xxlarge);
+    padding-top: var(--spacing-medium);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .studio-recognition_group + .studio-recognition_group {
+    margin-top: var(--spacing-xlarge);
+  }
+  .studio-recognition_label {
+    padding-right: var(--spacing-large);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-normal);
+  }
+  .studio-recognition_list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* 8rem year column: component-specific value (no token) */
+  .studio-recognition_row {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr) auto;
+    gap: var(--spacing-medium);
+    align-items: baseline;
+    padding: var(--spacing-small) 0;
+    border-bottom: var(--border-width-hairline) solid var(--border-primary);
+    font-size: var(--font-size-body-large);
+  }
+  .studio-recognition_year,
+  .studio-recognition_project {
+    color: var(--text-muted);
+  }
+  .studio-recognition_project {
+    font-size: var(--font-size-body);
+    text-align: right;
+  }
+
+  /* ---- Tablet ---- */
+  @media (max-width: 991px) {
+    /* [01]: photo under the text, full width */
+    .studio-about_component {
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: var(--spacing-medium);
+    }
+    .studio-about_content {
+      padding-right: 0;
+    }
+    .studio-about_figure {
+      margin-top: var(--spacing-xlarge);
+    }
+    /* [02]: portrait above the text in each card */
+    .studio-partners_item {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* [03] + [04]: two columns */
+    .studio-principles_list,
+    .studio-team_list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .studio-principles_item:nth-child(n + 3) {
+      border-top: var(--border-width-hairline) solid var(--border-primary);
+    }
+    .studio-principles_item:nth-child(3) {
+      border-left: 0;
+    }
+    .studio-team_item:nth-child(4n + 1) {
+      border-left: var(--border-width-hairline) solid var(--border-primary);
+    }
+    .studio-team_item:nth-child(2n + 1) {
+      border-left: 0;
+    }
+    /* [05]: label above its rows */
+    .studio-recognition_group {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .studio-recognition_label {
+      padding-right: 0;
+      padding-bottom: var(--spacing-small);
+    }
+  }
+
+  /* ---- Phones ---- */
+  @media (max-width: 767px) {
+    /* [02], [03], [04]: one column, lines between the items */
+    .studio-partners_list,
+    .studio-principles_list,
+    .studio-team_list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .studio-partners_item + .studio-partners_item,
+    .studio-principles_item + .studio-principles_item {
+      border-left: 0;
+      border-top: var(--border-width-hairline) solid var(--border-primary);
+    }
+    .studio-team_item,
+    .studio-team_item:nth-child(2n + 1),
+    .studio-team_item:nth-child(4n + 1) {
+      border-left: 0;
+    }
+    /* [05]: year | title, project under the title */
+    .studio-recognition_row {
+      grid-template-columns: 4rem minmax(0, 1fr);
+      row-gap: var(--spacing-tiny);
+    }
+    .studio-recognition_project {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+</style>
+
+<script>
+  // ============ Studio page interactions ============
+  // Reduced motion: no animation anywhere; the drawings show finished (--draw-progress
+  // defaults to 1), the team + button and hover still reveal the line, instantly.
+  import { gsap, ScrollTrigger, cssEase } from "../lib/gsap";
+  import { runPageIntro } from "../lib/page-intro";
+  import { splitLines } from "../lib/split-lines";
+  import { zoomOutOnScroll } from "../lib/zoom-out";
+
+  // ---- Timing (ms) ----
+  // Page load, counted from the start of the title fill (same as Contact / Work)
+  const LINES_START = 350;
+  const LINE_DURATION = 600;
+  const LINE_STAGGER = 100;
+  const TEXT_START = 650;
+  const TEXT_DURATION = 400;
+  // Partners
+  const WIPE_DURATION = 900; // portrait reveal: curtains slide from the centre to the sides
+  const PARTNER_TEXT_AT = 400; // text fades in this long after its reveal starts
+  const PARTNER_TEXT_DURATION = 400;
+  const PARTNER_STAGGER = 150; // side by side: the second card starts this long after the first
+  const PARTNERS_START = "80% bottom"; // 80% of the portrait is in view (its 80% line reaches the screen's bottom)
+  // Principles: each drawing draws in from when its top reaches 85% of the screen height until
+  // its top reaches the top of the screen (then it's finished)
+  const DRAW_START = "top 85%";
+  const DRAW_END = "top top";
+  // Team slats
+  const SLAT_DURATION = 300;
+  const SLAT_STAGGER = 45; // top → bottom (back: bottom → top)
+  // Slightly past edge-on: with the 3D perspective a slat at exactly 90° still shows as a
+  // thin line; past it, its back faces us and is hidden (backface-visibility)
+  const SLAT_END_DEG = -100;
+  // Tablet / phone (≤ 991px): the first time a portrait is fully on screen, its card shows the
+  // flip once by itself (slats away, text, back to the photo), so visitors see what the +
+  // button does. TEAM_DEMO_HOLD = how long the text stays before the slats flip back.
+  const TEAM_DEMO_HOLD = 0;
+  // Recognition rows
+  const ROW_DURATION = 400;
+  const ROW_STAGGER = 80;
+  const ROW_START = "top 90%";
+  const s = (ms: number) => ms / 1000;
+
+  const root = document.documentElement;
+  const motion = () => matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+  // ---- Page load: title fill, then the [01] heading lines and paragraph
+  runPageIntro((tl, at) => {
+    const easeOut = cssEase("--ease-out-strong");
+    const heading = document.querySelector<HTMLElement>(".studio-about_heading")!;
+    const text = document.querySelector<HTMLElement>(".studio-about_text")!;
+    const lines = splitLines(heading, "studio-about_heading-mask", "studio-about_heading-line");
+    gsap.set(heading, { visibility: "visible" });
+    tl.fromTo(lines, { yPercent: 125 }, { yPercent: 0, duration: s(LINE_DURATION), ease: easeOut, stagger: s(LINE_STAGGER) }, at(LINES_START))
+      .fromTo(text, { opacity: 0 }, { opacity: 1, duration: s(TEXT_DURATION), ease: easeOut }, at(TEXT_START));
+    return [heading, ...lines, text];
+  });
+
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    const easeOut = cssEase("--ease-out-strong");
+    const remPx = parseFloat(getComputedStyle(root).fontSize) || 16;
+    const rise = (parseFloat(getComputedStyle(root).getPropertyValue("--spacing-medium")) || 1.5) * remPx;
+
+    // ---- [01] photo: starts at 120% and zooms out to fit as you scroll (shared: zoom-out.ts)
+    const aboutBox = document.querySelector<HTMLElement>(".studio-about_image-wrapper");
+    const aboutImage = aboutBox?.querySelector("img");
+    if (aboutBox && aboutImage) zoomOutOnScroll(aboutImage, aboutBox);
+
+    // ---- Partners: each portrait opens from the centre (its two curtains slide out to the
+    // sides, transform only; the image box clips them), then its text fades in
+    const partnerList = document.querySelector<HTMLElement>(".studio-partners_list");
+    const partnerCurtains = gsap.utils.toArray<HTMLElement>(".studio-partners_curtain");
+    const partnerTexts = gsap.utils.toArray<HTMLElement>(".studio-partners_content");
+    if (partnerList) {
+      const cards = [...partnerList.querySelectorAll<HTMLElement>(".studio-partners_item")];
+      gsap.set(partnerCurtains, { xPercent: 0, x: 0 }); // closed: covering the portraits
+      gsap.set(partnerTexts, { opacity: 0 });
+      // Each card opens on its own, once 80% of its portrait is in view. A card that sits beside
+      // the previous one (same row) waits PARTNER_STAGGER, so side by side they open one after
+      // the other; stacked (phones) each opens when it arrives.
+      cards.forEach((card, i) => {
+        const beside = i > 0 && card.offsetTop === cards[i - 1].offsetTop;
+        const start = beside ? s(PARTNER_STAGGER) : 0;
+        const tl = gsap.timeline({ paused: true });
+        tl.to(card.querySelector(".studio-partners_curtain.is-left"), { xPercent: -100, duration: s(WIPE_DURATION), ease: easeOut }, start)
+          .to(card.querySelector(".studio-partners_curtain.is-right"), { xPercent: 100, duration: s(WIPE_DURATION), ease: easeOut }, start)
+          .to(card.querySelector(".studio-partners_content"), { opacity: 1, duration: s(PARTNER_TEXT_DURATION), ease: easeOut }, start + s(PARTNER_TEXT_AT));
+        ScrollTrigger.create({
+          trigger: card.querySelector(".studio-partners_image-wrapper"),
+          start: PARTNERS_START,
+          once: true,
+          onEnter: () => tl.play(),
+        });
+      });
+    }
+
+    // ---- Principles: each drawing draws in with the scroll (--draw-progress 0 → 1, approved),
+    // forward only: scrolling back up doesn't undraw it, and once finished it stays finished
+    // (its trigger is removed).
+    const drawings = gsap.utils.toArray<HTMLElement>(".studio-principles_item .principle-art_component");
+    gsap.set(drawings, { "--draw-progress": 0 });
+    drawings.forEach((art) => {
+      let drawn = 0;
+      ScrollTrigger.create({
+        trigger: art,
+        start: DRAW_START,
+        end: DRAW_END,
+        onUpdate: (self) => {
+          if (self.progress <= drawn) return;
+          drawn = self.progress;
+          gsap.set(art, { "--draw-progress": drawn });
+          if (drawn >= 1) self.kill();
+        },
+        // Loaded or jumped already past the end (e.g. a link to lower down): drawn at once
+        onLeave: (self) => {
+          gsap.set(art, { "--draw-progress": 1 });
+          self.kill();
+        },
+      });
+    });
+
+    // ---- Recognition: rows rise and fade in, one after another, as they come into view
+    const rows = gsap.utils.toArray<HTMLElement>(".studio-recognition_row");
+    gsap.set(rows, { y: rise, opacity: 0 });
+    ScrollTrigger.batch(rows, {
+      start: `top-=${rise} ${ROW_START.split(" ")[1]}`, // measured without the start offset
+      once: true,
+      onEnter: (batch) => gsap.to(batch, { y: 0, opacity: 1, duration: s(ROW_DURATION), ease: easeOut, stagger: s(ROW_STAGGER) }),
+    });
+
+    return () => gsap.set([...rows, ...drawings, ...partnerCurtains, ...partnerTexts], { clearProps: "all" });
+  });
+
+  // ---- Team: slats flip away (hover on desktop with a mouse; the + button on tablet / phone
+  // sizes, touch screens and keyboard) to reveal
+  // the light-blue panel with the person's line; they flip back on mouse out / second tap.
+  // Each slat turns on its own horizontal axis until it's past edge-on (invisible), top → bottom;
+  // reversing plays it back bottom → top. Transform only.
+  // Hover only on desktop sizes with a mouse (checked each time, so resizing the window works);
+  // at ≤ 991px the + button is shown and does it instead
+  const hoverMode = matchMedia("(hover: hover) and (min-width: 992px)");
+  const demoMode = matchMedia("(max-width: 991px)");
+  document.querySelectorAll<HTMLElement>(".studio-team_item").forEach((item) => {
+    const slats = item.querySelectorAll<HTMLElement>(".studio-team_slat");
+    const button = item.querySelector<HTMLButtonElement>(".studio-team_toggle")!;
+    const visual = item.querySelector<HTMLElement>(".studio-team_visual")!;
+    const photo = item.querySelector<HTMLElement>(".studio-team_photo")!;
+    const flip = gsap.timeline({ paused: true });
+    // the one-piece photo makes way for the slats as the flip starts (and returns when it's back)
+    flip.set(photo, { autoAlpha: 0 }, 0.001);
+    flip.to(slats, { rotationX: SLAT_END_DEG, duration: s(SLAT_DURATION), ease: cssEase("--ease-in-standard", "power2.in"), stagger: s(SLAT_STAGGER) });
+
+    const show = (open: boolean) => {
+      button.setAttribute("aria-expanded", String(open));
+      if (!motion()) flip.progress(open ? 1 : 0).pause();
+      else if (open) flip.play();
+      else flip.reverse();
+    };
+    visual.addEventListener("mouseenter", () => hoverMode.matches && show(true));
+    visual.addEventListener("mouseleave", () => hoverMode.matches && show(false));
+
+    // Tablet / phone: one demo flip (there and back) the first time the portrait is fully on
+    // screen (its bottom reaches the bottom of the screen). A tap on + during it takes over.
+    let demoBack: gsap.core.Tween | null = null;
+    ScrollTrigger.create({
+      trigger: visual,
+      start: "bottom bottom",
+      once: true,
+      onEnter: () => {
+        if (!demoMode.matches || !motion() || button.getAttribute("aria-expanded") === "true") return;
+        show(true);
+        demoBack = gsap.delayedCall(flip.duration() + s(TEAM_DEMO_HOLD), () => show(false));
+      },
+    });
+
+    button.addEventListener("click", () => {
+      demoBack?.kill();
+      demoBack = null;
+      show(button.getAttribute("aria-expanded") !== "true");
+    });
+  });
+</script>

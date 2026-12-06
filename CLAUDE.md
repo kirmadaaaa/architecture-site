@@ -54,11 +54,20 @@ Template pages, Variables, combo classes).
   wordmark reveal + "&" hand-off to "Back to top", Contact page load sequence (title ink fill, heading
   lines, paragraph, detail rows), Contact scroll reveals (form fields, questions), Contact questions
   accordion, Work page load sequence, Work project cards tilt-in on scroll, category pages switching
-  category in place with the title fill replay). Use the motion tokens
-  (in GSAP: `cssEase("--ease-out-strong")` from `src/lib/gsap.ts`). Movement and
-  reveals animate only `transform` and `opacity`; hover/focus colour changes may transition
-  colour (`--duration-fast` + `--ease-standard`). Exception approved by the owner: the home
-  Approach accordion and the Contact questions accordion animate their panels' height. Respect `prefers-reduced-motion`. Never leave a
+  category in place with the title fill replay, Studio: [01] load reveal, partner portrait wipe,
+  Principles drawings drawn on with the scroll (once), team slat flip on hover / + button, Recognition rows;
+  zoom-out on scroll (120% → 100%, `src/lib/zoom-out.ts`) for the Studio [01] photo and the Work /
+  category featured card). Use the motion tokens
+  (in GSAP: `cssEase("--ease-out-strong")` from `src/lib/gsap.ts`). **Motion rule:** movement and
+  reveals animate `transform` and `opacity`: the browser animates these two without
+  recalculating the page layout, so they stay smooth on any device. When another property would
+  give a clearly better effect (e.g. `clip-path` for a wipe, `stroke-dashoffset` for drawing an
+  SVG line, height for an accordion), Claude suggests it, explains the trade-off, and uses it only
+  after the owner's OK; each approved use is listed here. Hover/focus colour changes may
+  transition colour (`--duration-fast` + `--ease-standard`). Approved by the owner: the home
+  Approach accordion and the Contact questions accordion animate their panels' height; the Studio
+  Principles drawings draw their lines with `stroke-dashoffset` (driven by `--draw-progress`; with
+  reduced motion they show finished). Respect `prefers-reduced-motion`. Never leave a
   transform on the navbar at rest: it would break the mobile menu's fixed panel inside it.
 - Keep `PROJECT-STATUS.md` (project root) updated after every step: pages and their state,
   where content lives, decisions, open questions. Keep it to about one screen.

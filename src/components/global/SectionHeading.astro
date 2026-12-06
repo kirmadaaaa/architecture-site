@@ -1,0 +1,45 @@
+---
+// COMPONENT: SectionHeading — the opening row of a section: label + number on the left
+// (≈ 5/12, SectionHeader), a large heading on the right (≈ 7/12), line above. Same split as
+// the home and Contact sections. Tablet and below: the heading sits under the label row.
+// Properties:
+//   label   – the section's name (SectionHeader, shown as an eyebrow)
+//   number  – optional, e.g. "02" → "[02]"
+//   heading – the large heading (heading-style-section)
+import SectionHeader from "./SectionHeader.astro";
+
+interface Props {
+  label: string;
+  number?: string;
+  heading: string;
+}
+const { label, number, heading } = Astro.props;
+---
+
+<div class="section-heading_component">
+  <div class="section-heading_label">
+    <SectionHeader label={label} number={number} />
+  </div>
+  <p class="section-heading_heading heading-style-section">{heading}</p>
+</div>
+
+<style is:global>
+  .section-heading_component {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-top: var(--spacing-medium);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .section-heading_label {
+    padding-right: var(--spacing-large);
+  }
+  @media (max-width: 991px) {
+    .section-heading_component {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .section-heading_label {
+      padding-right: 0;
+      padding-bottom: var(--spacing-large);
+    }
+  }
+</style>

@@ -137,6 +137,22 @@ The Work page's own text lives in `cms/pages/work.json`: `header` › `title` ("
 
 ---
 
+## Studio page text
+
+The Studio page's text lives in `cms/pages/studio.json`:
+
+| Section | What it changes |
+|---|---|
+| `about` | Section [01]: `label`, `heading`, `text` and the photo's `image_caption` |
+| `partners` | Section [02]: `label`, `heading` and the two partners (`discipline`, `name`, `bio`) |
+| `principles` | Section [03]: `label`, `heading` and the four principles (`title`, `text`, and `art` = which drawing: `ruler`, `compass`, `plumb-bob` or `house-model`) |
+| `team` | Section [04]: `label`, `heading` and the team, in order (`name`, `role`, and `bio` = the line shown when you hover a portrait). Add or remove people freely. |
+| `recognition` | Section [05]: `label`, `heading`, and the two lists `awards` and `publications` (`year`, `title`, `project`), newest first |
+
+The photos are placeholders for now; they'll be added through the assets inbox.
+
+---
+
 ## Contact page text
 
 The Contact page's own text lives in `cms/pages/contact.json` (the address, email, phone and hours come from `global.json` above, so they stay the same as in the footer):

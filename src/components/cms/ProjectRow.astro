@@ -209,9 +209,9 @@ const facts = [
 
 <script>
   // ============ Project rows: scroll interactions (every size, no reduced motion) ============
-  // Image: starts at 120% (phones ≤ 767px: 110%) inside its block and shrinks with the scroll,
-  //   reaching 100% when the block's centre is at the centre of the screen (follows the scroll
-  //   both ways).
+  // Image: starts at 120% inside its block and shrinks with the scroll, reaching 100% when the
+  //   block's centre is at the centre of the screen (follows the scroll both ways, smoothed).
+  //   Shared with Studio / Work / categories: src/lib/zoom-out.ts.
   // Caption bar: hidden below the block's bottom edge; when the image reaches 100% it slides up
   //   over the image (time-based, once, no fade).
   // Title: slides up out of its mask when its top reaches 80% of the screen height (once, no fade).
@@ -219,9 +219,8 @@ const facts = [
   //   Location + Year share a row, so they come in together; Area + Type when their row arrives.
   // "View project" is always visible. Reduced motion: nothing animates.
   import { gsap, ScrollTrigger, cssEase } from "../../lib/gsap";
+  import { zoomOutOnScroll } from "../../lib/zoom-out";
 
-  const IMAGE_START_SCALE = 1.2; // desktop + tablet
-  const IMAGE_START_SCALE_PHONE = 1.1; // phones (≤ 767px): shorter scroll, calmer zoom
   const CAPTION_DURATION = 300; // ms
   const TEXT_DURATION = 300; // ms, title and each fact
   const TEXT_START = "top 80%"; // element's top reaches 80% of the screen height
@@ -230,25 +229,14 @@ const facts = [
   const rows = [...document.querySelectorAll<HTMLElement>(".project-row_component")];
   const mm = gsap.matchMedia();
 
-  // Image zoom, scrubbed: block enters at the bottom → block centred. Its own matchMedia, so
-  // crossing 767px only rebuilds the zoom (with the other start scale), not the one-time reveals.
-  mm.add(
-    { phone: "(max-width: 767px)", motion: "(prefers-reduced-motion: no-preference)" },
-    (context) => {
-      const { phone, motion } = context.conditions!;
-      if (!motion) return;
-      rows.forEach((row) => {
-        const media = row.querySelector<HTMLElement>(".project-row_media")!;
-        const image = media.querySelector<HTMLElement>(".project-row_image-wrapper img");
-        if (!image) return;
-        gsap.fromTo(
-          image,
-          { scale: phone ? IMAGE_START_SCALE_PHONE : IMAGE_START_SCALE },
-          { scale: 1, ease: "none", scrollTrigger: { trigger: media, start: "top bottom", end: "center center", scrub: true } },
-        );
-      });
-    },
-  );
+  // Image zoom (shared helper): block enters at the bottom → block centred
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    rows.forEach((row) => {
+      const media = row.querySelector<HTMLElement>(".project-row_media")!;
+      const image = media.querySelector<HTMLElement>(".project-row_image-wrapper img");
+      if (image) zoomOutOnScroll(image, media);
+    });
+  });
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
     const easeOut = cssEase("--ease-out-strong");

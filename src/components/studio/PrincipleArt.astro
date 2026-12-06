@@ -1,0 +1,62 @@
+---
+// COMPONENT: PrincipleArt — one of the four line drawings of the Studio Principles section
+// (ruler, compass, plumb bob, house model). The drawings live in src/assets/art/ as plain SVG
+// (from the template): each shape only says what it is (face / line / guide) and its order
+// (--i); how it's drawn is in the CSS below.
+// Drawing on: one number, --draw-progress (a token, 0 → 1), draws the shapes one after another
+// (each line's stroke-dashoffset), and the dashed guides fade in at the end (from 0.8).
+// Default 1 = fully drawn, so with reduced motion or without JavaScript the drawing is simply
+// finished. The Studio page script moves it from 0 to 1 with the scroll (step 2).
+// Properties:
+//   name – "ruler" | "compass" | "plumb-bob" | "house-model"
+import ruler from "../../assets/art/principle-ruler.svg?raw";
+import compass from "../../assets/art/principle-compass.svg?raw";
+import plumbBob from "../../assets/art/principle-plumb-bob.svg?raw";
+import houseModel from "../../assets/art/principle-house-model.svg?raw";
+
+interface Props {
+  name: "ruler" | "compass" | "plumb-bob" | "house-model";
+}
+const { name } = Astro.props;
+const svgs = { ruler, compass, "plumb-bob": plumbBob, "house-model": houseModel };
+---
+
+<div class="principle-art_component" set:html={svgs[name]} />
+
+<style is:global>
+  .principle-art_component {
+    width: var(--size-illustration);
+    max-width: 100%;
+  }
+  /* Line style from the template: thin, round ends. Faces are filled with the page colour,
+     so they hide whatever lies behind them in the drawing. */
+  .principle-art_svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    fill: var(--background-primary);
+    stroke: var(--text-primary);
+    stroke-width: 1.15;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  /* Faces and lines draw on one after another: shape i (of n) draws while --draw-progress
+     passes its slot; each takes 3 slots, so neighbours overlap a little. pathLength="1" on each
+     shape makes "1" its full length. */
+  .principle-art_face,
+  .principle-art_line {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: calc(1 - clamp(0, (var(--draw-progress, 1) * (var(--n) + 2) - var(--i)) / 3, 1));
+  }
+  .principle-art_line {
+    fill: none;
+  }
+  /* Dashed guides: faint, fading in over the last 20% */
+  .principle-art_guide {
+    fill: none;
+    stroke-width: 0.9;
+    stroke-dasharray: 3 3;
+    opacity: calc(clamp(0, (var(--draw-progress, 1) - 0.8) * 5, 1) * 0.45);
+  }
+</style>
