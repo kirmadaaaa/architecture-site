@@ -139,7 +139,7 @@ The Work page's own text lives in `cms/pages/work.json`: `header` › `title` ("
 
 ## Journal page text
 
-The Journal page's own text lives in `cms/pages/journal.json`: `header` › `title`, `intro` (section [01]: `label`, the heading in `heading_lines`, one `"…"` per line, the paragraph `text`, the row labels `topics_label` and `author_label`, and `author`) and `list` (section [02]: `label`, the link text `read_label`, and `empty_text` shown when there are no articles). The articles themselves are the Journal collection (`cms/journal.json`, above).
+The Journal page's own text lives in `cms/pages/journal.json`: `header` › `title`, `intro` (section [01]: `label`, the heading in `heading_lines`, one `"…"` per line, the paragraph `text`, the row labels `topics_label` and `author_label`, and `author`) and `list` (section [02]: `label`, the link text `read_label`, and `empty_text` shown when there are no articles). `article` holds the labels shown on every article page (`/journal/<slug>`): `label`, `category_label`, `published_label`, the link back to the Journal (`back_label`, `back_link`), `body_label` and `more_label`. The articles themselves are the Journal collection (`cms/journal.json`, above): each article page shows its title, summary, category, date, cover and body, and under it the 2 newest other articles.
 
 **Topics** isn't typed anywhere: the page lists the categories your articles use, in the order of the category list. Add an article with a new category and it appears; when no article uses a category any more, it disappears.
 

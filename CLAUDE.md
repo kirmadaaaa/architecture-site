@@ -58,7 +58,8 @@ Template pages, Variables, combo classes).
   Principles drawings drawn on with the scroll (once), team slat flip on hover / + button, Recognition rows;
   zoom-out on scroll (120% → 100%, `src/lib/zoom-out.ts`) for the Studio [01] photo and the Work /
   category featured card), Services: [01] load reveal, sticky service text, sticky stacking process cards with the
-  number fill, pinned label), Journal: [01] load sequence, article rows rising in on scroll). Use the motion tokens
+  number fill, pinned label), Journal: [01] load sequence, article rows rising in on scroll; journal article pages: [01] load
+  sequence, cover zoom-out, article text and rows rising in on scroll). Use the motion tokens
   (in GSAP: `cssEase("--ease-out-strong")` from `src/lib/gsap.ts`). **Motion rule:** movement and
   reveals animate `transform` and `opacity`: the browser animates these two without
   recalculating the page layout, so they stay smooth on any device. When another property would

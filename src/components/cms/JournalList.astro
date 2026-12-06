@@ -1,0 +1,85 @@
+---
+// COMPONENT: JournalList — a section listing journal articles: label + number (≈ 5/12) | article
+// rows (JournalCard, ≈ 7/12), line above; the rows have a line above the first and under each.
+// Each row rises and fades in as it scrolls into view, once (shared: src/lib/reveal.ts).
+// Tablet and phones: the label above the rows.
+// Used by: the Journal page ([02] All articles) and every article page ([03] More from the
+// journal).
+// Properties:
+//   label, number – the section label
+//   entries       – the articles to list
+//   readLabel     – the link text in each row ("Read")
+//   emptyText     – shown when there are none
+import SectionHeader from "../global/SectionHeader.astro";
+import JournalCard from "./JournalCard.astro";
+import type { JournalEntry } from "../../lib/cms";
+
+interface Props {
+  label: string;
+  number: string;
+  entries: JournalEntry[];
+  readLabel: string;
+  emptyText: string;
+}
+const { label, number, entries, readLabel, emptyText } = Astro.props;
+---
+
+<section class="section_journal-list">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-medium">
+        <div class="journal-list_component">
+          <div class="journal-list_label">
+            <SectionHeader label={label} number={number} />
+          </div>
+          {
+            entries.length > 0 ? (
+              <div class="journal-list_list" role="list">
+                {entries.map((entry) => (
+                  <div class="journal-list_item" role="listitem">
+                    <JournalCard entry={entry} readLabel={readLabel} />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div class="collection-empty">{emptyText}</div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .journal-list_component {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-top: var(--spacing-medium);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .journal-list_label {
+    padding-right: var(--spacing-large);
+  }
+  .journal-list_list {
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  @media (max-width: 991px) {
+    .journal-list_component {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .journal-list_label {
+      padding-right: 0;
+      padding-bottom: var(--spacing-large);
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from "../../lib/gsap";
+  import { revealOnScroll } from "../../lib/reveal";
+
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () =>
+    revealOnScroll(gsap.utils.toArray<HTMLElement>(".journal-list_item")),
+  );
+</script>

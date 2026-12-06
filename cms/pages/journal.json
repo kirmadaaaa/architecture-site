@@ -14,5 +14,14 @@
     "label": "All articles",
     "read_label": "Read",
     "empty_text": "No articles yet."
+  },
+  "article": {
+    "label": "Journal",
+    "category_label": "Category",
+    "published_label": "Published",
+    "back_label": "Journal",
+    "back_link": "All articles",
+    "body_label": "The article",
+    "more_label": "More from the journal"
   }
 }
