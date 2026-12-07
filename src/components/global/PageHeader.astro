@@ -23,7 +23,7 @@ const { heading, subheading, eyebrow, inkFill = false, small = false } = Astro.p
     <div class="container-large">
       <div class="page-header_padding">
         <div class="page-header_component">
-          {eyebrow && <div class="text-size-caption text-style-allcaps text-color-muted margin-bottom margin-small">{eyebrow}</div>}
+          {eyebrow && <div class="text-style-eyebrow text-color-muted margin-bottom margin-small">{eyebrow}</div>}
           <InkTitle text={heading} fill={inkFill} small={small} />
           {subheading && (
             <div class="max-width-text">

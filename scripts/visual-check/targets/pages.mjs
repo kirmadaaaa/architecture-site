@@ -20,7 +20,6 @@ export function pageList() {
     "/changelog",
     "/licenses",
     "/privacy-policy",
-    "/instructions",
     "/style-guide",
     "/this-page-does-not-exist", // 404 page
   ];

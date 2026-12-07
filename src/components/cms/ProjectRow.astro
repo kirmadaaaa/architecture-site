@@ -31,19 +31,19 @@ const facts = [
     </div>
     <div class="project-row_caption theme-inverse">
       <span class="project-row_caption-name text-style-eyebrow">{name}</span>{" "}
-      {one_liner && <span class="project-row_caption-text">{one_liner}</span>}
+      {one_liner && <span class="project-row_caption-text text-size-regular">{one_liner}</span>}
     </div>
   </div>
 
   <div class="project-row_content">
     {/* Inner span = what slides up inside the title's mask (desktop scroll reveal) */}
-    <h3 class="project-row_title"><span class="project-row_title-text">{name}</span></h3>
+    <h3 class="project-row_title heading-style-statement"><span class="project-row_title-text">{name}</span></h3>
     <dl class="project-row_facts">
       {
         facts.map((fact) => (
           <div class="project-row_fact">
             <dt class="project-row_fact-label text-style-eyebrow">{fact.label}</dt>
-            <dd class="project-row_fact-value">{fact.value}</dd>
+            <dd class="project-row_fact-value text-size-regular">{fact.value}</dd>
           </div>
         ))
       }
@@ -97,7 +97,6 @@ const facts = [
     white-space: nowrap;
   }
   .project-row_caption-text {
-    font-size: var(--font-size-body);
     text-align: right;
   }
 
@@ -111,10 +110,6 @@ const facts = [
   /* margin-bottom = the minimum gap to the facts when the column is full (small desktops) */
   .project-row_title {
     margin-bottom: var(--spacing-large);
-    font-size: var(--font-size-project-title);
-    font-weight: var(--font-weight-extra-bold);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tightest);
   }
   .project-row_facts {
     display: grid;
@@ -137,7 +132,6 @@ const facts = [
   }
   .project-row_fact-value {
     margin: 0;
-    font-size: var(--font-size-body-large);
   }
 
   .project-row_title-text {

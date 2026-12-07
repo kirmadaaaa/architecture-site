@@ -57,7 +57,7 @@ const facts = [
     </div>
     <div class="padding-global">
       <div class="container-large">
-        <div class="project-hero_content">
+        <div class="project-hero_component">
           <div class="project-hero_title-area">
             <InkTitle text={p.name} small tone="current" />
           </div>
@@ -84,12 +84,12 @@ const facts = [
                 facts.map((fact) => (
                   <div class="project-info_fact">
                     <dt class="project-info_fact-label text-style-eyebrow">{fact.label}</dt>
-                    <dd class="project-info_fact-value">{fact.value}</dd>
+                    <dd class="project-info_fact-value text-size-regular">{fact.value}</dd>
                   </div>
                 ))
               }
             </dl>
-            {p.description && <div class="project-info_description text-rich-text" set:html={p.description} />}
+            {p.description && <div class="project-info_description text-size-regular text-rich-text" set:html={p.description} />}
           </div>
         </div>
       </div>
@@ -179,7 +179,7 @@ const facts = [
     background-image: linear-gradient(to top, color-mix(in srgb, var(--text-primary) 60%, transparent), transparent 55%);
     pointer-events: none;
   }
-  .project-hero_content {
+  .project-hero_component {
     position: relative; /* above the photo */
   }
   .project-hero_title-area {
@@ -227,16 +227,13 @@ const facts = [
   }
   .project-info_fact-value {
     margin: 0;
-    font-size: var(--font-size-body-large);
   }
-  /* Description (rich text from the CMS): dark paragraphs, bold subheadings */
-  .project-info_description {
-    font-size: var(--font-size-body-large);
-  }
+  /* Description (rich text from the CMS; no classes inside, so its subheadings take the
+     Heading M values here: same as heading-style-h5) */
   .project-info_description h2,
   .project-info_description h3 {
-    font-size: var(--font-size-h4);
-    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-h5);
+    font-weight: var(--font-weight-medium);
     line-height: var(--line-height-tight);
     letter-spacing: var(--letter-spacing-tight);
   }

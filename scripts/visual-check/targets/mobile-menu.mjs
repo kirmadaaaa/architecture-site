@@ -10,6 +10,9 @@ import { sleep } from "../lib/browser.mjs";
 
 const STEP = 8; // ms between sampled frames (a 60fps frame is ~16.7ms)
 const HIDE_CONTENT = "visual-check-hide-content";
+// Only the menu's own animations (inside the navbar): the page may run endless ones (the home
+// Studio ticker), which would never finish and would stretch the frame scan.
+const MENU_ANIMATIONS = `document.getAnimations().filter((a) => a.effect?.target?.closest?.('.navbar_component'))`;
 
 export async function checkMobileMenu(ctx, combos) {
   const { browser: b } = ctx;
@@ -22,12 +25,12 @@ export async function checkMobileMenu(ctx, combos) {
     const shot = (name) => ctx.save(`mobile-menu/${width}@${scale}x-${name}.png`, () => b.screenshot());
 
     const seek = async (t) => {
-      await b.evaluate(`document.getAnimations().forEach((a) => { a.pause(); a.currentTime = ${t}; }), true`);
+      await b.evaluate(`${MENU_ANIMATIONS}.forEach((a) => { a.pause(); a.currentTime = ${t}; }), true`);
       await sleep(16);
     };
     const timing = () =>
       b.evaluate(`(() => {
-        const all = document.getAnimations();
+        const all = ${MENU_ANIMATIONS};
         const end = (a) => a.effect.getTiming().delay + a.effect.getTiming().duration;
         const strips = all.filter((a) => a.effect.target.classList.contains('menu_strip'));
         return { total: Math.max(...all.map(end)), stripStart: Math.min(...strips.map((a) => a.effect.getTiming().delay)), stripEnd: Math.max(...strips.map(end)) };
@@ -43,7 +46,7 @@ export async function checkMobileMenu(ctx, combos) {
         return true;
       })()`);
     const finish = async () => {
-      await b.evaluate(`Promise.all(document.getAnimations().map((a) => { a.play(); return a.finished; })).then(() => true)`);
+      await b.evaluate(`Promise.all(${MENU_ANIMATIONS}.map((a) => { a.play(); return a.finished; })).then(() => true)`);
       await sleep(100);
     };
 
@@ -51,7 +54,7 @@ export async function checkMobileMenu(ctx, combos) {
 
     // ---- Open ----
     const navBottom = await b.evaluate(`(document.querySelector('.navbar_link.is-menu').click(),
-      document.getAnimations().forEach((a) => a.pause()),
+      ${MENU_ANIMATIONS}.forEach((a) => a.pause()),
       document.querySelector('.navbar_component').getBoundingClientRect().bottom)`);
     const row = Math.round(navBottom + 120); // a row across the middle of the panel
     let tm = await timing();
@@ -138,7 +141,7 @@ export async function checkMobileMenu(ctx, combos) {
     for (const type of ["keyDown", "keyUp"]) {
       await b.send("Input.dispatchKeyEvent", { type, key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
     }
-    await b.evaluate(`document.getAnimations().forEach((a) => a.pause()), true`);
+    await b.evaluate(`${MENU_ANIMATIONS}.forEach((a) => a.pause()), true`);
     tm = await timing();
     s = await state();
     ctx.check(where, "Esc: aria-expanded false, focus back on button", s.expanded === "false" && s.focus === "button", `aria ${s.expanded}, focus ${s.focus}`);

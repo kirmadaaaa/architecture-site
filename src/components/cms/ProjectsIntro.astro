@@ -46,7 +46,7 @@ const { intro } = workText;
           <div class="projects-intro_content">
             <SectionHeader label={label} number="01" />
             {/* One mask per line: each line slides up on its own on page load */}
-            <p class="projects-intro_heading" aria-label={intro.heading_lines.join(" ")}>
+            <p class="projects-intro_heading heading-style-h4 text-weight-bold" aria-label={intro.heading_lines.join(" ")}>
               {
                 intro.heading_lines.map((line) => (
                   <span class="projects-intro_heading-mask" aria-hidden="true">
@@ -55,7 +55,7 @@ const { intro } = workText;
                 ))
               }
             </p>
-            <p class="projects-intro_text">{intro.text}</p>
+            <p class="projects-intro_text text-size-large">{intro.text}</p>
           </div>
           <div class="projects-intro_filter">
             <CategoryFilter current={current} />
@@ -79,10 +79,6 @@ const { intro } = workText;
   }
   .projects-intro_heading {
     margin-top: var(--spacing-large);
-    font-size: var(--font-size-h4);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
   }
   /* Each line is a mask for its text (slides up on load); the clip reaches a little past the
      box (descenders) without changing the layout */
@@ -96,7 +92,6 @@ const { intro } = workText;
   .projects-intro_text {
     margin-top: var(--spacing-large);
     color: var(--text-muted);
-    font-size: var(--font-size-body-large);
   }
   /* Desktop: the filter lines up with the bottom of the paragraph */
   .projects-intro_filter {

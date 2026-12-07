@@ -5,6 +5,7 @@ Source of truth for all styling on this site. Structured and named to Finsweet *
 ## Rules for Claude
 
 - Colors, typography, spacing, borders, radius and motion always use tokens from this file via their CSS custom property (`var(--...)`).
+- **Text is styled with the text style classes (section 3 › Text styles), added in the markup.** Component classes don't set font size, weight, line height or letter spacing; they handle layout and colour. The HTML tag is picked for meaning, the class for the look. Exceptions: one-off display text (page title, home hero, footer wordmark, stat numbers, 404 code, the next-project name), the navbar / buttons / mobile menu, and rich text from the CMS (no classes possible inside it: its subheadings repeat the Heading L / M values in the component's CSS).
 - Sizes that belong to one component only (e.g. a nav item's width) are set directly on that component's class, not as tokens.
 - New tokens are for values shared by several components. When a value starts being reused, Claude suggests making it a token; the owner can also ask for one. If unsure whether a value is component-specific or reusable, ask.
 - Components use **Theme** tokens for color (`--text-primary`, `--background-primary`, `--accent-primary`...). Never use palette primitives (`--color-blue-500`) directly in components; they exist only to feed the Theme layer.
@@ -187,6 +188,24 @@ Notes on the changes:
   - **page-title** is fitted to hit the original sizes at 375 / 480 / 768 / 992 / 1440px.
   - **hero** was changed by the owner for the home hero grid (Hartwell / & / Kessler): `clamp(2.75rem, 11vw - 1.3rem, 10.5rem)`, i.e. 44px (min) up to ~590px, ~5.5rem (88px) just above the tablet breakpoint (992px), ~138px at 1440px, 168px (max) from ~1720px up. Tablet (768–991px) is 2.5rem larger (`11vw + 1.2rem`: ~104px at 768px, ~128px at 991px); phones (≤ 767px) use `11vw - 0.5rem`: ~76px at 767px, 44px (min) below ~473px. The size steps at 991 → 992 and 768 → 767.
 - **footer-wordmark** is sized so "Hartwell & Kessler" fills the footer's content width. It uses container units (`100cqw` = the width of the nearest element with `container-type: inline-size`, the footer's `.footer_padding`), so the scrollbar and the `--container-large` cap are already accounted for (`100vw` includes the scrollbar and overflowed by ~15px on Windows). The name is split into letter boxes for its reveal (no kerning) and is then 8.053em wide in Bricolage medium with `--letter-spacing-tighter` (measured), so the ratio is just under 1 ÷ 8.053 ≈ 0.1242: 0.1238 (fills ~99.7%, ~1px spare on phones), the same at every breakpoint. **If the studio name, the wordmark's weight or its letter spacing changes, re-measure and update the ratio.**
+
+### Text styles (global classes, `src/styles/client-first.css`)
+Every text element uses one of these (owner, 7 Dec). Sizes in px at 1440 / 991 / 767 / 375.
+
+| Style | Class | Sizes | Weight | Line height | Used for |
+|---|---|---|---|---|---|
+| Section heading | `heading-style-section` | 64 / 52 / 44 / 36 | extra-bold | tight, tightest tracking | The big statement heading of a section, footer CTA |
+| Statement | `heading-style-statement` | 48 / 40 / 34 / 30 | extra-bold | tight, tightest tracking | Home studio statement, project row titles |
+| Heading L | `heading-style-h3` | 48 / 40 / 34 / 30 | medium | tight | Partner and service names, article subheadings, 404 heading |
+| Intro heading | `heading-style-h4` + `text-weight-bold` | 36 / 32 / 28 / 24 | bold | tight | The [01] intro headings (Studio, Services, Work, Contact, Journal) |
+| Heading M | `heading-style-h5` | 28 / 26 / 24 / 22 | medium | tight | Every card title (projects, journal, process, approach stages), project description subheadings |
+| Heading S | `heading-style-h6` | 22 / 22 / 20 / 20 | medium | snug | Principles, FAQ questions, team names; testimonial quote (+ `text-weight-normal`) |
+| Lead | `text-size-large` | 20 / 20 / 18 / 18 | regular | normal | One intro paragraph per section, page subheadings, footer CTA text + email |
+| Normal | `text-size-regular` (also the body default) | 18 / 18 / 16 / 16 | regular | normal | All other text: descriptions, article body, bios, fact values, form fields, footer |
+| Small | `text-size-small` | 16 / 16 / 14 / 14 | regular | normal | Captions, roles |
+| Label | `text-style-eyebrow` | 16 / 16 / 14 / 14 | regular, uppercase | normal, wide tracking | Every small all-caps label |
+
+`heading-style-*` are medium by default; a different weight is a `text-weight-*` combo. Unused for now but kept in the scale: `heading-style-display`, `-h1`, `-h2`, `text-size-caption`.
 
 ### Optical
 | Variable | CSS | Value |

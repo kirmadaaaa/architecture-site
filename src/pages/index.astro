@@ -169,7 +169,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
                   ))}</span></>
                 ))}
               </h1>
-              <p class="home-hero_subtext">Architecture and interiors studio designing calm, lasting homes</p>
+              <p class="home-hero_subtext text-size-regular">Architecture and interiors studio designing calm, lasting homes</p>
 
               {/* Image beside the name: column 4, rows 1–2. Comes after the lines in the HTML,
                   so it paints above them. */}
@@ -186,7 +186,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
                   loading="eager"
                 />
                 </div>
-                <figcaption class="home-hero_caption">Project 05 — Villa Solis, 2024</figcaption>
+                <figcaption class="home-hero_caption text-size-small">Project 05 — Villa Solis, 2024</figcaption>
               </figure>
 
               {/* "Start a project": the cell sits in row 3, "&" column; the wrapper is centred in
@@ -201,7 +201,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
                 </div>
               </div>
 
-              <p class="home-hero_availability">Available worldwide</p>
+              <p class="home-hero_availability text-size-regular">Available worldwide</p>
             </div>
           </div>
         </div>
@@ -221,7 +221,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
               <p class="home-studio_intro-text heading-style-section">Architecture and interiors, designed as one.</p>
             </div>
             <div class="home-studio_about">
-              <p class="home-studio_paragraph">
+              <p class="home-studio_paragraph text-size-large">
                 Founded in 2012, the studio works on private houses and renovations worldwide, with
                 architects and interior designers under one roof.
               </p>
@@ -249,7 +249,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
               <div class="home-studio_statement-wrapper">
                 {/* One span per word for the scroll reveal; real spaces between them, so the
                     sentence reads normally (screen readers, search engines, copy-paste) */}
-                <p class="home-studio_statement">
+                <p class="home-studio_statement heading-style-statement">
                   {studioStatement.split(" ").map((word, i) => (
                     <>{i > 0 && " "}<span class="home-studio_word">{word}</span></>
                   ))}
@@ -332,7 +332,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
               </div>
               <div>
                 <p class="heading-style-section">From first visit to the keys in your hand.</p>
-                <p class="home-approach_intro">Every project follows the same five stages, led by one team from start to finish.</p>
+                <p class="home-approach_intro text-size-large">Every project follows the same five stages, led by one team from start to finish.</p>
               </div>
             </div>
 
@@ -351,14 +351,14 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
                   <h3 class="home-approach_heading">
                     <button
                       type="button"
-                      class="home-approach_button"
+                      class="home-approach_button text-size-regular"
                       aria-expanded="false"
                       aria-controls={`approach-panel-${stage.number}`}
                       id={`approach-button-${stage.number}`}
                     >
-                      <span class="home-approach_number">{stage.number}</span>
+                      <span class="home-approach_number text-style-eyebrow">{stage.number}</span>
                       <span class="home-approach_stage">
-                        <span class="home-approach_stage-name">{stage.name}</span>
+                        <span class="home-approach_stage-name heading-style-h5">{stage.name}</span>
                         <span class="home-approach_stage-subtitle">{stage.subtitle}</span>
                       </span>
                       <span class="home-approach_cell is-deliverables">{stage.deliverables}</span>
@@ -376,7 +376,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
                     aria-labelledby={`approach-button-${stage.number}`}
                   >
                     <div class="home-approach_panel-inner">
-                      <p class="home-approach_description">{stage.description}</p>
+                      <p class="home-approach_description text-size-regular">{stage.description}</p>
                     </div>
                   </div>
                 </div>
@@ -403,7 +403,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
               </div>
               <div>
                 <p class="heading-style-section">Judged by the people who live in them.</p>
-                <p class="home-testimonials_intro">A few words from clients, written after they moved in.</p>
+                <p class="home-testimonials_intro text-size-large">A few words from clients, written after they moved in.</p>
               </div>
             </div>
 
@@ -416,12 +416,12 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
                         <span class="home-testimonials_number">{item.number}</span>
                         <span>{item.project}, {item.year}</span>
                       </p>
-                      <blockquote class="home-testimonials_quote">
+                      <blockquote class="home-testimonials_quote heading-style-h6 text-weight-normal">
                         <p>“{item.quote}”</p>
                       </blockquote>
                       <figcaption class="home-testimonials_author">
                         <span class="home-testimonials_name">{item.name}</span>
-                        <span class="home-testimonials_role">{item.role}</span>
+                        <span class="home-testimonials_role text-size-small">{item.role}</span>
                       </figcaption>
                     </figure>
                   </div>
@@ -448,7 +448,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
             </div>
             <div class="home-journal_content">
               <p class="heading-style-section">Notes from the studio.</p>
-              <p class="home-journal_intro">
+              <p class="home-journal_intro text-size-large">
                 Essays on materials, light and the houses we build, written by the people who design them.
               </p>
               <div class="margin-top margin-xlarge">
@@ -471,7 +471,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
                             {entry.data.date && <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>}
                           </p>
                           <div class="home-journal_title-row">
-                            <h3 class="home-journal_title">{entry.data.name}</h3>
+                            <h3 class="home-journal_title heading-style-h5">{entry.data.name}</h3>
                             <a
                               href={`/journal/${entry.data.slug}`}
                               class="home-journal_link text-style-eyebrow"
@@ -481,7 +481,7 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
                               <IconArrow class="home-journal_link-icon icon-1x1-small" />
                             </a>
                           </div>
-                          {entry.data.summary && <p class="home-journal_summary">{entry.data.summary}</p>}
+                          {entry.data.summary && <p class="home-journal_summary text-size-regular">{entry.data.summary}</p>}
                           {/* Click area for the whole card. Hidden from keyboard and screen
                               readers: "Read" is the accessible link. */}
                           <a href={`/journal/${entry.data.slug}`} class="home-journal_overlay" aria-hidden="true" tabindex="-1"></a>
@@ -623,7 +623,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     contain: inline-size;
     padding-right: var(--spacing-small);
     color: var(--text-primary);
-    font-size: var(--font-size-body);
   }
 
   /* Image + caption, beside the name (column 4, rows 1–2):
@@ -660,7 +659,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   .home-hero_caption {
     padding-top: var(--spacing-xsmall);
     color: var(--text-muted);
-    font-size: var(--font-size-small);
   }
 
   /* "Start a project": its cell is row 3, column 2. The button is taken out of the flow
@@ -686,7 +684,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     align-self: center;
     justify-self: end;
     color: var(--text-primary);
-    font-size: var(--font-size-body);
     text-align: right;
   }
 
@@ -868,9 +865,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   .home-studio_intro-text {
     margin-top: var(--spacing-xlarge);
   }
-  .home-studio_paragraph {
-    font-size: var(--font-size-body-large);
-  }
 
 
   /* Row 2, column 1: stats, 2 × 2. Solid lines between cells; dashed line under each label. */
@@ -949,12 +943,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     display: flex;
     align-items: center;
     padding: var(--spacing-xlarge) var(--spacing-large);
-  }
-  .home-studio_statement {
-    font-size: var(--font-size-statement);
-    font-weight: var(--font-weight-extra-bold);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tightest);
   }
 
   .home-studio_ticker {
@@ -1161,7 +1149,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     max-width: var(--max-width-text);
     margin-top: var(--spacing-xlarge);
     color: var(--text-muted);
-    font-size: var(--font-size-body-large);
   }
 
   .home-approach_labels,
@@ -1199,7 +1186,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     background: none;
     color: var(--text-muted);
     font: inherit;
-    font-size: var(--font-size-body-large);
     text-align: left;
     cursor: pointer;
   }
@@ -1208,8 +1194,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     outline-offset: var(--spacing-tiny);
   }
   .home-approach_number {
-    font-size: var(--font-size-small);
-    letter-spacing: var(--letter-spacing-wide);
     transition: color var(--duration-fast) var(--ease-standard);
   }
   .home-approach_stage {
@@ -1217,10 +1201,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     flex-direction: column;
   }
   .home-approach_stage-name {
-    font-size: var(--font-size-h5);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
     transition: color var(--duration-fast) var(--ease-standard);
   }
   .home-approach_chevron {
@@ -1259,7 +1239,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     max-width: var(--max-width-text-narrow);
     padding-bottom: var(--spacing-large);
     color: var(--text-primary);
-    font-size: var(--font-size-body-large);
   }
   .home-approach_component.is-ready .home-approach_panel {
     grid-template-rows: 0fr;
@@ -1337,7 +1316,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     max-width: var(--max-width-text);
     margin-top: var(--spacing-xlarge);
     color: var(--text-muted);
-    font-size: var(--font-size-body-large);
   }
   .home-testimonials_list {
     display: flex;
@@ -1377,9 +1355,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   .home-testimonials_quote {
     margin: auto 0 0;
     padding-top: var(--home-testimonials-gap);
-    font-size: var(--font-size-h5);
-    line-height: var(--line-height-snug);
-    letter-spacing: var(--letter-spacing-tight);
   }
   .home-testimonials_author {
     display: flex;
@@ -1390,7 +1365,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   }
   .home-testimonials_role {
     color: var(--text-muted);
-    font-size: var(--font-size-small);
   }
 
   /* Desktop (≥ 992px): cards in a row, each 30% of the container; the row is clipped at the
@@ -1407,10 +1381,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
       position: relative; /* later cards paint over earlier ones when they slide over them */
       flex: none;
       width: 30%;
-    }
-    /* Smaller quote on desktop, so the pinned header + cards fit on laptop screens */
-    .home-testimonials_quote {
-      font-size: var(--font-size-h6);
     }
   }
   @media (min-width: 992px) and (prefers-reduced-motion: reduce) {
@@ -1473,7 +1443,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     max-width: var(--max-width-text);
     margin-top: var(--spacing-xlarge);
     color: var(--text-muted);
-    font-size: var(--font-size-body-large);
   }
   .home-journal_list {
     display: grid;
@@ -1522,10 +1491,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   }
   .home-journal_title {
     margin: 0;
-    font-size: var(--font-size-h4);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
   }
   /* Above the card's overlay link, so only hovering "Read" itself changes it */
   .home-journal_link {
@@ -1558,7 +1523,6 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
   .home-journal_summary {
     margin-top: var(--spacing-small);
     color: var(--text-muted);
-    font-size: var(--font-size-body-large);
   }
   @media (prefers-reduced-motion: reduce) {
     .home-journal_link-icon {

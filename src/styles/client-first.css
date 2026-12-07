@@ -117,12 +117,19 @@ ol {
 
 /* 4. UTILITY CLASSES ------------------------------------------------------ */
 
-/* Heading styles — make any tag look like a heading */
+/* TEXT STYLES — the site's typography lives here, not in component classes (owner, 7 Dec):
+   components add one of these classes in the markup (like a Webflow utility/combo class) and
+   only handle layout themselves. The HTML tag is chosen for meaning (h2, h3, p…), the class
+   for the look. Sizes come from the Typography scale (tokens.css), which changes per
+   breakpoint. Weight overrides: text-weight-* (e.g. the testimonial quote, regular).
+   Roles: docs/design-tokens.md › Text styles. */
+
+/* Heading styles */
 .heading-style-display,
 .heading-style-h1, .heading-style-h2, .heading-style-h3,
 .heading-style-h4, .heading-style-h5, .heading-style-h6 {
   font-family: var(--font-family-primary);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-medium);
   line-height: var(--line-height-tight);
   letter-spacing: var(--letter-spacing-tight);
 }
@@ -133,22 +140,29 @@ ol {
 }
 .heading-style-h1 { font-size: var(--font-size-h1); }
 .heading-style-h2 { font-size: var(--font-size-h2); }
-.heading-style-h3 { font-size: var(--font-size-h3); }
+.heading-style-h3 { font-size: var(--font-size-h3); } /* Heading L: partner / service names, article subheadings */
 .heading-style-h4 { font-size: var(--font-size-h4); }
-.heading-style-h5 { font-size: var(--font-size-h5); }
-.heading-style-h6 { font-size: var(--font-size-h6); }
-/* Section intro heading (home Studio / Selected work intros) */
+.heading-style-h5 { font-size: var(--font-size-h5); } /* Heading M: every card title */
+.heading-style-h6 { font-size: var(--font-size-h6); line-height: var(--line-height-snug); } /* Heading S: principles, FAQ, team names, quotes */
+/* Section heading: the big statement heading of a section */
 .heading-style-section {
   font-size: var(--font-size-section-heading);
   font-weight: var(--font-weight-extra-bold);
   line-height: var(--line-height-tight);
   letter-spacing: var(--letter-spacing-tightest);
 }
+/* Statement: extra-bold at Heading L size (home studio statement, project row titles) */
+.heading-style-statement {
+  font-size: var(--font-size-statement);
+  font-weight: var(--font-weight-extra-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tightest);
+}
 
-/* Text size */
-.text-size-large   { font-size: var(--font-size-body-large); }
-.text-size-regular { font-size: var(--font-size-body); }
-.text-size-small   { font-size: var(--font-size-small); }
+/* Text sizes: Lead (one intro paragraph per section) / Normal (all other text) / Small */
+.text-size-large   { font-size: var(--font-size-body-large); line-height: var(--line-height-normal); }
+.text-size-regular { font-size: var(--font-size-body); line-height: var(--line-height-normal); }
+.text-size-small   { font-size: var(--font-size-small); line-height: var(--line-height-normal); }
 .text-size-caption { font-size: var(--font-size-caption); }
 
 /* Outline text — replaces the template's Outline font (no font file needed) */
@@ -169,7 +183,7 @@ ol {
 
 /* Text style */
 .text-style-allcaps { text-transform: uppercase; letter-spacing: var(--letter-spacing-wide); }
-/* Eyebrow: small uppercase label (section labels, stat labels, small links) */
+/* Label (eyebrow): every small all-caps label on the site, one size */
 .text-style-eyebrow {
   font-size: var(--font-size-eyebrow);
   text-transform: uppercase;

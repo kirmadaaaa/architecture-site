@@ -38,7 +38,7 @@ const { label, number, headingLines = [], text, details } = Astro.props;
             {/* One mask per line: each line slides up on its own on page load */}
             {
               headingLines.length > 0 && (
-                <p class="intro-details_heading" aria-label={headingLines.join(" ")}>
+                <p class="intro-details_heading heading-style-h4 text-weight-bold" aria-label={headingLines.join(" ")}>
                   {headingLines.map((line) => (
                     <span class="intro-details_heading-mask" aria-hidden="true">
                       <span class="intro-details_heading-line">{line}</span>
@@ -47,14 +47,14 @@ const { label, number, headingLines = [], text, details } = Astro.props;
                 </p>
               )
             }
-            <p class="intro-details_text">{text}</p>
+            <p class="intro-details_text text-size-large">{text}</p>
           </div>
           <dl class="intro-details_list">
             {
               details.map((detail) => (
                 <div class="intro-details_row">
                   <dt class="intro-details_row-label text-style-eyebrow">{detail.label}</dt>
-                  <dd class="intro-details_row-value">
+                  <dd class="intro-details_row-value text-size-regular">
                     {detail.href ? (
                       <a href={detail.href} class:list={["intro-details_row-link", { "is-accent": detail.accent }]}>
                         {detail.value}
@@ -86,10 +86,6 @@ const { label, number, headingLines = [], text, details } = Astro.props;
   }
   .intro-details_heading {
     margin-top: var(--spacing-large);
-    font-size: var(--font-size-h4);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
   }
   /* Each line is a mask for its text (slides up on load); the clip reaches a little past the
      box (descenders) without changing the layout */
@@ -103,7 +99,6 @@ const { label, number, headingLines = [], text, details } = Astro.props;
   .intro-details_text {
     margin-top: var(--spacing-large);
     color: var(--text-muted);
-    font-size: var(--font-size-body-large);
   }
   /* Rows: label | value with lines between, aligned with the label row */
   .intro-details_list {
@@ -124,7 +119,6 @@ const { label, number, headingLines = [], text, details } = Astro.props;
   }
   .intro-details_row-value {
     margin: 0;
-    font-size: var(--font-size-body-large);
   }
   .intro-details_row-link {
     text-decoration: underline;
@@ -154,6 +148,11 @@ const { label, number, headingLines = [], text, details } = Astro.props;
   .intro-details_row-link.is-accent:hover .intro-details_row-link-icon,
   .intro-details_row-link.is-accent:focus-visible .intro-details_row-link-icon {
     transform: translateX(0.625rem); /* 10px, same as the other arrows */
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .intro-details_row-link-icon {
+      transition: none;
+    }
   }
   /* Page-load start state (html.is-page-intro, see PageHeader): heading lines below their
      masks, paragraph and the whole right side (rows + lines) hidden */

@@ -44,24 +44,24 @@ const details = [
             <form class="contact-form_form" action="#" method="post" data-not-connected>
               <div class="contact-form_cell">
                 <label class="contact-form_field-label text-style-eyebrow" for="contact-name">{form.name.label}</label>
-                <input class="contact-form_input" id="contact-name" name="name" type="text" autocomplete="name" placeholder={form.name.placeholder} required />
+                <input class="contact-form_input text-size-regular" id="contact-name" name="name" type="text" autocomplete="name" placeholder={form.name.placeholder} required />
               </div>
               <div class="contact-form_cell">
                 <label class="contact-form_field-label text-style-eyebrow" for="contact-email">{form.email.label}</label>
-                <input class="contact-form_input" id="contact-email" name="email" type="email" autocomplete="email" placeholder={form.email.placeholder} required />
+                <input class="contact-form_input text-size-regular" id="contact-email" name="email" type="email" autocomplete="email" placeholder={form.email.placeholder} required />
               </div>
               <div class="contact-form_cell">
                 <label class="contact-form_field-label text-style-eyebrow" for="contact-phone">{form.phone.label}</label>
-                <input class="contact-form_input" id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder={form.phone.placeholder} />
+                <input class="contact-form_input text-size-regular" id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder={form.phone.placeholder} />
               </div>
               <div class="contact-form_cell">
                 <label class="contact-form_field-label text-style-eyebrow" for="contact-site">{form.site.label}</label>
-                <input class="contact-form_input" id="contact-site" name="site" type="text" placeholder={form.site.placeholder} />
+                <input class="contact-form_input text-size-regular" id="contact-site" name="site" type="text" placeholder={form.site.placeholder} />
               </div>
               <div class="contact-form_cell">
                 <label class="contact-form_field-label text-style-eyebrow" for="contact-type">{form.project_type.label}</label>
                 <div class="contact-form_select-wrapper">
-                  <select class="contact-form_input contact-form_select" id="contact-type" name="project_type">
+                  <select class="contact-form_input text-size-regular contact-form_select" id="contact-type" name="project_type">
                     <option value="" selected>{form.project_type.placeholder}</option>
                     {form.project_type.options.map((option) => <option>{option}</option>)}
                   </select>
@@ -73,7 +73,7 @@ const details = [
               <div class="contact-form_cell">
                 <label class="contact-form_field-label text-style-eyebrow" for="contact-start">{form.start.label}</label>
                 <div class="contact-form_select-wrapper">
-                  <select class="contact-form_input contact-form_select" id="contact-start" name="start">
+                  <select class="contact-form_input text-size-regular contact-form_select" id="contact-start" name="start">
                     <option value="" selected>{form.start.placeholder}</option>
                     {form.start.options.map((option) => <option>{option}</option>)}
                   </select>
@@ -84,17 +84,17 @@ const details = [
               </div>
               <div class="contact-form_cell is-wide">
                 <label class="contact-form_field-label text-style-eyebrow" for="contact-message">{form.message.label}</label>
-                <textarea class="contact-form_input contact-form_textarea" id="contact-message" name="message" rows="5" placeholder={form.message.placeholder}></textarea>
+                <textarea class="contact-form_input text-size-regular contact-form_textarea" id="contact-message" name="message" rows="5" placeholder={form.message.placeholder}></textarea>
               </div>
               <div class="contact-form_cell is-wide is-checkbox">
                 <input class="contact-form_checkbox" id="contact-privacy" name="privacy" type="checkbox" required />
-                <label class="contact-form_checkbox-label" for="contact-privacy">
+                <label class="contact-form_checkbox-label text-size-regular" for="contact-privacy">
                   {form.privacy.text} <a href={form.privacy.link_href} class="contact-form_privacy-link">{form.privacy.link_label}</a>.
                 </label>
               </div>
               <div class="contact-form_cell is-wide is-submit">
                 <button class="button text-style-allcaps contact-form_submit" type="submit">{form.submit}</button>
-                <p class="contact-form_status" role="status" hidden>
+                <p class="contact-form_status text-size-regular" role="status" hidden>
                   {form.not_connected} <a href={`mailto:${contact.email}`} class="contact-form_status-link">{contact.email}</a>
                 </p>
               </div>
@@ -120,7 +120,7 @@ const details = [
                   <div class="contact-faq_item" role="listitem">
                     <h3 class="contact-faq_heading">
                       <button
-                        class="contact-faq_button"
+                        class="contact-faq_button heading-style-h6"
                         type="button"
                         aria-expanded="false"
                         aria-controls={`contact-faq-answer-${i + 1}`}
@@ -139,7 +139,7 @@ const details = [
                       aria-labelledby={`contact-faq-question-${i + 1}`}
                     >
                       <div class="contact-faq_panel-inner">
-                        <p class="contact-faq_answer">{item.answer}</p>
+                        <p class="contact-faq_answer text-size-regular">{item.answer}</p>
                       </div>
                     </div>
                   </div>
@@ -214,8 +214,6 @@ const details = [
     border: 0;
     border-radius: var(--radius-none);
     background: none;
-    font-size: var(--font-size-body-large);
-    line-height: var(--line-height-normal);
   }
   .contact-form_input:focus {
     outline: none; /* the cell shows the focus */
@@ -256,9 +254,6 @@ const details = [
     margin: 0;
     accent-color: var(--accent-primary);
   }
-  .contact-form_checkbox-label {
-    font-size: var(--font-size-body-large);
-  }
   .contact-form_privacy-link,
   .contact-form_status-link {
     text-decoration: underline;
@@ -277,7 +272,6 @@ const details = [
   }
   .contact-form_status {
     padding: var(--spacing-small);
-    font-size: var(--font-size-body);
   }
 
   /* ---- [03] Questions ---- */
@@ -296,10 +290,6 @@ const details = [
     width: 100%;
     padding: var(--spacing-medium) 0;
     color: var(--text-primary);
-    font-size: var(--font-size-h6);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-snug);
-    letter-spacing: var(--letter-spacing-tight);
     text-align: left;
   }
   .contact-faq_button:focus-visible {
@@ -331,7 +321,6 @@ const details = [
     max-width: var(--max-width-text);
     padding-bottom: var(--spacing-medium);
     color: var(--text-muted);
-    font-size: var(--font-size-body-large);
   }
   .contact-faq_component.is-ready .contact-faq_panel {
     grid-template-rows: 0fr;
@@ -385,9 +374,6 @@ const details = [
     .contact-form_label,
     .contact-faq_label {
       padding-bottom: var(--spacing-large);
-    }
-    .contact-faq_button {
-      font-size: var(--font-size-body-large);
     }
   }
 </style>

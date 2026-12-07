@@ -88,8 +88,8 @@ const teamPhotos = await Promise.all(
                       </div>
                       <div class="studio-partners_content">
                         <p class="studio-partners_discipline text-style-eyebrow">{partner.discipline}</p>
-                        <h3 class="studio-partners_name">{partner.name}</h3>
-                        <p class="studio-partners_bio">{partner.bio}</p>
+                        <h3 class="studio-partners_name heading-style-h3">{partner.name}</h3>
+                        <p class="studio-partners_bio text-size-regular">{partner.bio}</p>
                       </div>
                     </article>
                   );
@@ -117,7 +117,7 @@ const teamPhotos = await Promise.all(
                     <div class="studio-principles_art">
                       <PrincipleArt name={principle.art} />
                     </div>
-                    <h3 class="studio-principles_title">{principle.title}</h3>
+                    <h3 class="studio-principles_title heading-style-h6">{principle.title}</h3>
                     <p class="studio-principles_text">{principle.text}</p>
                   </li>
                 ))
@@ -146,7 +146,7 @@ const teamPhotos = await Promise.all(
                       class:list={["studio-team_visual", { "is-placeholder": !teamPhotos[i] }]}
                       style={teamPhotos[i] ? `--photo: url("${teamPhotos[i]}")` : undefined}
                     >
-                      <p class="studio-team_bio" id={`studio-team-bio-${i + 1}`}>{member.bio}</p>
+                      <p class="studio-team_bio text-size-regular" id={`studio-team-bio-${i + 1}`}>{member.bio}</p>
                       <div class="studio-team_slats" aria-hidden="true">
                         {Array.from({ length: TEAM_SLATS }, (_, s) => (
                           <span class="studio-team_slat" style={`--slat: ${s}`} />
@@ -169,7 +169,7 @@ const teamPhotos = await Promise.all(
                         </svg>
                       </button>
                     </div>
-                    <h3 class="studio-team_name">{member.name}</h3>
+                    <h3 class="studio-team_name heading-style-h6">{member.name}</h3>
                     <p class="studio-team_role">{member.role}</p>
                   </li>
                 ))
@@ -194,7 +194,7 @@ const teamPhotos = await Promise.all(
                   <h3 class="studio-recognition_label text-style-eyebrow">{list.label}</h3>
                   <ol class="studio-recognition_list" role="list">
                     {list.items.map((item) => (
-                      <li class="studio-recognition_row">
+                      <li class="studio-recognition_row text-size-regular">
                         <span class="studio-recognition_year">{item.year}</span>
                         <span class="studio-recognition_title">{item.title}</span>
                         <span class="studio-recognition_project">{item.project}</span>
@@ -263,14 +263,9 @@ const teamPhotos = await Promise.all(
   }
   .studio-partners_name {
     margin-top: var(--spacing-medium);
-    font-size: var(--font-size-h3);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
   }
   .studio-partners_bio {
     margin-top: var(--spacing-medium);
-    font-size: var(--font-size-body-large);
   }
 
   /* ---- [03] Principles: four columns with lines between, above and below; each: number,
@@ -299,12 +294,6 @@ const teamPhotos = await Promise.all(
     display: flex;
     justify-content: center;
     margin: var(--spacing-large) 0 var(--spacing-xlarge);
-  }
-  .studio-principles_title {
-    font-size: var(--font-size-h6);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-snug);
-    letter-spacing: var(--letter-spacing-tight);
   }
   .studio-principles_text {
     margin-top: var(--spacing-small);
@@ -342,8 +331,6 @@ const teamPhotos = await Promise.all(
     align-items: flex-end;
     padding: var(--spacing-medium);
     background-color: var(--accent-subtle);
-    font-size: var(--font-size-body-large);
-    line-height: var(--line-height-snug);
   }
   /* On top: the photo as 8 slats, each showing its band of the photo (background 8× as tall,
      shifted by the slat's index). The slats overlap by a hairline so no seam shows between
@@ -411,11 +398,14 @@ const teamPhotos = await Promise.all(
   .studio-team_toggle[aria-expanded="true"] .studio-team_toggle-icon {
     transform: rotate(45deg);
   }
+  /* Reduced motion: "+" becomes "×" at once */
+  @media (prefers-reduced-motion: reduce) {
+    .studio-team_toggle-icon {
+      transition: none;
+    }
+  }
   .studio-team_name {
     margin-top: var(--spacing-medium);
-    font-size: var(--font-size-body-large);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-snug);
   }
   .studio-team_role {
     margin-top: var(--spacing-tiny);
@@ -452,14 +442,12 @@ const teamPhotos = await Promise.all(
     align-items: baseline;
     padding: var(--spacing-small) 0;
     border-bottom: var(--border-width-hairline) solid var(--border-primary);
-    font-size: var(--font-size-body-large);
   }
   .studio-recognition_year,
   .studio-recognition_project {
     color: var(--text-muted);
   }
   .studio-recognition_project {
-    font-size: var(--font-size-body);
     text-align: right;
   }
 

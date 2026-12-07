@@ -23,6 +23,9 @@ Template pages, Variables, combo classes).
 ## Rules
 - **Client-First (v2) naming and structure is mandatory.** If something has to
   deviate from Client-First or Webflow principles, say so before doing it.
+- **Typography = text style classes in the markup** (`heading-style-*`, `text-size-*`, `text-style-eyebrow`;
+  table in `docs/design-tokens.md` › Text styles). Component classes don't set font size, weight, line
+  height or letter spacing (exceptions listed there). New text: pick the matching style.
 - **Design tokens (`docs/design-tokens.md`) are the source of truth for styling.**
   Follow its "Rules for Claude" section. `src/styles/tokens.css` mirrors section 8
   of that doc — change the doc first, then the CSS. New tokens only for values shared by
@@ -143,6 +146,7 @@ Template pages, Variables, combo classes).
 | `margin-section` / `padding-section` | `--padding-section-large` |
 | `max-width-text` / `max-width-medium` / `max-width-text-narrow` | `--max-width-text` / `--max-width-medium` / `--max-width-text-narrow` |
 | `heading-style-display`, `heading-style-h1…h6` | `--font-size-display`, `--font-size-h1…h6` |
+| `heading-style-statement` | `--font-size-statement`, extra-bold, `--letter-spacing-tightest` |
 | `text-size-large` / `regular` / `small` / `caption` | `--font-size-body-large` / `-body` / `-small` / `-caption` |
 | `text-weight-xlight … xbold` | `--font-weight-extra-light … --font-weight-extra-bold` |
 | `text-color-primary` / `muted` / `accent` | `--text-primary` / `--text-muted` / `--accent-primary` |

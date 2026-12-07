@@ -44,8 +44,10 @@ const details = [
     <div class="padding-global">
       <div class="container-large">
         <div class="padding-bottom padding-section-medium">
-          <div class="journal-cover_image-wrapper">
-            <CmsImage image={j.cover_image} sizes="(min-width: 1680px) 1600px, 100vw" priority />
+          <div class="journal-cover_component">
+            <div class="journal-cover_image-wrapper">
+              <CmsImage image={j.cover_image} sizes="(min-width: 1680px) 1600px, 100vw" priority />
+            </div>
           </div>
         </div>
       </div>
@@ -63,7 +65,7 @@ const details = [
                 <div class="journal-article_label">
                   <SectionHeader label={article.body_label} number="02" />
                 </div>
-                <div class="journal-article_body text-rich-text" set:html={j.body} />
+                <div class="journal-article_body text-size-regular text-rich-text" set:html={j.body} />
               </div>
             </div>
           </div>
@@ -94,17 +96,17 @@ const details = [
     padding-right: var(--spacing-large);
   }
   /* The body (rich text from the CMS): reading width ~70 characters, paragraphs muted,
-     subheadings large and bold */
+     subheadings as Heading L (h2) and Heading M (h3): no classes inside rich text, so the same
+     values as heading-style-h3 / -h5 are set here */
   .journal-article_body {
     max-width: var(--max-width-text);
     color: var(--text-muted);
-    font-size: var(--font-size-body-large);
   }
   .journal-article_body h2 {
     margin-top: var(--spacing-xlarge);
     color: var(--text-primary);
     font-size: var(--font-size-h3);
-    font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-medium);
     line-height: var(--line-height-tight);
     letter-spacing: var(--letter-spacing-tight);
   }

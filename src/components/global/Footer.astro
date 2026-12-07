@@ -41,13 +41,13 @@ const phoneHref = `tel:${contact.phone.replace(/[^\d+]/g, "")}`;
           </div>
           <div class="footer_cta-content">
             <p class="footer_cta-heading heading-style-section">{footer.cta.heading}</p>
-            <p class="footer_cta-text">{footer.cta.text}</p>
+            <p class="footer_cta-text text-size-large">{footer.cta.text}</p>
             <div class="footer_cta-actions">
               <a href={footer.cta.button.href} class="button is-icon">
                 <TextSwap text={footer.cta.button.label} />
                 <IconArrow class="button-icon icon-1x1-small" />
               </a>
-              <a href={`mailto:${contact.email}`} class="footer_cta-email">{contact.email}</a>
+              <a href={`mailto:${contact.email}`} class="footer_cta-email text-size-large">{contact.email}</a>
             </div>
           </div>
         </div>
@@ -56,19 +56,19 @@ const phoneHref = `tel:${contact.phone.replace(/[^\d+]/g, "")}`;
         <div class="footer_grid">
           <div class="footer_column">
             <h2 class="footer_column-label text-style-eyebrow">{footer.studio_heading}</h2>
-            <div class="footer_column-content">
+            <div class="footer_column-content text-size-regular">
               <p>{footer.studio_text}</p>
             </div>
           </div>
           <nav class="footer_column" aria-label={footer.pages_heading}>
             <h2 class="footer_column-label text-style-eyebrow">{footer.pages_heading}</h2>
-            <ul class="footer_column-content footer_link-list" role="list">
+            <ul class="footer_column-content text-size-regular footer_link-list" role="list">
               {pageLinks.map((link) => <li><a href={link.href} class="footer_link">{link.label}</a></li>)}
             </ul>
           </nav>
           <div class="footer_column">
             <h2 class="footer_column-label text-style-eyebrow">{footer.office_heading}</h2>
-            <div class="footer_column-content footer_link-list">
+            <div class="footer_column-content text-size-regular footer_link-list">
               <address class="footer_address">
                 {contact.address.map((line) => <span>{line}</span>)}
               </address>
@@ -78,7 +78,7 @@ const phoneHref = `tel:${contact.phone.replace(/[^\d+]/g, "")}`;
           </div>
           <div class="footer_column">
             <h2 class="footer_column-label text-style-eyebrow">{footer.follow_heading}</h2>
-            <ul class="footer_column-content footer_link-list" role="list">
+            <ul class="footer_column-content text-size-regular footer_link-list" role="list">
               {
                 contact.socials.map((link) => (
                   <li>
@@ -182,7 +182,6 @@ const phoneHref = `tel:${contact.phone.replace(/[^\d+]/g, "")}`;
   .footer_cta-text {
     margin-top: var(--spacing-large);
     color: var(--text-muted);
-    font-size: var(--font-size-body-large);
   }
   /* Button and email side by side; the email wraps under the button when there is no room */
   .footer_cta-actions {
@@ -194,7 +193,6 @@ const phoneHref = `tel:${contact.phone.replace(/[^\d+]/g, "")}`;
   }
   .footer_cta-email {
     color: var(--text-primary);
-    font-size: var(--font-size-h6);
     transition: color var(--duration-fast) var(--ease-standard);
   }
 
@@ -219,7 +217,6 @@ const phoneHref = `tel:${contact.phone.replace(/[^\d+]/g, "")}`;
   }
   .footer_column-content {
     padding: var(--spacing-medium) var(--spacing-medium) var(--spacing-large);
-    font-size: var(--font-size-body-large);
   }
   .footer_link-list,
   .footer_legal-list {

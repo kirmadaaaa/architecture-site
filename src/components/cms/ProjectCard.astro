@@ -32,7 +32,7 @@ const { name, slug, hero_image, cover_image, location, year } = project.data;
     </div>
   </div>
   <div class="projects-card_caption">
-    <h3 class="projects-card_name">{name}</h3>
+    <h3 class="projects-card_name heading-style-h5">{name}</h3>
     {
       (location || year) && (
         <p class="projects-card_meta text-style-eyebrow">
@@ -79,12 +79,6 @@ const { name, slug, hero_image, cover_image, location, year } = project.data;
     margin-top: var(--spacing-small);
     padding-top: var(--spacing-small);
     border-top: var(--border-width-hairline) solid var(--border-primary);
-  }
-  .projects-card_name {
-    font-size: var(--font-size-h5);
-    font-weight: var(--font-weight-regular);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
   }
   .projects-card_meta {
     display: flex;

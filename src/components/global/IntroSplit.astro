@@ -37,8 +37,8 @@ const { label, number, heading, text, image, imageAlt = "", caption } = Astro.pr
         <div class="intro-split_component">
           <div class="intro-split_content">
             <SectionHeader label={label} number={number} />
-            <p class="intro-split_heading">{heading}</p>
-            <p class="intro-split_text">{text}</p>
+            <p class="intro-split_heading heading-style-h4 text-weight-bold">{heading}</p>
+            <p class="intro-split_text text-size-large">{text}</p>
           </div>
           <figure class="intro-split_figure">
             <div class="intro-split_image-wrapper">
@@ -50,7 +50,7 @@ const { label, number, heading, text, image, imageAlt = "", caption } = Astro.pr
                 )
               }
             </div>
-            {caption && <figcaption class="intro-split_caption text-size-caption text-style-allcaps">{caption}</figcaption>}
+            {caption && <figcaption class="intro-split_caption text-style-eyebrow">{caption}</figcaption>}
           </figure>
         </div>
       </div>
@@ -70,10 +70,6 @@ const { label, number, heading, text, image, imageAlt = "", caption } = Astro.pr
   }
   .intro-split_heading {
     margin-top: var(--spacing-large);
-    font-size: var(--font-size-h4);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
   }
   /* Lines made by the page-load script: each line is a mask for its text; the clip reaches a
      little past the box (descenders) without changing the layout */
@@ -87,7 +83,6 @@ const { label, number, heading, text, image, imageAlt = "", caption } = Astro.pr
   .intro-split_text {
     margin-top: var(--spacing-large);
     color: var(--text-muted);
-    font-size: var(--font-size-body-large);
   }
   .intro-split_figure {
     margin: 0;

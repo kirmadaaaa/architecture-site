@@ -24,7 +24,7 @@ const { label, number, heading, text } = Astro.props;
   </div>
   <div class="section-heading_content">
     <p class="section-heading_heading heading-style-section">{heading}</p>
-    {text && <p class="section-heading_text">{text}</p>}
+    {text && <p class="section-heading_text text-size-large">{text}</p>}
   </div>
 </div>
 
@@ -42,7 +42,6 @@ const { label, number, heading, text } = Astro.props;
     max-width: var(--max-width-text);
     margin-top: var(--spacing-large);
     color: var(--text-muted);
-    font-size: var(--font-size-body-large);
   }
   @media (max-width: 991px) {
     .section-heading_component {

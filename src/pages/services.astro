@@ -62,7 +62,7 @@ const two = (n: number) => String(n).padStart(2, "0");
                               ) : (
                                 <div class="image-placeholder" />
                               )}
-                              <span class="services-list_compare-label text-size-caption text-style-allcaps">{half.label}</span>
+                              <span class="services-list_compare-label text-style-eyebrow">{half.label}</span>
                             </div>
                           ))}
                         </div>
@@ -77,12 +77,12 @@ const two = (n: number) => String(n).padStart(2, "0");
                       )}
                       </div>
                       <div class="services-list_content">
-                        <h3 class="services-list_title">{service.title}</h3>
-                        <p class="services-list_text">{service.text}</p>
+                        <h3 class="services-list_title heading-style-h3">{service.title}</h3>
+                        <p class="services-list_text text-size-regular">{service.text}</p>
                         <p class="services-list_includes text-style-eyebrow">{services.includes_label}</p>
                         <ul class="services-list_tags" role="list">
                           {service.includes.map((tag) => (
-                            <li class="services-list_tag text-size-caption text-style-allcaps">{tag}</li>
+                            <li class="services-list_tag text-style-eyebrow">{tag}</li>
                           ))}
                         </ul>
                       </div>
@@ -108,7 +108,7 @@ const two = (n: number) => String(n).padStart(2, "0");
             </div>
             <div class="services-process_content">
               <p class="heading-style-section">{process.heading}</p>
-              <p class="services-process_text">{process.text}</p>
+              <p class="services-process_text text-size-large">{process.text}</p>
               <ol class="services-process_list" role="list">
                 {
                   process.steps.map((step, i) => (
@@ -121,8 +121,8 @@ const two = (n: number) => String(n).padStart(2, "0");
                           <span class="services-process_number-fill">{two(i + 1)}</span>
                         </span>
                       </span>
-                      <h3 class="services-process_title">{step.title}</h3>
-                      <p class="services-process_card-text">{step.text}</p>
+                      <h3 class="services-process_title heading-style-h5">{step.title}</h3>
+                      <p class="services-process_card-text text-size-regular">{step.text}</p>
                       <dl class="services-process_facts">
                         {[
                           { label: process.time_label, value: step.time },
@@ -130,7 +130,7 @@ const two = (n: number) => String(n).padStart(2, "0");
                           { label: process.fee_label, value: step.fee },
                         ].map((fact) => (
                           <div class="services-process_fact">
-                            <dt class="services-process_fact-label text-size-caption text-style-allcaps">{fact.label}</dt>
+                            <dt class="services-process_fact-label text-style-eyebrow">{fact.label}</dt>
                             <dd class="services-process_fact-value">{fact.value}</dd>
                           </div>
                         ))}
@@ -207,16 +207,9 @@ const two = (n: number) => String(n).padStart(2, "0");
     background-color: var(--background-primary);
     color: var(--text-primary);
   }
-  .services-list_title {
-    font-size: var(--font-size-h3);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
-  }
   .services-list_text {
     margin-top: var(--spacing-medium);
     color: var(--text-muted);
-    font-size: var(--font-size-body-large);
   }
   .services-list_includes {
     margin-top: var(--spacing-large);
@@ -235,7 +228,6 @@ const two = (n: number) => String(n).padStart(2, "0");
     margin: 0 0 calc(-1 * var(--border-width-hairline)) calc(-1 * var(--border-width-hairline));
     padding: var(--spacing-xsmall) var(--spacing-small);
     border: var(--border-width-hairline) solid var(--border-primary);
-    line-height: var(--line-height-normal);
   }
 
   /* ---- [03] How we work: label (≈ 5/12) | heading, line, cards (≈ 7/12), line above ---- */
@@ -261,7 +253,6 @@ const two = (n: number) => String(n).padStart(2, "0");
     max-width: var(--max-width-text);
     margin-top: var(--spacing-large);
     color: var(--text-muted);
-    font-size: var(--font-size-body-large);
   }
   /* Cards: all the same height (grid rows 1fr = the tallest card's height); each sticks at the
      same height near the top and the next one slides up over it (page-coloured background) */
@@ -312,15 +303,10 @@ const two = (n: number) => String(n).padStart(2, "0");
   }
   .services-process_title {
     margin-top: var(--spacing-medium);
-    font-size: var(--font-size-h5);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
   }
   .services-process_card-text {
     margin-top: var(--spacing-small);
     color: var(--text-muted);
-    font-size: var(--font-size-body-large);
   }
   /* Time | Outcome | Fee: a small table of three boxes */
   .services-process_facts {

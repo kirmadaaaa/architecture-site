@@ -26,13 +26,13 @@ const href = `/journal/${slug}`;
     <CmsImage image={cover_image} sizes="(min-width: 768px) 20vw, 100vw" />
   </div>
   <div class="journal-card_content">
-    <p class="journal-card_meta text-size-caption text-style-allcaps">
+    <p class="journal-card_meta text-style-eyebrow">
       {category && <span class="journal-card_category">{category}</span>}
       {date && <time datetime={date.toISOString()}>{formatDate(date)}</time>}
     </p>
-    <h3 class="journal-card_title">{name}</h3>
+    <h3 class="journal-card_title heading-style-h5">{name}</h3>
     {summary && <p class="journal-card_summary">{summary}</p>}
-    <a href={href} class="journal-card_link text-size-caption text-style-allcaps" aria-label={`${readLabel}: ${name}`}>
+    <a href={href} class="journal-card_link text-style-eyebrow" aria-label={`${readLabel}: ${name}`}>
       {readLabel}
       <IconArrow class="journal-card_link-icon icon-1x1-small" />
     </a>
@@ -68,10 +68,6 @@ const href = `/journal/${slug}`;
   }
   .journal-card_title {
     margin-top: var(--spacing-small);
-    font-size: var(--font-size-h5);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
   }
   .journal-card_summary {
     margin-top: var(--spacing-small);
