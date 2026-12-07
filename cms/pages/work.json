@@ -6,5 +6,20 @@
     "label": "All projects",
     "heading_lines": ["A selection of houses", "designed since 2012."],
     "text": "Every project begins with a visit to the site and ends with the last detail inside. Browse new houses, renovations and interiors."
+  },
+  "project": {
+    "number_prefix": "No.",
+    "location_label": "Location",
+    "year_label": "Year",
+    "area_label": "Area",
+    "status_label": "Status",
+    "type_label": "Type",
+    "architecture_label": "Architecture",
+    "interiors_label": "Interiors",
+    "structural_engineer_label": "Structural engineer",
+    "landscape_label": "Landscape",
+    "photography_label": "Photography",
+    "floor_plan_label": "Floor plan",
+    "next_label": "Next project"
   }
 }

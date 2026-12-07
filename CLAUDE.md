@@ -59,7 +59,10 @@ Template pages, Variables, combo classes).
   zoom-out on scroll (120% → 100%, `src/lib/zoom-out.ts`) for the Studio [01] photo and the Work /
   category featured card), Services: [01] load reveal, sticky service text, sticky stacking process cards with the
   number fill, pinned label), Journal: [01] load sequence, article rows rising in on scroll; journal article pages: [01] load
-  sequence, cover zoom-out, article text and rows rising in on scroll). Use the motion tokens
+  sequence, cover zoom-out, article text and rows rising in on scroll; project pages: title ink fill on the
+  photo (waits for the photo), facts / description rising in on scroll, floor plan shade sliding off
+  with the scroll, gallery photos fading in + zooming out from 120% once, next-project banner strip reveal
+  (shared with the home hero: `src/lib/strip-reveal.ts`)). Use the motion tokens
   (in GSAP: `cssEase("--ease-out-strong")` from `src/lib/gsap.ts`). **Motion rule:** movement and
   reveals animate `transform` and `opacity`: the browser animates these two without
   recalculating the page layout, so they stay smooth on any device. When another property would

@@ -1,236 +1,514 @@
 ---
-// CMS TEMPLATE PAGE: Projects — one page per item in cms/projects.json.
-// Sections: hero, one-liner, facts, description, gallery, floor plan, credits.
+// CMS TEMPLATE PAGE: Projects — one page per project in cms/projects.json (/projects/<slug>).
+// Sections:
+//   hero – desktop: the hero photo edge to edge, the full screen height under the navbar, with
+//     the project name at its bottom (InkTitle, light, outline → fill on load) and, just below
+//     the fold, a line and "No. <order> | location | year". Tablet / phones: the photo on top,
+//     the name and strip below it in dark text. The photo doesn't zoom.
+//   info – facts (Location, Year, Area, Status, Type and the credits; empty ones hidden) | the
+//     description (rich text). Facts rows and description paragraphs rise in on scroll.
+//   floor plan + gallery – line, "Floor plan" label; the floor plan (sticky on desktop; a pale
+//     shade over it slides down with the scroll, uncovering it top to bottom) | the gallery
+//     photos, each fading in while zooming out from 120% once as it scrolls into view.
+//   next project – line, "Next project" label; the next project by order (after the last: the
+//     first) as a wide 21:9 banner
+//     with its name, linking to it; revealed in strips on scroll (shared: strip-reveal.ts).
+//   footer – Contact block without a number.
+// Labels: cms/pages/work.json › project. Everything else comes from the project's CMS item.
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import InkTitle from "../../components/global/InkTitle.astro";
 import CmsImage from "../../components/cms/CmsImage.astro";
 import { getProjects, getProjectCategory, formatArea } from "../../lib/cms";
+import { workText } from "../../lib/work";
 
 export async function getStaticPaths() {
   const projects = await getProjects();
-  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
 }
 
-const { project } = Astro.props;
+const { project, next } = Astro.props;
 const p = project.data;
-const category = await getProjectCategory(project); // follow the Reference field
+const t = workText.project;
+const category = await getProjectCategory(project);
 
-// Facts row — any empty fact is left out
+// Facts and credits, one list; an empty value hides its row (label included)
 const facts = [
-  { label: "Location", value: p.location },
-  { label: "Year", value: p.year?.toString() },
-  { label: "Area", value: formatArea(p.area) },
-  { label: "Category", value: category?.data.name, href: category ? `/categories/${category.id}` : undefined },
-  { label: "Status", value: p.status },
-].filter((fact) => fact.value);
-
-// Credits — an empty field hides the row AND its label
-const credits = [
-  { label: "Architecture", value: p.architecture },
-  { label: "Interiors", value: p.interiors },
-  { label: "Structural engineer", value: p.structural_engineer },
-  { label: "Landscape", value: p.landscape },
-  { label: "Photography", value: p.photography },
-].filter((credit) => credit.value.trim() !== "");
+  { label: t.location_label, value: p.location },
+  { label: t.year_label, value: p.year?.toString() },
+  { label: t.area_label, value: formatArea(p.area) },
+  { label: t.status_label, value: p.status },
+  { label: t.type_label, value: category?.data.name },
+  { label: t.architecture_label, value: p.architecture },
+  { label: t.interiors_label, value: p.interiors },
+  { label: t.structural_engineer_label, value: p.structural_engineer },
+  { label: t.landscape_label, value: p.landscape },
+  { label: t.photography_label, value: p.photography },
+].filter((fact) => fact.value && fact.value.trim() !== "");
 ---
 
 <BaseLayout title={p.name} description={p.summary}>
-  <!-- Header: name + one-liner -->
-  <header class="section_project-header">
+  {/* Hero */}
+  <header class="section_project-hero">
+    <div class="project-hero_image-wrapper">
+      <CmsImage image={p.hero_image ?? p.cover_image} sizes="100vw" priority />
+    </div>
     <div class="padding-global">
       <div class="container-large">
-        <div class="padding-top padding-section">
-          <h1 class="project-header_heading">{p.name}</h1>
-          {p.one_liner && (
-            <div class="max-width-text margin-top margin-large">
-              <p class="text-size-large text-color-muted">{p.one_liner}</p>
-            </div>
-          )}
+        <div class="project-hero_content">
+          <div class="project-hero_title-area">
+            <InkTitle text={p.name} small tone="current" />
+          </div>
+          <div class="project-hero_strip text-style-eyebrow">
+            <span>{p.order !== undefined && `${t.number_prefix} ${p.order}`}</span>
+            <span class="project-hero_strip-right">
+              <span>{p.location}</span>
+              <span>{p.year}</span>
+            </span>
+          </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Hero image -->
-  <section class="section_project-hero">
+  {/* Facts | description */}
+  <section class="section_project-info">
     <div class="padding-global">
       <div class="container-large">
-        <div class="project-hero_image-wrapper margin-top margin-xlarge">
-          <CmsImage image={p.hero_image} sizes="(min-width: 1680px) 1600px, 100vw" priority />
+        <div class="padding-section-medium">
+          <div class="project-info_component">
+            <dl class="project-info_facts">
+              {
+                facts.map((fact) => (
+                  <div class="project-info_fact">
+                    <dt class="project-info_fact-label text-style-eyebrow">{fact.label}</dt>
+                    <dd class="project-info_fact-value">{fact.value}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+            {p.description && <div class="project-info_description text-rich-text" set:html={p.description} />}
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Facts -->
-  {facts.length > 0 && (
-    <section class="section_project-facts">
-      <div class="padding-global">
-        <div class="container-large">
-          <dl class="project-facts_list">
-            {facts.map((fact) => (
-              <div class="project-facts_item">
-                <dt class="text-size-caption text-style-allcaps text-color-muted">{fact.label}</dt>
-                <dd class="project-facts_value">
-                  {fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}
-                </dd>
+  {/* Floor plan | gallery */}
+  {
+    (p.floor_plan || p.gallery.length > 0) && (
+      <section class="section_project-gallery">
+        <div class="padding-global">
+          <div class="container-large">
+            <div class="padding-bottom padding-section-medium">
+              <div class="project-gallery_component">
+                <p class="project-gallery_label text-style-eyebrow">{t.floor_plan_label}</p>
+                <div class="project-gallery_layout">
+                  <div class="project-gallery_plan">
+                    {p.floor_plan && (
+                      <div class="project-gallery_plan-wrapper">
+                        <CmsImage image={p.floor_plan} fit="contain" sizes="(min-width: 992px) 55vw, 100vw" />
+                        <div class="project-gallery_plan-shade" aria-hidden="true" />
+                      </div>
+                    )}
+                  </div>
+                  <div class="project-gallery_list">
+                    {p.gallery.map((image) => (
+                      <div class="project-gallery_image-wrapper">
+                        <CmsImage image={image} sizes="(min-width: 992px) 42vw, 100vw" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-    </section>
-  )}
-
-  <!-- Description (rich text) -->
-  {p.description && (
-    <section class="section_project-description">
-      <div class="padding-global">
-        <div class="container-large">
-          <div class="padding-section-medium">
-            <div class="text-rich-text max-width-text align-center" set:html={p.description} />
-          </div>
-        </div>
-      </div>
-    </section>
-  )}
-
-  <!-- Gallery (multi-image; works with any number of images) -->
-  {p.gallery.length > 0 && (
-    <section class="section_project-gallery">
-      <div class="padding-global">
-        <div class="container-large">
-          <div class="project-gallery_list">
-            {p.gallery.map((image) => (
-              <div class="project-gallery_item">
-                <CmsImage image={image} sizes="(min-width: 768px) 50vw, 100vw" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  )}
-
-  <!-- Floor plan -->
-  {p.floor_plan && (
-    <section class="section_project-plan">
-      <div class="padding-global">
-        <div class="container-large">
-          <div class="padding-section-medium">
-            <h2 class="heading-style-h4 margin-bottom margin-large">Floor plan</h2>
-            <div class="project-plan_image-wrapper">
-              <CmsImage image={p.floor_plan} fit="contain" sizes="(min-width: 1680px) 1600px, 100vw" />
             </div>
           </div>
         </div>
-      </div>
-    </section>
-  )}
+      </section>
+    )
+  }
 
-  <!-- Credits (each empty field is hidden with its label; whole block hidden if all empty) -->
-  {credits.length > 0 && (
-    <section class="section_project-credits">
-      <div class="padding-global">
-        <div class="container-large">
-          <div class="padding-bottom padding-section">
-            <h2 class="heading-style-h4 margin-bottom margin-large">Credits</h2>
-            <dl class="project-credits_list">
-              {credits.map((credit) => (
-                <div class="project-credits_item">
-                  <dt class="text-color-muted">{credit.label}</dt>
-                  <dd>{credit.value}</dd>
-                </div>
-              ))}
-            </dl>
+  {/* Next project */}
+  {
+    next.id !== project.id && (
+      <section class="section_project-next">
+        <div class="padding-global">
+          <div class="container-large">
+            <div class="padding-bottom padding-section-medium">
+              <div class="project-next_component">
+                <p class="project-next_label text-style-eyebrow">{t.next_label}</p>
+                <a href={`/projects/${next.data.slug}`} class="project-next_link" aria-label={`${t.next_label}: ${next.data.name}`}>
+                  <div class="project-next_image-wrapper">
+                    <CmsImage image={next.data.hero_image ?? next.data.cover_image} sizes="(min-width: 1680px) 1600px, 100vw" />
+                  </div>
+                  <p class="project-next_title" aria-hidden="true">{next.data.name}</p>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  )}
+      </section>
+    )
+  }
 </BaseLayout>
 
 <style is:global>
-  .project-header_heading {
-    font-size: var(--font-size-page-title);
-    line-height: var(--line-height-solid);
-    letter-spacing: var(--letter-spacing-tighter);
-    margin-left: calc(-1 * var(--glyph-overhang));
+  /* ---- Hero (desktop): photo edge to edge behind the content. The title area is exactly the
+     screen height under the navbar (5rem, the navbar's height: component-specific value), so
+     the title's bottom sits at the bottom of the screen on load; the line and the No. / location
+     / year strip follow just below the fold, still on the photo. Text in the page's light
+     colour on the photo. ---- */
+  .section_project-hero {
+    --project-hero-navbar: 5rem;
+    position: relative;
+    overflow: hidden;
+    color: var(--background-primary);
   }
   .project-hero_image-wrapper {
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
+    position: absolute;
+    inset: 0;
+  }
+  /* Shade over the lower part of the photo so the light title and strip stay readable on bright
+     photos: the text colour at 60% at the bottom, fading out by the middle (static, no motion) */
+  .project-hero_image-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to top, color-mix(in srgb, var(--text-primary) 60%, transparent), transparent 55%);
+    pointer-events: none;
+  }
+  .project-hero_content {
+    position: relative; /* above the photo */
+  }
+  .project-hero_title-area {
+    display: flex;
+    align-items: flex-end;
+    min-height: calc(100svh - var(--project-hero-navbar));
+    padding-bottom: var(--spacing-large);
+  }
+  /* Line, then No. (left half) | location … year (right half) */
+  .project-hero_strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-large);
+    padding: var(--spacing-medium) 0 var(--spacing-large);
+    border-top: var(--border-width-hairline) solid currentColor;
+  }
+  .project-hero_strip-right {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-medium);
   }
 
-  .project-facts_list {
+  /* ---- Facts | description: two equal columns ---- */
+  .project-info_component {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--spacing-medium);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-large);
+    align-items: start;
+  }
+  /* Facts: label | value rows, lines above, between and under (like the Contact details) */
+  .project-info_facts {
     margin: 0;
-    padding-top: var(--spacing-large);
-    padding-bottom: var(--spacing-large);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
+  }
+  .project-info_fact {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+    gap: var(--spacing-medium);
+    align-items: baseline;
+    padding: var(--spacing-small) 0;
     border-bottom: var(--border-width-hairline) solid var(--border-primary);
   }
-  .project-facts_item {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-tiny);
+  .project-info_fact-label {
+    color: var(--text-muted);
   }
-  .project-facts_value {
+  .project-info_fact-value {
     margin: 0;
     font-size: var(--font-size-body-large);
   }
-  .project-facts_value a {
-    text-decoration: underline;
+  /* Description (rich text from the CMS): dark paragraphs, bold subheadings */
+  .project-info_description {
+    font-size: var(--font-size-body-large);
+  }
+  .project-info_description h2,
+  .project-info_description h3 {
+    font-size: var(--font-size-h4);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+  .project-info_description > :first-child {
+    margin-top: 0;
   }
 
-  /* Gallery: 2 columns; an odd last image spans the full width,
-     so 2, 3, 4 or 5 images all fill the grid without gaps */
-  .project-gallery_list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spacing-medium);
-  }
-  .project-gallery_item {
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-  }
-  .project-gallery_item:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    aspect-ratio: 16 / 9;
-  }
-
-  .project-plan_image-wrapper {
-    aspect-ratio: 16 / 9;
-    border: var(--border-width-hairline) solid var(--border-primary);
-    padding: var(--spacing-large);
-  }
-
-  .project-credits_list {
-    margin: 0;
-    max-width: var(--max-width-text);
-  }
-  .project-credits_item {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: var(--spacing-medium);
-    padding-top: var(--spacing-small);
-    padding-bottom: var(--spacing-small);
+  /* ---- Floor plan (≈ 55%, sticky on desktop) | gallery (≈ 45%), line above ---- */
+  .project-gallery_component {
+    padding-top: var(--spacing-medium);
     border-top: var(--border-width-hairline) solid var(--border-primary);
   }
-  .project-credits_item dd {
-    margin: 0;
+  .project-gallery_label {
+    color: var(--text-muted);
+  }
+  .project-gallery_layout {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    gap: var(--spacing-large);
+    align-items: start;
+    margin-top: var(--spacing-large);
+  }
+  .project-gallery_plan {
+    position: sticky;
+    top: var(--spacing-xxlarge);
+  }
+  .project-gallery_plan-wrapper {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden; /* clips the shade as it slides out */
+  }
+  /* Pale shade over the floor plan: the page colour at 50%. Only shown when the scroll effect
+     runs (script adds is-shaded; not with reduced motion or without JavaScript). */
+  .project-gallery_plan-shade {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background-color: color-mix(in srgb, var(--background-primary) 50%, transparent);
+    pointer-events: none;
+  }
+  .project-gallery_plan-wrapper.is-shaded .project-gallery_plan-shade {
+    display: block;
+  }
+  .project-gallery_list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-large);
+  }
+  .project-gallery_image-wrapper {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
   }
 
-  /* Layout-only changes */
-  @media screen and (max-width: 991px) {
-    .project-facts_list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* ---- Next project: a 21:9 photo of the next project with its name, the whole banner a link.
+     Hidden until its strip reveal has played (script; .is-revealed), except with reduced
+     motion or without JavaScript. ---- */
+  .project-next_component {
+    padding-top: var(--spacing-medium);
+    border-top: var(--border-width-hairline) solid var(--border-primary);
   }
-  @media screen and (max-width: 767px) {
-    .project-facts_list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .project-gallery_list { grid-template-columns: 1fr; }
-    .project-gallery_item:last-child:nth-child(odd) { aspect-ratio: 4 / 3; }
+  .project-next_label {
+    margin-bottom: var(--spacing-large);
+    color: var(--text-muted);
   }
-  @media screen and (max-width: 479px) {
-    .project-credits_item { grid-template-columns: 1fr; gap: var(--spacing-tiny); }
+  .project-next_link {
+    position: relative;
+    display: block;
+    aspect-ratio: 21 / 9;
+    overflow: hidden;
+    color: var(--background-primary);
+  }
+  .project-next_image-wrapper {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .project-next_title {
+    position: absolute;
+    left: var(--spacing-large);
+    bottom: var(--spacing-medium);
+    font-size: var(--font-size-h1);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-solid);
+    letter-spacing: var(--letter-spacing-tighter);
+  }
+  /* Only the banner's own photo: the strips' copies (in the strip layer) must stay visible */
+  .project-next_link.is-waiting .project-next_image-wrapper > img,
+  .project-next_link.is-waiting .project-next_title {
+    opacity: 0;
+  }
+
+  /* ---- Tablet and phones: photo on top (4:3; phones 9:8), name and strip below in dark text; one column
+     everywhere; the floor plan no longer sticky ---- */
+  @media (max-width: 991px) {
+    .section_project-hero {
+      color: var(--text-primary);
+    }
+    .project-hero_image-wrapper {
+      position: relative;
+      aspect-ratio: 4 / 3;
+    }
+    /* Photo above the text here: no shade needed */
+    .project-hero_image-wrapper::after {
+      content: none;
+    }
+    .project-hero_title-area {
+      min-height: 0;
+      padding-top: var(--spacing-xlarge);
+    }
+    .project-info_component,
+    .project-gallery_layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .project-info_component {
+      row-gap: var(--spacing-xlarge);
+    }
+    .project-gallery_plan {
+      position: static;
+    }
+  }
+  /* Phones: the photo a little taller (9:8, component-specific value, from the template); the
+     fact rows keep label | value side by side (long labels wrap) */
+  @media (max-width: 479px) {
+    .project-hero_image-wrapper {
+      aspect-ratio: 9 / 8;
+    }
+    .project-next_title {
+      left: var(--spacing-small);
+      bottom: var(--spacing-small);
+    }
   }
 </style>
+
+<script>
+  // ============ Project page ============
+  // Page load: the title's outline → fill (shared: page-intro.ts).
+  //   It waits for the hero photo, so the light outline plays on the photo, not the empty page.
+  // Scroll (no reduced motion): facts rows and description paragraphs rise and fade in (shared:
+  //   reveal.ts); the floor plan's shade slides down (desktop: with the scroll; tablet / phones:
+  //   once, 600ms, when the plan is centred on screen; transform only);
+  //   each gallery photo fades in and zooms out from 120% once (not scrubbed); the next-project banner is revealed in strips when 70% of it
+  //   is in view (shared: strip-reveal.ts), its name fading in as the strips land.
+  import { gsap, ScrollTrigger, cssEase } from "../../lib/gsap";
+  import { runPageIntro } from "../../lib/page-intro";
+  import { revealOnScroll } from "../../lib/reveal";
+  import { buildStrips, addStripReveal, STRIPS_DURATION } from "../../lib/strip-reveal";
+
+  const NEXT_AT_IN_VIEW = "70% bottom"; // 70% of the banner has scrolled into view
+  const NEXT_TITLE_DURATION = 400; // ms, the name fades in over the end of the strips
+  // Floor plan shade, desktop: covers the plan when its top is at PLAN_SHADE_START of the screen height,
+  // gone when the plan reaches its sticky position (its top = the sticky `top`)
+  const PLAN_SHADE_START = "60%";
+  const PLAN_SHADE_SMOOTHING = 0.5; // s, the shade catches up with the scroll
+  // Tablet / phones: the shade slides off once, over PLAN_SHADE_ONCE (--ease-out-strong)
+  const PLAN_SHADE_ONCE = 600; // ms
+  // Gallery photos: fade in + zoom 120% → 100% once, when the photo's top reaches GALLERY_AT
+  const GALLERY_AT = "top 85%";
+  const GALLERY_FADE = 600; // ms
+  const GALLERY_ZOOM = 1200; // ms, --ease-out-strong
+  const GALLERY_ZOOM_FROM = 1.2;
+
+  runPageIntro(undefined, document.querySelector<HTMLImageElement>(".project-hero_image-wrapper img"));
+
+  // Floor plan shade (0 → 100% of its height, uncovering the plan top to bottom).
+  //   Desktop: moves with the scroll; measured on the layout (not the sticky plan) so its
+  //   positions stay right. Tablet / phones: slides off once, when the plan's centre reaches the
+  //   centre of the screen.
+  gsap.matchMedia().add(
+    {
+      desktop: "(prefers-reduced-motion: no-preference) and (min-width: 992px)",
+      tablet: "(prefers-reduced-motion: no-preference) and (max-width: 991px)",
+    },
+    (context) => {
+      const layout = document.querySelector<HTMLElement>(".project-gallery_layout");
+      const plan = document.querySelector<HTMLElement>(".project-gallery_plan");
+      const planWrapper = document.querySelector<HTMLElement>(".project-gallery_plan-wrapper");
+      const shade = planWrapper?.querySelector<HTMLElement>(".project-gallery_plan-shade");
+      if (!layout || !plan || !planWrapper || !shade) return;
+      planWrapper.classList.add("is-shaded");
+      if (context.conditions?.desktop) {
+        gsap.fromTo(
+          shade,
+          { yPercent: 0 },
+          {
+            yPercent: 100,
+            ease: "none",
+            scrollTrigger: {
+              trigger: layout,
+              start: `top ${PLAN_SHADE_START}`,
+              end: () => `top ${parseFloat(getComputedStyle(plan).top)}px`, // the sticky `top`
+              scrub: PLAN_SHADE_SMOOTHING,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      } else {
+        gsap.set(shade, { yPercent: 0 });
+        ScrollTrigger.create({
+          trigger: planWrapper,
+          start: "center center",
+          once: true,
+          onEnter: () => gsap.to(shade, { yPercent: 100, duration: PLAN_SHADE_ONCE / 1000, ease: cssEase("--ease-out-strong") }),
+        });
+      }
+      // GSAP undoes the tweens and triggers made here when the breakpoint changes
+      return () => {
+        planWrapper.classList.remove("is-shaded");
+        gsap.set(shade, { clearProps: "transform" });
+      };
+    },
+  );
+
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    const description = document.querySelector<HTMLElement>(".project-info_description");
+    const undoReveal = revealOnScroll([
+      ...document.querySelectorAll<HTMLElement>(".project-info_fact"),
+      ...((description ? [...description.children] : []) as HTMLElement[]),
+    ]);
+    const triggers: ScrollTrigger[] = [];
+
+    // Gallery photos: fade in + zoom out, once each
+    const galleryPhotos = [...document.querySelectorAll<HTMLElement>(".project-gallery_image-wrapper")];
+    galleryPhotos.forEach((wrapper) => {
+      const img = wrapper.querySelector("img");
+      gsap.set(wrapper, { opacity: 0 });
+      if (img) gsap.set(img, { scale: GALLERY_ZOOM_FROM });
+      triggers.push(
+        ScrollTrigger.create({
+          trigger: wrapper,
+          start: GALLERY_AT,
+          once: true,
+          onEnter: () => {
+            gsap.to(wrapper, { opacity: 1, duration: GALLERY_FADE / 1000, ease: cssEase("--ease-standard") });
+            if (img) gsap.to(img, { scale: 1, duration: GALLERY_ZOOM / 1000, ease: cssEase("--ease-out-strong") });
+          },
+        }),
+      );
+    });
+
+    // Next project banner: strip reveal, once
+    const banner = document.querySelector<HTMLElement>(".project-next_link");
+    const box = banner?.querySelector<HTMLElement>(".project-next_image-wrapper");
+    const image = box?.querySelector("img");
+    const title = banner?.querySelector<HTMLElement>(".project-next_title");
+    let trigger: ScrollTrigger | undefined;
+    if (banner && box && image && title) {
+      banner.classList.add("is-waiting");
+      trigger = ScrollTrigger.create({
+        trigger: banner,
+        start: NEXT_AT_IN_VIEW,
+        once: true,
+        onEnter: async () => {
+          await image.decode().catch(() => {});
+          const strips = await buildStrips(box, image);
+          const tl = gsap.timeline();
+          addStripReveal(tl, strips, 0, () => banner.classList.remove("is-waiting"));
+          tl.fromTo(
+            title,
+            { opacity: 0 },
+            { opacity: 1, duration: NEXT_TITLE_DURATION / 1000, ease: cssEase("--ease-out-strong") },
+            (STRIPS_DURATION - NEXT_TITLE_DURATION) / 1000,
+          );
+        },
+      });
+    }
+    return () => {
+      undoReveal();
+      trigger?.kill();
+      triggers.forEach((t) => t.kill());
+      gsap.set(galleryPhotos, { clearProps: "opacity" });
+      gsap.set(galleryPhotos.map((w) => w.querySelector("img")).filter(Boolean), { clearProps: "transform" });
+      banner?.classList.remove("is-waiting");
+    };
+  });
+</script>

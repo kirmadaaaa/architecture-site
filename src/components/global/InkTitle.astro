@@ -1,0 +1,111 @@
+---
+// COMPONENT: InkTitle — a page's big H1 title (Page Title size). With fill on, it starts as a
+// thin outline on page load and the fill rises from the bottom up (the shared title intro,
+// src/lib/page-intro.ts, plays it and removes html.is-page-intro when done). Without JavaScript
+// or with reduced motion: shown filled at once.
+// Used by PageHeader (every inner page) and the project page hero (title on the photo).
+// Properties:
+//   text  – the title
+//   fill  – play the outline → fill (default true); false = a plain title in the same style
+//   small – 90% of the Page Title size (combo class is-small), e.g. category / article pages
+//   tone  – "accent" (default): blue fill and outline; "current": the colour of the text
+//           around it (combo class is-current), e.g. light on the project hero photo
+//   class – extra classes from the parent (placement)
+interface Props {
+  text: string;
+  fill?: boolean;
+  small?: boolean;
+  tone?: "accent" | "current";
+  class?: string;
+}
+const { text, fill = true, small = false, tone = "accent", class: className } = Astro.props;
+const classes = ["ink-title_heading", className, { "is-small": small, "is-ink-fill": fill, "is-current": tone === "current" }];
+---
+
+{
+  fill && (
+    // Start state before the title renders, so the filled title never flashes. If the page's
+    // script fails, the fallback timer removes the class and the title shows filled.
+    <script is:inline>
+      if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        document.documentElement.classList.add("is-page-intro");
+        window.pageIntroFallback = setTimeout(() => document.documentElement.classList.remove("is-page-intro"), 4000);
+      }
+    </script>
+  )
+}
+{
+  fill ? (
+    // Outline = the real text (read by screen readers). The filled copy sits inside a mask over
+    // it; the fill rises by sliding the mask up while its text slides down by the same amount
+    // (stays in place). Transform only.
+    <h1 class:list={classes}>
+      <span class="ink-title_outline text-style-outline">{text}</span>
+      <span class="ink-title_mask" aria-hidden="true">
+        <span class="ink-title_fill">{text}</span>
+      </span>
+    </h1>
+  ) : (
+    <h1 class:list={classes}>{text}</h1>
+  )
+}
+
+<style is:global>
+  .ink-title_heading {
+    --ink-title-colour: var(--accent-primary);
+    font-size: var(--font-size-page-title);
+    line-height: var(--line-height-solid);
+    letter-spacing: var(--letter-spacing-tighter);
+    margin-left: calc(-1 * var(--glyph-overhang));
+  }
+  /* is-current: fill and outline in the surrounding text colour */
+  .ink-title_heading.is-current {
+    --ink-title-colour: currentColor;
+  }
+  /* currentColor resolves on the element that uses it: the outline's own colour is transparent
+     (text-style-outline), so it keeps the heading's colour and hides its letters' fill another
+     way; its stroke can then use that colour */
+  .ink-title_heading.is-current .ink-title_outline {
+    color: inherit;
+    -webkit-text-fill-color: transparent;
+  }
+  /* is-small: 90% of the Page Title size */
+  .ink-title_heading.is-small {
+    font-size: calc(var(--font-size-page-title) * 0.9);
+  }
+  .ink-title_heading.is-ink-fill {
+    position: relative;
+  }
+  .ink-title_heading.is-ink-fill .ink-title_outline {
+    display: block;
+    /* Hidden once filled: the outline's stroke would show as a thin rim around the fill */
+    -webkit-text-stroke-color: transparent;
+  }
+  /* The mask reaches a little past the title's box (room for overhangs); the copy's padding puts
+     its text exactly over the outline. Mask and copy are the same height, so their opposite
+     slides (100% / -100%) cancel out exactly. */
+  .ink-title_mask {
+    position: absolute;
+    inset: -0.2em -0.1em;
+    overflow: hidden;
+  }
+  .ink-title_fill {
+    display: block;
+    padding: 0.2em 0.1em;
+    color: var(--ink-title-colour);
+  }
+  /* Start state (html.is-page-intro): outline visible (1px, in the fill's colour), fill parked
+     below (mask down, its text up by the same amount, so nothing of it is inside the title yet).
+     is-filling: the same outline while the fill replays without a page load (e.g. switching
+     category in place; replayTitleFill() in src/lib/page-intro.ts sets the fill's start). */
+  .is-page-intro .ink-title_heading.is-ink-fill .ink-title_outline,
+  .ink-title_heading.is-ink-fill.is-filling .ink-title_outline {
+    -webkit-text-stroke: var(--border-width-hairline) var(--ink-title-colour);
+  }
+  .is-page-intro .ink-title_mask {
+    transform: translateY(100%);
+  }
+  .is-page-intro .ink-title_fill {
+    transform: translateY(-100%);
+  }
+</style>

@@ -6,10 +6,12 @@
 //      fades out over the end of the fill
 // A page can add its own steps after that (e.g. Contact's heading lines and detail rows):
 //   runPageIntro((tl, at) => { tl.fromTo(..., at(350)); return [elements to reset at the end]; });
+// A page whose title sits on a photo passes that photo as `waitFor`: the intro then starts once
+// the photo is ready too (otherwise the light outline would play on the empty page).
 // at(ms) = timeline position counted from the start of the fill.
 // replayTitleFill(newTitle) plays the same outline → fill again without a page load, e.g. when
 // a category page switches category in place.
-// Runs only when PageHeader's inline script added html.is-page-intro (no reduced motion).
+// Runs only when InkTitle's inline script added html.is-page-intro (no reduced motion).
 // Only transform and opacity are animated.
 import { gsap, cssEase } from "./gsap";
 
@@ -17,7 +19,7 @@ import { gsap, cssEase } from "./gsap";
 const TITLE_OUTLINE_HOLD = 600; // blue outline alone, before the fill starts
 const TITLE_FILL_DURATION = 1000; // --ease-standard (gentle ease-out: an even rise)
 const TITLE_OUTLINE_FADE = 150; // outline fades out over the end of the fill
-const MAX_WAIT = 3000; // font taking longer than this: skip the intro, show everything
+const MAX_WAIT = 3000; // font (or waitFor photo) taking longer than this: skip the intro, show everything
 
 const s = (ms: number) => ms / 1000; // GSAP counts in seconds
 
@@ -29,13 +31,13 @@ declare global {
 
 type AddSteps = (tl: gsap.core.Timeline, at: (ms: number) => number) => Element[] | void;
 
-export async function runPageIntro(addSteps?: AddSteps) {
+export async function runPageIntro(addSteps?: AddSteps, waitFor?: HTMLImageElement | null) {
   const root = document.documentElement;
   if (!root.classList.contains("is-page-intro")) return;
 
-  const mask = document.querySelector<HTMLElement>(".page-header_fill-mask");
-  const fill = document.querySelector<HTMLElement>(".page-header_fill");
-  const outline = document.querySelector<HTMLElement>(".page-header_heading-outline");
+  const mask = document.querySelector<HTMLElement>(".ink-title_mask");
+  const fill = document.querySelector<HTMLElement>(".ink-title_fill");
+  const outline = document.querySelector<HTMLElement>(".ink-title_outline");
   let pageElements: Element[] = [];
 
   // Final state: clear everything the intro set, then drop the start-state class (same frame)
@@ -45,7 +47,7 @@ export async function runPageIntro(addSteps?: AddSteps) {
   };
 
   const inTime = await Promise.race([
-    document.fonts.ready.then(() => true),
+    Promise.all([document.fonts.ready, waitFor?.decode().catch(() => {})]).then(() => true),
     new Promise<boolean>((r) => setTimeout(() => r(false), MAX_WAIT)),
   ]);
   clearTimeout(window.pageIntroFallback);
@@ -75,11 +77,11 @@ function addTitleFill(tl: gsap.core.Timeline, mask: HTMLElement, fill: HTMLEleme
 // again. A new call while one is playing restarts it. Reduced motion: the text just changes.
 let replay: gsap.core.Timeline | null = null;
 export function replayTitleFill(text?: string) {
-  const heading = document.querySelector<HTMLElement>(".page-header_heading.is-ink-fill");
+  const heading = document.querySelector<HTMLElement>(".ink-title_heading.is-ink-fill");
   if (!heading) return;
-  const mask = heading.querySelector<HTMLElement>(".page-header_fill-mask")!;
-  const fill = heading.querySelector<HTMLElement>(".page-header_fill")!;
-  const outline = heading.querySelector<HTMLElement>(".page-header_heading-outline")!;
+  const mask = heading.querySelector<HTMLElement>(".ink-title_mask")!;
+  const fill = heading.querySelector<HTMLElement>(".ink-title_fill")!;
+  const outline = heading.querySelector<HTMLElement>(".ink-title_outline")!;
   if (text !== undefined) {
     outline.textContent = text;
     fill.textContent = text;

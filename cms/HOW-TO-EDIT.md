@@ -135,6 +135,8 @@ Other page text (headings, intros) still lives in the page code for now, except 
 
 The Work page's own text lives in `cms/pages/work.json`: `header` › `title` ("Work") and `intro` (section [01]: `label`, the heading in `heading_lines`, one `"…"` per line, and the paragraph `text`). The projects come from the Projects collection, in `order`; the **first** one is shown full width with its **hero** image, the rest in two columns with their cover images. The category pages (`/categories/<slug>`) show the same list filtered to one category; the first project of that category gets the full-width hero spot.
 
+The **project pages** (`/projects/<slug>`) take everything from the project itself; only their labels live in `work.json` › `project`: `number_prefix` ("No."), the fact labels (`location_label`, `year_label`, `area_label`, `status_label`, `type_label`, and one per credit: `architecture_label`, `interiors_label`, `structural_engineer_label`, `landscape_label`, `photography_label`), `floor_plan_label` and `next_label` (the small label above the Next project banner, also read by screen readers with the project's name). The banner shows the next project in `order`; the last project points back to the first.
+
 ---
 
 ## Journal page text
