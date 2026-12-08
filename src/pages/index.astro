@@ -5,6 +5,7 @@ import IconArrow from "../components/global/IconArrow.astro";
 import SectionHeader from "../components/global/SectionHeader.astro";
 import TextSwap from "../components/global/TextSwap.astro";
 import { Image } from "astro:assets";
+import { imageWidths, IMAGE_QUALITY } from "../lib/static-images";
 // Static images: src/assets/images/ (list + alt texts: src/assets/images/images.md)
 import heroImage from "../assets/images/two-storey-house-pine-forest-cedar-cantilever-glass.jpg";
 import ProjectRow from "../components/cms/ProjectRow.astro";
@@ -180,7 +181,8 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
                 <Image
                   src={heroImage}
                   alt="A two-storey modern house in a pine forest at golden hour, with a cedar-clad upper volume cantilevered over a glass-walled living room with a fireplace, opening onto a concrete terrace with a dining table and fire bowl."
-                  widths={[400, 800, 1200, 1600, 2000]}
+                  widths={imageWidths(heroImage, 2000)}
+                  quality={IMAGE_QUALITY}
                   sizes="(min-width: 992px) 25vw, 100vw"
                   class="home-hero_image"
                   loading="eager"

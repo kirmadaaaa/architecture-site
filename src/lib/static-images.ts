@@ -13,8 +13,15 @@ export function staticImage(name: string, usedIn: string): ImageMetadata | undef
   return found;
 }
 
-// Widths for <Image widths>: the usual steps, never wider than the file (max 2400)
+// Image sizes Astro makes for every photo (static and CMS): small steps, so the browser can
+// pick a file close to the size it shows (a phone 375px wide at 2× needs ~750px).
+export const IMAGE_WIDTHS = [480, 640, 800, 1080, 1280, 1600, 1920, 2400];
+// WebP quality for every photo (Astro's default is 80): 75 is ~20% smaller files with no
+// visible difference at these sizes.
+export const IMAGE_QUALITY = 75;
+
+// Widths for <Image widths>: the steps above, never wider than the file (max 2400)
 export const imageWidths = (img: ImageMetadata, max = 2400) => [
-  ...[480, 800, 1200, 1600].filter((w) => w < img.width && w < max),
+  ...IMAGE_WIDTHS.filter((w) => w < img.width && w < max),
   Math.min(img.width, max),
 ];

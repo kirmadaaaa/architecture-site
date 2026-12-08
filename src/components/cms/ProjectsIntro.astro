@@ -46,7 +46,8 @@ const { intro } = workText;
           <div class="projects-intro_content">
             <SectionHeader label={label} number="01" />
             {/* One mask per line: each line slides up on its own on page load */}
-            <p class="projects-intro_heading heading-style-h4 text-weight-bold" aria-label={intro.heading_lines.join(" ")}>
+            <p class="projects-intro_heading heading-style-h4 text-weight-bold">
+              <span class="visually-hidden">{intro.heading_lines.join(" ")}</span>
               {
                 intro.heading_lines.map((line) => (
                   <span class="projects-intro_heading-mask" aria-hidden="true">

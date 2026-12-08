@@ -19,7 +19,7 @@
 //     on screen
 //   recognition: the rows fade and rise in as they scroll into view
 import { Image, getImage } from "astro:assets";
-import { staticImage, imageWidths } from "../lib/static-images";
+import { staticImage, imageWidths, IMAGE_QUALITY } from "../lib/static-images";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/global/PageHeader.astro";
 import SectionHeading from "../components/global/SectionHeading.astro";
@@ -44,7 +44,7 @@ const TEAM_SLATS = 8;
 const teamPhotos = await Promise.all(
   team.items.map(async (member) => {
     const img = photo(member.image);
-    return img ? (await getImage({ src: img, width: Math.min(img.width, 800), format: "webp" })).src : undefined;
+    return img ? (await getImage({ src: img, width: Math.min(img.width, 800), format: "webp", quality: IMAGE_QUALITY })).src : undefined;
   }),
 );
 ---
@@ -81,7 +81,7 @@ const teamPhotos = await Promise.all(
                         <span class="studio-partners_curtain is-left" aria-hidden="true" />
                         <span class="studio-partners_curtain is-right" aria-hidden="true" />
                         {img ? (
-                          <Image src={img} alt={`Portrait of ${partner.name}`} widths={widthsFor(img).filter((w) => w <= 1200)} sizes="(min-width: 992px) 22vw, (min-width: 768px) 45vw, 100vw" class="image-cover" />
+                          <Image quality={IMAGE_QUALITY} src={img} alt={`Portrait of ${partner.name}`} widths={widthsFor(img).filter((w) => w <= 1200)} sizes="(min-width: 992px) 22vw, (min-width: 768px) 45vw, 100vw" class="image-cover" />
                         ) : (
                           <div class="image-placeholder" />
                         )}

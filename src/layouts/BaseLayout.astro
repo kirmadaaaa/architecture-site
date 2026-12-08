@@ -22,7 +22,8 @@ const fullTitle = title === globalText.site.name ? title : `${title} | ${globalT
 
 // Sharing preview (link previews in WhatsApp, LinkedIn, Slack…): title, description and one image
 // for every page (the home hero photo, 1200px wide JPG). Absolute URLs use `site` in astro.config.
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Pages are built as projects.html etc. (build.format "file"): the public address has no ".html"
+const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ""), Astro.site);
 const shareImage = await getImage({ src: shareImageFile, width: 1200, format: "jpg" });
 const shareImageUrl = new URL(shareImage.src, Astro.site);
 const shareImageAlt = "A two-storey modern house in a pine forest at golden hour, with a cedar-clad upper volume over a glass-walled living room.";

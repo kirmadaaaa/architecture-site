@@ -93,6 +93,8 @@ Template pages, Variables, combo classes).
   `src/assets/images/`, the one static image folder for the whole site. Render them with Astro's
   `<Image>` / `<Picture>` (`astro:assets`): import the file, set `widths` + `sizes` for photos,
   `loading="eager"` only above the fold (lazy is the default). Never a plain `<img>` for them.
+  Widths and quality come from `src/lib/static-images.ts` (`imageWidths()`, `IMAGE_QUALITY`), the
+  same for CMS images (`CmsImage`).
 - **CMS images** live in `src/assets/cms/<collection>/<slug>/` (hero, cover, floor-plan,
   gallery-N; journal: cover). In the JSON, `src` uses the `@cms/` alias, e.g.
   `"@cms/projects/stone-house/hero.jpg"`. `content.config.ts` reads them with `image()` (a wrong

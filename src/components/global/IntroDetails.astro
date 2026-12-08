@@ -38,7 +38,8 @@ const { label, number, headingLines = [], text, details } = Astro.props;
             {/* One mask per line: each line slides up on its own on page load */}
             {
               headingLines.length > 0 && (
-                <p class="intro-details_heading heading-style-h4 text-weight-bold" aria-label={headingLines.join(" ")}>
+                <p class="intro-details_heading heading-style-h4 text-weight-bold">
+                  <span class="visually-hidden">{headingLines.join(" ")}</span>
                   {headingLines.map((line) => (
                     <span class="intro-details_heading-mask" aria-hidden="true">
                       <span class="intro-details_heading-line">{line}</span>

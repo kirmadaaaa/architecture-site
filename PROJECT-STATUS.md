@@ -5,7 +5,7 @@ _Last updated: 7 Dec 2026 — Typography pass (text style classes site-wide); Pr
 ## Stack & running locally
 Astro 7 (static site) · Client-First v2 naming · design tokens in `docs/design-tokens.md` · file-based CMS in `cms/*.json` · GSAP + ScrollTrigger for scroll effects · GitHub: `kirmadaaaa/architecture-site` (`main`).
 `npm install` once, then `npm run dev` → http://localhost:4321. `npm run build` → `dist/`.
-Hosting: **Netlify** (`netlify.toml`), https://hartwell-kessler.netlify.app (address also in `astro.config.mjs` `site` + `public/robots.txt`): push to `main` = live, other branches = preview links. Contact form via Netlify Forms. Sitemap (`@astrojs/sitemap`, style guide excluded), robots.txt, canonical + sharing tags (image: the home hero photo) in BaseLayout.
+Hosting: **Netlify** (`netlify.toml`), https://hartwell-kessler.netlify.app (address also in `astro.config.mjs` `site` + `public/robots.txt`): push to `main` = live, other branches = preview links. Contact form via Netlify Forms. Sitemap (`@astrojs/sitemap`, style guide excluded), robots.txt, canonical + sharing tags (image: the home hero photo) in BaseLayout. Speed (8 Dec, after Lighthouse): pages built as `projects.html` etc. and addresses without a trailing slash (no redirect per click), CSS inside each page, `/_astro/*` cached for a year (`netlify.toml`), one set of image widths + WebP quality 75 for every photo (`IMAGE_WIDTHS` / `IMAGE_QUALITY` in `src/lib/static-images.ts`). Split headings give screen readers their text through a `visually-hidden` copy.
 `npm run check:visual` (dev server running): width × scale checks, run only when the owner asks (CLAUDE.md › Testing).
 
 ## Folder structure

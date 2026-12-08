@@ -15,7 +15,7 @@ import SectionHeader from "../components/global/SectionHeader.astro";
 import SectionHeading from "../components/global/SectionHeading.astro";
 import IntroSplit from "../components/global/IntroSplit.astro";
 import { servicesText } from "../lib/services";
-import { staticImage, imageWidths } from "../lib/static-images";
+import { staticImage, imageWidths, IMAGE_QUALITY } from "../lib/static-images";
 
 const { header, intro, services, process } = servicesText;
 const photo = (name: string) => staticImage(name, "services.json");
@@ -58,7 +58,7 @@ const two = (n: number) => String(n).padStart(2, "0");
                           ].map((half) => (
                             <div class="services-list_compare-half">
                               {half.img ? (
-                                <Image src={half.img} alt={half.alt} widths={imageWidths(half.img, 1200)} sizes={sizesHalf} class="image-cover" />
+                                <Image quality={IMAGE_QUALITY} src={half.img} alt={half.alt} widths={imageWidths(half.img, 1200)} sizes={sizesHalf} class="image-cover" />
                               ) : (
                                 <div class="image-placeholder" />
                               )}
@@ -69,7 +69,7 @@ const two = (n: number) => String(n).padStart(2, "0");
                       ) : (
                         <div class="services-list_image-wrapper">
                           {before ? (
-                            <Image src={before} alt={service.image_alt} widths={imageWidths(before, 1600)} sizes="(min-width: 992px) 50vw, 100vw" class="image-cover" />
+                            <Image quality={IMAGE_QUALITY} src={before} alt={service.image_alt} widths={imageWidths(before, 1600)} sizes="(min-width: 992px) 50vw, 100vw" class="image-cover" />
                           ) : (
                             <div class="image-placeholder" />
                           )}
