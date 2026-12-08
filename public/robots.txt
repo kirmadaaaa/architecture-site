@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hartwell-kessler.netlify.app/sitemap-index.xml

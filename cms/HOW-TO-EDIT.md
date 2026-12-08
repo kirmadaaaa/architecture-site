@@ -185,10 +185,10 @@ The Contact page's own text lives in `cms/pages/contact.json` (the address, emai
 |---|---|
 | `header` › `title` | The big title ("Contact") |
 | `get_in_touch` | Section [01]: its `label`, the heading (`heading_lines`, one `"…"` per line: each line slides up on its own when the page loads), the paragraph (`text`) and the labels of the detail rows (`studio_label`, `email_label`, `phone_label`, `hours_label`) |
-| `form` | Section [02]: its `label`, each field's `label` and `placeholder` (the grey example text), the project types (`project_type` › `options`) and start options (`start` › `options`), the privacy line, the button text (`submit`) and the message shown on send (`not_connected`, see below). The project types are an enquiry list, separate from the project Categories collection. |
+| `form` | Section [02]: its `label`, each field's `label` and `placeholder` (the grey example text), the project types (`project_type` › `options`) and start options (`start` › `options`), the privacy line, the button text (`submit`), the text on the button while sending (`sending`), the thank-you message (`sent`) and the message if sending fails (`error`, followed by the studio email). The project types are an enquiry list, separate from the project Categories collection. |
 | `questions` › `items` | Section [03]: the questions, in order. Each is `{ "question": "…", "answer": "…" }`; add, remove or reorder them freely. |
 
-**The form doesn't send anything yet**: the site has no hosting, so there is no service to receive it. When someone presses "Send enquiry", the browser checks the required fields (name, email, privacy box) and then shows the `not_connected` message with the email address. It gets connected (e.g. Netlify Forms or Formspree) when hosting is chosen.
+**How enquiries arrive:** the form is sent with **Netlify Forms**. When someone presses "Send enquiry", the browser checks the required fields (name, email, privacy box), sends the enquiry and shows the `sent` message. Netlify emails it to the address set in Netlify › your site › Forms › Form notifications, and keeps a list of all enquiries there (Forms › contact). A hidden spam trap drops most automated spam. On your own computer (`npm run dev`) there's no Netlify, so sending shows the `error` message: that's expected.
 
 ---
 
@@ -244,3 +244,7 @@ git add cms src/assets
 git commit -m "Add Lake House project"
 git push
 ```
+
+The site is hosted on **Netlify** (https://hartwell-kessler.netlify.app). Every push to `main` builds and publishes the site by itself in about a minute; if the build fails (e.g. a wrong field in the JSON), the previous version stays online and Netlify shows the error under Deploys. Work pushed to another branch gets its own preview link instead of going live.
+
+**Adding your own domain later:** buy it (or buy it in Netlify), then Netlify › Domain management › Add a domain, and follow its DNS instructions; HTTPS turns on by itself. Then ask Claude to change the site address in `astro.config.mjs` and `public/robots.txt`.

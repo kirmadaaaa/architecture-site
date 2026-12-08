@@ -30,7 +30,9 @@
     "message": { "label": "Tell us about the project", "placeholder": "The site, the house you imagine, how you live, anything that matters to you." },
     "privacy": { "text": "I agree to the", "link_label": "privacy policy", "link_href": "/privacy-policy" },
     "submit": "Send enquiry",
-    "not_connected": "Thank you. This form isn't connected yet, so nothing was sent. Please email us for now:"
+    "sending": "Sending…",
+    "sent": "Thank you, your enquiry has been sent. We reply within five working days.",
+    "error": "Sorry, something went wrong and your enquiry wasn't sent. Please try again or email us:"
   },
   "questions": {
     "label": "Questions",

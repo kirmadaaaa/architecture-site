@@ -8,6 +8,8 @@ import "../styles/client-first.css";
 import Navbar from "../components/global/Navbar.astro";
 import Footer from "../components/global/Footer.astro";
 import { globalText } from "../lib/global";
+import { getImage } from "astro:assets";
+import shareImageFile from "../assets/images/two-storey-house-pine-forest-cedar-cantilever-glass.jpg";
 
 interface Props {
   title: string; // Page title (SEO title)
@@ -17,6 +19,13 @@ interface Props {
 
 const { title, description = globalText.site.description, footerNumber } = Astro.props;
 const fullTitle = title === globalText.site.name ? title : `${title} | ${globalText.site.name}`;
+
+// Sharing preview (link previews in WhatsApp, LinkedIn, Slack…): title, description and one image
+// for every page (the home hero photo, 1200px wide JPG). Absolute URLs use `site` in astro.config.
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareImage = await getImage({ src: shareImageFile, width: 1200, format: "jpg" });
+const shareImageUrl = new URL(shareImage.src, Astro.site);
+const shareImageAlt = "A two-storey modern house in a pine forest at golden hour, with a cedar-clad upper volume over a glass-walled living room.";
 ---
 
 <!doctype html>
@@ -27,6 +36,18 @@ const fullTitle = title === globalText.site.name ? title : `${title} | ${globalT
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={globalText.site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImageUrl} />
+    <meta property="og:image:width" content={String(shareImage.attributes.width ?? 1200)} />
+    <meta property="og:image:height" content={String(shareImage.attributes.height ?? "")} />
+    <meta property="og:image:alt" content={shareImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <div class="page-wrapper" id="top">

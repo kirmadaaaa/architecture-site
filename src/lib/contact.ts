@@ -30,7 +30,9 @@ const schema = z.object({
     message: field,
     privacy: z.object({ text: z.string(), link_label: z.string(), link_href: z.string() }),
     submit: z.string(),
-    not_connected: z.string(), // shown on send while the form has no service behind it
+    sending: z.string(), // on the button while the enquiry is being sent
+    sent: z.string(), // shown after a successful send
+    error: z.string(), // shown if sending fails, followed by the studio email
   }),
   questions: z.object({
     label: z.string(),

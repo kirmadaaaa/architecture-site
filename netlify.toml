@@ -1,0 +1,8 @@
+# Netlify build settings (read by Netlify on every deploy; nothing to set in its dashboard).
+# A push to main = a new live version. Other branches get their own preview link.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24" # same major version as the owner's PC

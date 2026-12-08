@@ -30,9 +30,8 @@ const details = [
 
   <IntroDetails label={intro.label} number="01" headingLines={intro.heading_lines} text={intro.text} details={details} />
 
-  {/* [02] Start a project: the form. Not connected to a sending service yet (no hosting):
-      on send, the script checks the required fields and shows a message with the email
-      address instead. */}
+  {/* [02] Start a project: the form. Sent with Netlify Forms (see the form tag and script
+      step 4): enquiries are emailed to the address set in Netlify › Forms. */}
   <section class="section_contact-form">
     <div class="padding-global">
       <div class="container-large">
@@ -41,7 +40,15 @@ const details = [
             <div class="contact-form_label">
               <SectionHeader label={form.label} number="02" />
             </div>
-            <form class="contact-form_form" action="#" method="post" data-not-connected>
+            {/* Netlify Forms: Netlify finds this form in the built HTML (data-netlify, name "contact")
+                and emails each enquiry to the address set in its dashboard. form-name tells Netlify
+                which form a submission belongs to; bot-field is a hidden spam trap (people never see
+                or fill it, so a submission with it filled in is dropped). */}
+            <form class="contact-form_form" name="contact" action="/contact" method="post" data-netlify="true" netlify-honeypot="bot-field">
+              <input type="hidden" name="form-name" value="contact" />
+              <p class="hide">
+                <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+              </p>
               <div class="contact-form_cell">
                 <label class="contact-form_field-label text-style-eyebrow" for="contact-name">{form.name.label}</label>
                 <input class="contact-form_input text-size-regular" id="contact-name" name="name" type="text" autocomplete="name" placeholder={form.name.placeholder} required />
@@ -93,9 +100,10 @@ const details = [
                 </label>
               </div>
               <div class="contact-form_cell is-wide is-submit">
-                <button class="button text-style-allcaps contact-form_submit" type="submit">{form.submit}</button>
-                <p class="contact-form_status text-size-regular" role="status" hidden>
-                  {form.not_connected} <a href={`mailto:${contact.email}`} class="contact-form_status-link">{contact.email}</a>
+                <button class="button text-style-allcaps contact-form_submit" type="submit" data-sending={form.sending}>{form.submit}</button>
+                <p class="contact-form_status text-size-regular" role="status" data-status="sent" hidden>{form.sent}</p>
+                <p class="contact-form_status text-size-regular" role="alert" data-status="error" hidden>
+                  {form.error} <a href={`mailto:${contact.email}`} class="contact-form_status-link">{contact.email}</a>
                 </p>
               </div>
             </form>
@@ -384,7 +392,7 @@ const details = [
   //    the IntroDetails component).
   // 2. Scroll (once, no reduced motion): form fields and question rows rise and fade in, one
   //    after another, as they come into view (shared: src/lib/reveal.ts).
-  // 3. Questions accordion (click). 4. Form: not connected yet (message on send).
+  // 3. Questions accordion (click). 4. Form: sent to Netlify Forms (thank-you or error message).
   // Only transform and opacity are animated (plus the accordion's approved height animation).
   import { gsap } from "../lib/gsap";
   import { revealOnScroll } from "../lib/reveal";
@@ -409,12 +417,32 @@ const details = [
     faq.classList.add("is-ready");
   }
 
-  // ---- 4. Form: not connected to a sending service yet. The browser checks the required
-  // fields first; then nothing is sent and a message with the email address appears.
-  const contactForm = document.querySelector<HTMLFormElement>(".contact-form_form[data-not-connected]");
-  contactForm?.addEventListener("submit", (event) => {
+  // ---- 4. Form: sent to Netlify Forms without leaving the page. The browser checks the required
+  // fields first; then the form's fields are posted to "/" (Netlify's form endpoint), the button
+  // shows "Sending…", and a thank-you (form emptied) or an error message with the email appears.
+  // Locally (npm run dev) there's no Netlify, so sending always shows the error message.
+  const contactForm = document.querySelector<HTMLFormElement>(".contact-form_form");
+  contactForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const status = contactForm.querySelector<HTMLElement>(".contact-form_status");
-    if (status) status.hidden = false;
+    const button = contactForm.querySelector<HTMLButtonElement>(".contact-form_submit")!;
+    const show = (which: "sent" | "error" | null) =>
+      contactForm.querySelectorAll<HTMLElement>("[data-status]").forEach((el) => (el.hidden = el.dataset.status !== which));
+    const label = button.textContent;
+    show(null);
+    button.disabled = true;
+    button.textContent = button.dataset.sending ?? label;
+    try {
+      const body = new URLSearchParams(new FormData(contactForm) as unknown as Record<string, string>).toString();
+      const response = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
+      // The local dev server answers any POST with "OK", so it would fake a send: always an error there
+      if (!response.ok || import.meta.env.DEV) throw new Error(String(response.status));
+      contactForm.reset();
+      show("sent");
+    } catch {
+      show("error");
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
+    }
   });
 </script>
