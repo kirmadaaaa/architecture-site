@@ -208,7 +208,8 @@ ol {
 .text-rich-text h3,
 .text-rich-text h4 { margin-top: var(--spacing-large); }
 .text-rich-text a { text-decoration: underline; color: var(--accent-primary); }
-.text-rich-text a:hover { color: var(--accent-hover); }
+.text-rich-text a:active { color: var(--accent-hover); }
+@media (hover: hover) { .text-rich-text a:hover { color: var(--accent-hover); } }
 .text-rich-text img { width: 100%; }
 .text-rich-text blockquote {
   border-left: var(--border-width-hairline) solid var(--text-primary);
@@ -283,18 +284,29 @@ ol {
     border-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard);
 }
-.button:hover,
+.button:active,
 .button:focus-visible {
   background-color: var(--accent-hover);
   border-color: var(--accent-hover);
+}
+@media (hover: hover) {
+  .button:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
 }
 .button.is-secondary {
   background-color: transparent;
   border-color: var(--text-primary);
   color: var(--text-primary);
 }
-.button.is-secondary:hover {
+.button.is-secondary:active {
   background-color: var(--accent-subtle);
+}
+@media (hover: hover) {
+  .button.is-secondary:hover {
+    background-color: var(--accent-subtle);
+  }
 }
 .button.is-small {
   padding: var(--spacing-xxsmall) var(--spacing-small);
@@ -307,8 +319,13 @@ ol {
   color: var(--text-primary);
   text-decoration: underline;
 }
-.button.is-text:hover {
+.button.is-text:active {
   color: var(--accent-primary);
+}
+@media (hover: hover) {
+  .button.is-text:hover {
+    color: var(--accent-primary);
+  }
 }
 /* Button with a trailing icon (e.g. "Start a project →"): taller, uppercase, one line.
    Text size = the base button's (--font-size-body). */
@@ -323,9 +340,14 @@ ol {
   transition: transform var(--duration-medium) var(--ease-out-strong);
 }
 /* Arrow slides 10px right on hover/focus (same as the "About the studio" link; no token) */
-.button:hover .button-icon,
+.button:active .button-icon,
 .button:focus-visible .button-icon {
   transform: translateX(0.625rem);
+}
+@media (hover: hover) {
+  .button:hover .button-icon {
+    transform: translateX(0.625rem);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .button-icon {
@@ -345,17 +367,27 @@ ol {
   white-space: nowrap;
   transition: color var(--duration-fast) var(--ease-standard);
 }
-.text-link:hover,
+.text-link:active,
 .text-link:focus-visible {
   color: var(--accent-primary);
+}
+@media (hover: hover) {
+  .text-link:hover {
+    color: var(--accent-primary);
+  }
 }
 .text-link-icon {
   flex: none;
   transition: transform var(--duration-medium) var(--ease-out-strong);
 }
-.text-link:hover .text-link-icon,
+.text-link:active .text-link-icon,
 .text-link:focus-visible .text-link-icon {
   transform: translateX(0.625rem); /* 10px, same as the button arrow (no token) */
+}
+@media (hover: hover) {
+  .text-link:hover .text-link-icon {
+    transform: translateX(0.625rem); /* 10px, same as the button arrow (no token) */
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .text-link-icon {

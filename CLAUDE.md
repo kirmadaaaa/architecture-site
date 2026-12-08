@@ -72,7 +72,9 @@ Template pages, Variables, combo classes).
   give a clearly better effect (e.g. `clip-path` for a wipe, `stroke-dashoffset` for drawing an
   SVG line, height for an accordion), Claude suggests it, explains the trade-off, and uses it only
   after the owner's OK; each approved use is listed here. Hover/focus colour changes may
-  transition colour (`--duration-fast` + `--ease-standard`). Approved by the owner: the home
+  transition colour (`--duration-fast` + `--ease-standard`). **Hover styles go inside `@media (hover: hover)`** (devices with a
+  mouse), with the same look on `:active` outside it, so on touch screens a tap shows it only while
+  pressed and it never stays on afterwards (owner, 8 Dec). Approved by the owner: the home
   Approach accordion and the Contact questions accordion animate their panels' height; the Studio
   Principles drawings draw their lines with `stroke-dashoffset` (driven by `--draw-progress`; with
   reduced motion they show finished). Respect `prefers-reduced-motion`. Never leave a

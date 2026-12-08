@@ -55,8 +55,13 @@ const letters = [...text];
   }
   /* Hover / focus on the link or button around it: every letter moves up one line
      (originals out of view, copies into place) */
-  :is(a, button):is(:hover, :focus-visible) .text-swap_letter {
+  :is(a, button):is(:active, :focus-visible) .text-swap_letter {
     transform: translateY(-100%);
+  }
+  @media (hover: hover) {
+    :is(a, button):hover .text-swap_letter {
+      transform: translateY(-100%);
+    }
   }
   /* Read by screen readers, invisible on screen */
   .text-swap_sr-text {
@@ -68,8 +73,13 @@ const letters = [...text];
     white-space: nowrap;
   }
   @media (prefers-reduced-motion: reduce) {
-    :is(a, button):is(:hover, :focus-visible) .text-swap_letter {
+    :is(a, button):is(:active, :focus-visible) .text-swap_letter {
       transform: none;
+    }
+    @media (hover: hover) {
+      :is(a, button):hover .text-swap_letter {
+        transform: none;
+      }
     }
   }
 </style>

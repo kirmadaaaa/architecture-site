@@ -205,8 +205,13 @@ const details = [
   .contact-form_cell:not(.is-checkbox, .is-submit) {
     transition: background-color var(--duration-fast) var(--ease-standard);
   }
-  .contact-form_cell:not(.is-checkbox, .is-submit):is(:hover, :focus-within) {
+  .contact-form_cell:not(.is-checkbox, .is-submit):is(:active, :focus-within) {
     background-color: var(--accent-subtle);
+  }
+  @media (hover: hover) {
+    .contact-form_cell:not(.is-checkbox, .is-submit):hover {
+      background-color: var(--accent-subtle);
+    }
   }
   /* The browser's dropdown list takes the same light blue */
   .contact-form_select option {

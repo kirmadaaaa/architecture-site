@@ -87,13 +87,23 @@ const href = `/journal/${slug}`;
   .journal-card_link-icon {
     transition: transform var(--duration-medium) var(--ease-out-strong);
   }
-  .journal-card_link:hover,
+  .journal-card_link:active,
   .journal-card_link:focus-visible {
     color: var(--accent-hover);
   }
-  .journal-card_link:hover .journal-card_link-icon,
+  @media (hover: hover) {
+    .journal-card_link:hover {
+      color: var(--accent-hover);
+    }
+  }
+  .journal-card_link:active .journal-card_link-icon,
   .journal-card_link:focus-visible .journal-card_link-icon {
     transform: translateX(0.625rem); /* 10px, same as the other arrows */
+  }
+  @media (hover: hover) {
+    .journal-card_link:hover .journal-card_link-icon {
+      transform: translateX(0.625rem); /* 10px, same as the other arrows */
+    }
   }
   .journal-card_overlay {
     position: absolute;

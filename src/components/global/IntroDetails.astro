@@ -126,9 +126,14 @@ const { label, number, headingLines = [], text, details } = Astro.props;
     text-underline-offset: 0.15em;
     transition: color var(--duration-fast) var(--ease-standard);
   }
-  .intro-details_row-link:hover,
+  .intro-details_row-link:active,
   .intro-details_row-link:focus-visible {
     color: var(--accent-primary);
+  }
+  @media (hover: hover) {
+    .intro-details_row-link:hover {
+      color: var(--accent-primary);
+    }
   }
   /* is-accent: blue link with an arrow, no underline (e.g. "All articles →"); hover darkens it
      and slides the arrow 10px, like the other arrow links */
@@ -139,16 +144,26 @@ const { label, number, headingLines = [], text, details } = Astro.props;
     color: var(--accent-primary);
     text-decoration: none;
   }
-  .intro-details_row-link.is-accent:hover,
+  .intro-details_row-link.is-accent:active,
   .intro-details_row-link.is-accent:focus-visible {
     color: var(--accent-hover);
+  }
+  @media (hover: hover) {
+    .intro-details_row-link.is-accent:hover {
+      color: var(--accent-hover);
+    }
   }
   .intro-details_row-link-icon {
     transition: transform var(--duration-medium) var(--ease-out-strong);
   }
-  .intro-details_row-link.is-accent:hover .intro-details_row-link-icon,
+  .intro-details_row-link.is-accent:active .intro-details_row-link-icon,
   .intro-details_row-link.is-accent:focus-visible .intro-details_row-link-icon {
     transform: translateX(0.625rem); /* 10px, same as the other arrows */
+  }
+  @media (hover: hover) {
+    .intro-details_row-link.is-accent:hover .intro-details_row-link-icon {
+      transform: translateX(0.625rem); /* 10px, same as the other arrows */
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .intro-details_row-link-icon {

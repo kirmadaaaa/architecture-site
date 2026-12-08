@@ -206,17 +206,28 @@ const { site, navigation } = globalText;
   .navbar_item:last-child .navbar_link {
     border-right: 0;
   }
-  .navbar_link:hover {
+  .navbar_link:active {
     background-color: var(--background-hover);
+  }
+  @media (hover: hover) {
+    .navbar_link:hover {
+      background-color: var(--background-hover);
+    }
   }
 
   /* Accent link (Contact) */
   .navbar_link.is-accent {
     color: var(--accent-primary);
   }
-  .navbar_link.is-accent:hover {
+  .navbar_link.is-accent:active {
     background-color: var(--accent-primary);
     color: var(--text-on-accent);
+  }
+  @media (hover: hover) {
+    .navbar_link.is-accent:hover {
+      background-color: var(--accent-primary);
+      color: var(--text-on-accent);
+    }
   }
   .navbar_link-icon {
     flex: none;

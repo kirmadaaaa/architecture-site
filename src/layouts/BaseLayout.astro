@@ -58,5 +58,11 @@ const shareImageAlt = "A two-storey modern house in a pine forest at golden hour
       </main>
       <Footer number={footerNumber} />
     </div>
+    <script>
+      // Pressed state on touch screens: hover styles only apply on devices with a mouse
+      // (@media (hover: hover)); taps show the same look with :active, only while pressed.
+      // iOS Safari applies :active on a tap only when the page listens for touches.
+      document.addEventListener("touchstart", () => {}, { passive: true });
+    </script>
   </body>
 </html>

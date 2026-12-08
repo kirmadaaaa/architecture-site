@@ -1211,9 +1211,14 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     transition: transform var(--duration-medium) var(--ease-out-strong);
   }
   /* Hover on a row: its stage name turns dark. Open: name dark, number accent, chevron up. */
-  .home-approach_button:hover .home-approach_stage-name,
+  .home-approach_button:active .home-approach_stage-name,
   .home-approach_button[aria-expanded="true"] .home-approach_stage-name {
     color: var(--text-primary);
+  }
+  @media (hover: hover) {
+    .home-approach_button:hover .home-approach_stage-name {
+      color: var(--text-primary);
+    }
   }
   .home-approach_button[aria-expanded="true"] .home-approach_number {
     color: var(--accent-primary);
@@ -1514,13 +1519,23 @@ const heroWords = { hartwell: [..."Hartwell"], ampersand: ["&"], kessler: [..."K
     transition: transform var(--duration-medium) var(--ease-out-strong);
   }
   /* Hover on "Read": it darkens, its arrow slides */
-  .home-journal_link:hover,
+  .home-journal_link:active,
   .home-journal_link:focus-visible {
     color: var(--accent-hover);
   }
-  .home-journal_link:hover .home-journal_link-icon,
+  @media (hover: hover) {
+    .home-journal_link:hover {
+      color: var(--accent-hover);
+    }
+  }
+  .home-journal_link:active .home-journal_link-icon,
   .home-journal_link:focus-visible .home-journal_link-icon {
     transform: translateX(0.625rem); /* 10px, same as the other arrows */
+  }
+  @media (hover: hover) {
+    .home-journal_link:hover .home-journal_link-icon {
+      transform: translateX(0.625rem); /* 10px, same as the other arrows */
+    }
   }
   .home-journal_summary {
     margin-top: var(--spacing-small);

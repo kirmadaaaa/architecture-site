@@ -221,9 +221,14 @@ const strips = Array.from({ length: 10 });
     gap: var(--spacing-medium);
     transition: transform var(--duration-medium) var(--ease-out-strong);
   }
-  .menu_link:hover .menu_link-content,
+  .menu_link:active .menu_link-content,
   .menu_link:focus-visible .menu_link-content {
     transform: translateX(var(--spacing-medium));
+  }
+  @media (hover: hover) {
+    .menu_link:hover .menu_link-content {
+      transform: translateX(var(--spacing-medium));
+    }
   }
   /* Reduced motion: the row still shifts on hover, but instantly */
   @media (prefers-reduced-motion: reduce) {
@@ -298,13 +303,17 @@ const strips = Array.from({ length: 10 });
     text-decoration: none;
     border-bottom: var(--border-width-thick) solid transparent;
   }
-  .menu_email-link:hover,
-  .menu_email-link:focus-visible,
   .menu_email-link:active,
-  .menu_social-link:hover,
-  .menu_social-link:focus-visible,
-  .menu_social-link:active {
+  .menu_email-link:focus-visible,
+  .menu_social-link:active,
+  .menu_social-link:focus-visible {
     border-bottom-color: var(--text-primary);
+  }
+  @media (hover: hover) {
+    .menu_email-link:hover,
+    .menu_social-link:hover {
+      border-bottom-color: var(--text-primary);
+    }
   }
 </style>
 

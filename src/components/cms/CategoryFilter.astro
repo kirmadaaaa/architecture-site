@@ -47,8 +47,13 @@ const categories = await getCategories();
       background-color var(--duration-fast) var(--ease-standard),
       color var(--duration-fast) var(--ease-standard);
   }
-  .category-filter_link:hover {
+  .category-filter_link:active {
     background-color: var(--background-hover);
+  }
+  @media (hover: hover) {
+    .category-filter_link:hover {
+      background-color: var(--background-hover);
+    }
   }
   .category-filter_link.w--current {
     position: relative; /* its dark border sits above the neighbours' */

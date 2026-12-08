@@ -241,11 +241,17 @@ const phoneHref = `tel:${contact.phone.replace(/[^\d+]/g, "")}`;
     color: var(--text-primary);
     transition: color var(--duration-fast) var(--ease-standard);
   }
-  .footer_link:hover,
+  .footer_link:active,
   .footer_link:focus-visible,
-  .footer_cta-email:hover,
+  .footer_cta-email:active,
   .footer_cta-email:focus-visible {
     color: var(--accent-primary);
+  }
+  @media (hover: hover) {
+    .footer_link:hover,
+    .footer_cta-email:hover {
+      color: var(--accent-primary);
+    }
   }
 
   /* ---- 3. Back to top ---- */
@@ -330,9 +336,14 @@ const phoneHref = `tel:${contact.phone.replace(/[^\d+]/g, "")}`;
   .footer_legal-link {
     transition: color var(--duration-fast) var(--ease-standard);
   }
-  .footer_legal-link:hover,
+  .footer_legal-link:active,
   .footer_legal-link:focus-visible {
     color: var(--accent-primary);
+  }
+  @media (hover: hover) {
+    .footer_legal-link:hover {
+      color: var(--accent-primary);
+    }
   }
 
   /* ---- Tablet: CTA stacks (label row above); grid 2 × 2 ---- */
